@@ -62,7 +62,6 @@ def test_verify_fails_when_test_split_changes_without_relocking(tmp_path: Path) 
     if not tests:
         pytest.skip("no test pair yet")
     csv_file = next((tmp_path / "test" / tests[0].name / "source").glob("*.csv"))
-    csv_file.write_bytes(csv_file.read_bytes() + b"")
     csv_file.write_bytes(csv_file.read_bytes().replace(b"\n", b"\n ", 1))
 
     assert main(["verify", "--root", str(tmp_path)]) == 1
