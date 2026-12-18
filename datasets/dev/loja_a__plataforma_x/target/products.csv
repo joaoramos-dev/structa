@@ -1,0 +1,31 @@
+id,sku,name,description,brand,category,price,cost,weight_kg,height_cm,width_cm,depth_cm,is_active,stock_quantity,created_on
+1,SKU-00001,Aliquam Basic,Dolore earum quod hic repellat quod dolorem temporibus minus tenetur repudiandae.,Fernandes Brasil,toys,626.43,382.51,11.067,98.3,62.7,17.1,true,24,2017-07-19
+2,SKU-00002,Atque Max,Nisi architecto accusamus accusamus eaque in ratione delectus veniam.,Castro Co,electronics,1449.52,843.00,0.375,26.3,50.3,49.2,true,544,2018-06-15
+3,SKU-00003,Repellendus Basic,Tempora dolore fugiat velit quas iste deserunt.,Vieira Co,beauty,2205.27,1751.82,15.288,117.9,55.2,49.9,true,231,2018-03-18
+4,SKU-00004,Et Lite,Placeat assumenda deleniti ad magni incidunt officia non ut reprehenderit eligendi.,Vargas Co,sports,1166.21,469.32,12.052,9.8,58.7,27.9,false,528,2018-07-02
+5,SKU-00005,Beatae Max,Debitis saepe suscipit illo exercitationem facere modi voluptatem optio.,Mendes Ltda,toys,1901.81,1101.05,18.549,63.4,12.8,51.1,true,291,2019-06-16
+6,SKU-00006,Consequuntur Pro,Non cumque dolore autem provident cupiditate id ut at quam praesentium repellat hic.,da Conceição Brasil,books,155.93,86.01,9.335,64.3,15.5,36.1,false,886,2019-03-07
+7,SKU-00007,Facere Basic,Non unde eos quod possimus itaque soluta labore mollitia amet enim accusantium.,Vargas Ltda,books,58.95,29.47,0.285,96.3,50.9,33.9,true,864,2018-09-27
+8,SKU-00008,Officia Pro,Nihil dolores hic eius velit quos quam earum excepturi est autem laudantium ea.,Cirino Ltda,toys,2137.46,1601.44,6.714,22.4,34.7,35.8,true,895,2019-01-30
+9,SKU-00009,Quia Max,Nesciunt unde soluta dolorem optio dolor.,Leão Co,books,1043.83,642.95,23.452,43.5,8.6,41.7,true,355,2017-12-25
+10,SKU-00010,Velit Basic,Omnis iusto exercitationem vel delectus sint nihil neque veritatis reiciendis molestias.,da Rocha Brasil,electronics,1325.00,827.82,1.366,21.6,58.7,27.4,true,642,2018-02-24
+11,SKU-00011,Occaecati Max,Fugit error eaque iste exercitationem sit omnis voluptatum illum ab enim.,Andrade Brasil,beauty,693.45,455.10,1.702,60.8,78.7,76.4,true,853,2019-01-04
+12,SKU-00012,Perspiciatis Max,Recusandae suscipit soluta laudantium odit facere praesentium molestiae.,Camargo Co,home,1131.92,881.32,14.310,29.7,38.5,21.3,true,115,2019-09-13
+13,SKU-00013,Ea Max,Corrupti eos iusto facere hic iusto repudiandae perspiciatis reiciendis necessitatibus dolores distinctio a.,Rocha Co,electronics,2014.55,832.08,1.215,110.7,22.2,38.5,true,658,2019-06-17
+14,SKU-00014,Voluptate Plus,Dolores officia culpa veritatis ullam fugiat.,da Cruz Brasil,home,935.47,599.70,1.827,3.5,42.7,20.7,true,439,2019-10-06
+15,SKU-00015,Tempore Lite,Necessitatibus magnam officia dolore repudiandae voluptate nostrum laudantium.,Nunes Brasil,toys,783.83,401.03,21.562,71.6,84.2,3.0,false,183,2019-03-21
+16,SKU-00016,Sapiente Pro,Nam eos a cupiditate quam doloremque necessitatibus ipsum nemo ea.,Cardoso Co,beauty,1016.15,383.51,20.324,19.4,28.0,16.7,true,850,2019-06-10
+17,SKU-00017,Temporibus Max,Repellat totam qui expedita veritatis eum.,Viana Co,electronics,2138.11,1399.81,14.196,110.0,60.5,54.5,true,352,2019-11-23
+18,SKU-00018,Deserunt Lite,Quis doloremque odio eius ea quasi dicta aliquam impedit.,Silva Brasil,toys,950.66,703.28,22.289,104.7,43.6,17.3,true,556,2018-12-29
+19,SKU-00019,Nesciunt Pro,Praesentium quam aliquid odio dolorum consequatur at nulla blanditiis.,Nascimento Brasil,beauty,2177.26,1075.46,21.101,114.1,9.1,27.0,true,751,2019-04-13
+20,SKU-00020,Fugit Lite,Deleniti quae a eos quam hic unde reprehenderit.,da Cruz Brasil,sports,587.25,407.00,11.114,56.5,83.9,57.1,true,633,2018-03-26
+21,SKU-00021,Quidem Lite,Quasi culpa iusto nostrum laboriosam dolores odit atque.,da Cunha Co,electronics,237.42,116.58,23.397,36.2,71.9,50.6,true,514,2018-06-12
+22,SKU-00022,Alias Basic,Similique quas doloribus quae laborum aperiam aliquid at sequi ab atque assumenda quis.,Câmara Ltda,toys,265.18,126.59,20.731,107.7,4.5,30.1,true,273,2019-03-01
+23,SKU-00023,Deserunt Basic,Earum maiores sapiente earum omnis ullam at iusto.,Mendes Ltda,electronics,1769.72,1243.16,8.222,71.3,7.7,68.4,true,352,2019-07-18
+24,SKU-00024,Sit Pro,Eos expedita cum officiis soluta quae itaque praesentium distinctio dolores.,Azevedo Co,electronics,405.67,249.37,12.938,82.0,64.1,54.2,false,888,2018-05-25
+25,SKU-00025,Molestias Basic,Repudiandae fugit laborum eaque aut adipisci pariatur necessitatibus soluta repellendus.,Araújo Co,beauty,1489.61,602.35,16.995,102.6,51.0,15.4,true,331,2019-04-18
+26,SKU-00026,Nisi Pro,Nisi eaque sequi esse maiores repudiandae qui saepe.,Rezende Ltda,home,1354.76,1063.37,4.706,46.0,8.2,39.2,true,536,2019-03-18
+27,SKU-00027,Totam Plus,Cum ducimus omnis quod maxime ratione fugit.,Caldeira Brasil,electronics,1396.84,1095.26,9.714,30.0,31.1,16.1,false,83,2019-01-14
+28,SKU-00028,Voluptate Basic,Aperiam ipsum deleniti magnam autem cupiditate eos explicabo aspernatur quibusdam ad consectetur inventore.,Ramos Ltda,books,867.83,305.94,1.195,82.9,30.9,51.4,true,550,2019-03-23
+29,SKU-00029,Consequatur Pro,Eveniet totam doloribus ab fugiat sapiente repellat molestiae omnis saepe.,Peixoto Ltda,toys,367.98,199.36,0.215,98.0,32.9,23.5,true,179,2019-12-21
+30,SKU-00030,Fugiat Lite,Cupiditate dolorum laborum vitae officia repellendus mollitia fuga quis.,Monteiro Ltda,electronics,1804.70,752.87,12.382,80.8,73.2,61.3,true,124,2019-04-13
