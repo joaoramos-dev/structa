@@ -1,0 +1,322 @@
+# Gold standard for the TEST pair. Frozen by datasets/test.lock (ADR 0003).
+# Never use it to tune prompts, thresholds or memory.
+pair: loja_b__plataforma_y
+split: test
+source_system: loja_b
+target_system: plataforma_y
+
+mappings:
+  # --- CLIENTES -> accounts
+  - {target: accounts.account_id, sources: [CLIENTES.CD_CLI], difficulty: medium, tags: [abbreviation]}
+  - target: accounts.last_name
+    sources: [CLIENTES.NM_CLI]
+    transforms: [{kind: split, separator: ",", index: 0}]
+    difficulty: hard
+    tags: [packed, abbreviation]
+    note: NM_CLI is "Sobrenome, Nome".
+  - target: accounts.first_name
+    sources: [CLIENTES.NM_CLI]
+    transforms: [{kind: split, separator: ",", index: 1}]
+    difficulty: hard
+    tags: [packed, abbreviation]
+  - {target: accounts.email, sources: [CLIENTES.DS_EMAIL], difficulty: easy}
+  - target: accounts.phone
+    sources: [CLIENTES.NR_TEL_DDD, CLIENTES.NR_TEL]
+    transforms: [{kind: concat, separator: ""}]
+    difficulty: hard
+    tags: [abbreviation]
+    note: DDD is the area code.
+  - target: accounts.birth_date
+    sources: [CLIENTES.DT_NASC]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: medium
+    tags: [abbreviation, date_format]
+  - {target: accounts.tax_id, sources: [CLIENTES.NR_CPF], difficulty: medium, tags: [synonym]}
+  - target: accounts.signup_at
+    sources: [CLIENTES.DT_CAD]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y %H:%M:%S", output: timestamp}]
+    difficulty: hard
+    tags: [abbreviation, date_format, synonym]
+  - target: accounts.street_address
+    sources: [CLIENTES.DS_LOGRADOURO, CLIENTES.NR_ENDERECO]
+    transforms: [{kind: concat, separator: ", "}]
+    difficulty: hard
+    tags: [synonym]
+  - {target: accounts.address_line2, sources: [CLIENTES.DS_COMPLEMENTO], difficulty: medium, tags: [synonym]}
+  - {target: accounts.district, sources: [CLIENTES.DS_BAIRRO], difficulty: medium, tags: [synonym]}
+  - {target: accounts.city, sources: [CLIENTES.NM_CIDADE], difficulty: easy}
+  - {target: accounts.state_code, sources: [CLIENTES.SG_UF], difficulty: medium, tags: [abbreviation]}
+  - {target: accounts.postal_code, sources: [CLIENTES.NR_CEP], difficulty: medium, tags: [synonym]}
+  - target: accounts.active
+    sources: [CLIENTES.FL_ATIVO]
+    transforms: [{kind: map_values, mapping: {S: "true", N: "false"}}]
+    difficulty: medium
+    tags: [codes]
+  - target: accounts.email_opt_in
+    sources: [CLIENTES.FL_ACEITA_EMAIL]
+    transforms: [{kind: map_values, mapping: {S: "true", N: "false"}}]
+    difficulty: medium
+    tags: [codes]
+  - target: accounts.tier
+    sources: [CLIENTES.TP_CLIENTE]
+    transforms: [{kind: map_values, mapping: {V: retail, A: wholesale, P: vip}}]
+    difficulty: hard
+    tags: [codes, synonym]
+    note: V varejo, A atacado, P premium.
+  - target: accounts.credit_limit
+    sources: [CLIENTES.VL_LIMITE_CENT]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: medium
+    tags: [units]
+  - {target: accounts.loyalty_points, sources: [CLIENTES.QT_PONTOS], difficulty: medium, tags: [abbreviation]}
+  - target: accounts.locale
+    sources: [CLIENTES.CD_IDIOMA]
+    transforms: [{kind: map_values, mapping: {POR: pt-BR, ING: en-US}}]
+    difficulty: medium
+    tags: [codes]
+
+  # --- PRODUTOS -> catalog_items
+  - {target: catalog_items.item_id, sources: [PRODUTOS.CD_PROD], difficulty: medium, tags: [abbreviation]}
+  - {target: catalog_items.sku, sources: [PRODUTOS.CD_REF], difficulty: hard, tags: [synonym]}
+  - {target: catalog_items.title, sources: [PRODUTOS.DS_PROD], difficulty: medium, tags: [synonym]}
+  - {target: catalog_items.long_description, sources: [PRODUTOS.DS_DETALHADA], difficulty: medium}
+  - {target: catalog_items.brand, sources: [PRODUTOS.NM_MARCA], difficulty: easy}
+  - target: catalog_items.category
+    sources: [PRODUTOS.CD_CATEG_SUB]
+    transforms:
+      - {kind: split, separator: ".", index: 0}
+      - kind: map_values
+        mapping: {"10": electronics, "20": home, "30": sports, "40": books, "50": toys, "60": beauty}
+    difficulty: hard
+    tags: [packed, codes]
+  - target: catalog_items.subcategory
+    sources: [PRODUTOS.CD_CATEG_SUB]
+    transforms:
+      - {kind: split, separator: ".", index: 1}
+      - {kind: cast, to: integer}
+    difficulty: hard
+    tags: [packed]
+  - {target: catalog_items.list_price, sources: [PRODUTOS.VL_VENDA], difficulty: medium, tags: [synonym]}
+  - {target: catalog_items.unit_cost, sources: [PRODUTOS.VL_CUSTO], difficulty: easy}
+  - target: catalog_items.weight_kg
+    sources: [PRODUTOS.PS_BRUTO_G]
+    transforms: [{kind: scale, factor: "0.001", ndigits: 3}]
+    difficulty: medium
+    tags: [units, abbreviation]
+  - target: catalog_items.height_cm
+    sources: [PRODUTOS.DS_DIMENSOES]
+    transforms:
+      - {kind: split, separator: "x", index: 0}
+      - {kind: scale, factor: "0.1", ndigits: 1}
+    difficulty: hard
+    tags: [packed, units]
+    note: DS_DIMENSOES is "AxLxP" in millimetres.
+  - target: catalog_items.width_cm
+    sources: [PRODUTOS.DS_DIMENSOES]
+    transforms:
+      - {kind: split, separator: "x", index: 1}
+      - {kind: scale, factor: "0.1", ndigits: 1}
+    difficulty: hard
+    tags: [packed, units]
+  - target: catalog_items.depth_cm
+    sources: [PRODUTOS.DS_DIMENSOES]
+    transforms:
+      - {kind: split, separator: "x", index: 2}
+      - {kind: scale, factor: "0.1", ndigits: 1}
+    difficulty: hard
+    tags: [packed, units]
+  - target: catalog_items.enabled
+    sources: [PRODUTOS.FL_ATIVO]
+    transforms: [{kind: map_values, mapping: {S: "true", N: "false"}}]
+    difficulty: medium
+    tags: [codes, decoy]
+    note: Same name as CLIENTES.FL_ATIVO, different target.
+  - {target: catalog_items.stock_on_hand, sources: [PRODUTOS.QT_ESTOQUE], difficulty: medium, tags: [abbreviation]}
+  - target: catalog_items.listed_on
+    sources: [PRODUTOS.DT_CAD_PROD]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: hard
+    tags: [abbreviation, date_format, synonym]
+
+  # --- PEDIDOS -> purchases
+  - {target: purchases.purchase_id, sources: [PEDIDOS.NR_PED], difficulty: medium, tags: [abbreviation]}
+  - {target: purchases.account_id, sources: [PEDIDOS.CD_CLI], difficulty: medium, tags: [abbreviation]}
+  - target: purchases.ordered_at
+    sources: [PEDIDOS.DT_PED]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y %H:%M", output: timestamp}]
+    difficulty: medium
+    tags: [abbreviation, date_format]
+  - target: purchases.state
+    sources: [PEDIDOS.ST_PED]
+    transforms:
+      - kind: map_values
+        mapping: {AB: pending, PG: paid, EN: shipped, ET: delivered, CA: cancelled}
+    difficulty: hard
+    tags: [codes]
+    note: EN enviado (shipped) vs ET entregue (delivered).
+  - target: purchases.sales_channel
+    sources: [PEDIDOS.CD_CANAL]
+    transforms: [{kind: map_values, mapping: {SITE: web, APP: app, LOJA: store}}]
+    difficulty: medium
+    tags: [codes]
+  - target: purchases.items_total
+    sources: [PEDIDOS.VL_MERC]
+    difficulty: hard
+    tags: [synonym, abbreviation]
+    note: Valor das mercadorias, the subtotal before freight and discount.
+  - {target: purchases.freight_amount, sources: [PEDIDOS.VL_FRETE], difficulty: medium, tags: [abbreviation]}
+  - {target: purchases.discount_amount, sources: [PEDIDOS.VL_DESC], difficulty: medium, tags: [abbreviation]}
+  - {target: purchases.grand_total, sources: [PEDIDOS.VL_TOTAL], difficulty: easy}
+  - target: purchases.delivery_line1
+    sources: [PEDIDOS.DS_END_ENTREGA]
+    transforms: [{kind: split, separator: ";", index: 0}]
+    difficulty: hard
+    tags: [packed]
+  - target: purchases.delivery_city
+    sources: [PEDIDOS.DS_END_ENTREGA]
+    transforms: [{kind: split, separator: ";", index: 1}]
+    difficulty: hard
+    tags: [packed]
+  - target: purchases.delivery_state
+    sources: [PEDIDOS.DS_END_ENTREGA]
+    transforms: [{kind: split, separator: ";", index: 2}]
+    difficulty: hard
+    tags: [packed]
+  - target: purchases.delivery_postcode
+    sources: [PEDIDOS.DS_END_ENTREGA]
+    transforms: [{kind: split, separator: ";", index: 3}]
+    difficulty: hard
+    tags: [packed]
+  - {target: purchases.promo_code, sources: [PEDIDOS.CD_CUPOM], difficulty: medium, tags: [synonym]}
+  - {target: purchases.customer_note, sources: [PEDIDOS.DS_OBS_PED], difficulty: medium, tags: [abbreviation]}
+  - target: purchases.gift
+    sources: [PEDIDOS.FL_PRESENTE]
+    transforms: [{kind: map_values, mapping: {S: "true", N: "false"}}]
+    difficulty: medium
+    tags: [codes]
+  - target: purchases.cancellation_reason
+    sources: [PEDIDOS.DS_MOTIVO_CANC]
+    transforms: [{kind: map_values, mapping: {ESTOQUE: stock, CLIENTE: customer, FRAUDE: fraud}}]
+    difficulty: medium
+    tags: [codes]
+
+  # --- ITENS_PEDIDO -> purchase_lines
+  - {target: purchase_lines.line_id, sources: [ITENS_PEDIDO.ID_ITEM], difficulty: medium}
+  - {target: purchase_lines.purchase_id, sources: [ITENS_PEDIDO.NR_PED], difficulty: medium, tags: [abbreviation]}
+  - {target: purchase_lines.position, sources: [ITENS_PEDIDO.NR_ITEM], difficulty: hard, tags: [synonym]}
+  - {target: purchase_lines.item_id, sources: [ITENS_PEDIDO.CD_PROD], difficulty: medium, tags: [abbreviation]}
+  - {target: purchase_lines.qty, sources: [ITENS_PEDIDO.QT_ITEM], difficulty: medium, tags: [abbreviation]}
+  - target: purchase_lines.unit_price
+    sources: [ITENS_PEDIDO.VL_UNIT_CENT]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: medium
+    tags: [units]
+  - target: purchase_lines.discount_ratio
+    sources: [ITENS_PEDIDO.PC_DESC]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: hard
+    tags: [units, abbreviation]
+  - {target: purchase_lines.amount, sources: [ITENS_PEDIDO.VL_TOT_ITEM], difficulty: medium, tags: [abbreviation]}
+
+  # --- ENTREGAS -> deliveries
+  - {target: deliveries.delivery_id, sources: [ENTREGAS.CD_ENTREGA], difficulty: medium, tags: [abbreviation]}
+  - {target: deliveries.purchase_id, sources: [ENTREGAS.NR_PED], difficulty: medium, tags: [abbreviation]}
+  - target: deliveries.carrier
+    sources: [ENTREGAS.DS_TRANSP_SERV]
+    transforms:
+      - {kind: split, separator: "|", index: 0}
+      - kind: map_values
+        mapping: {Correios: correios, Jadlog: jadlog, Loggi: loggi, Azul Cargo: azul_cargo}
+    difficulty: hard
+    tags: [packed, codes]
+  - target: deliveries.service_level
+    sources: [ENTREGAS.DS_TRANSP_SERV]
+    transforms:
+      - {kind: split, separator: "|", index: 1}
+      - {kind: map_values, mapping: {Normal: standard, Expressa: express}}
+    difficulty: hard
+    tags: [packed, codes]
+  - {target: deliveries.tracking_number, sources: [ENTREGAS.CD_RASTREIO], difficulty: medium, tags: [synonym]}
+  - target: deliveries.dispatched_on
+    sources: [ENTREGAS.DT_ENVIO]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: medium
+    tags: [date_format]
+  - target: deliveries.delivered_on
+    sources: [ENTREGAS.DT_ENTREGA]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: medium
+    tags: [date_format]
+  - target: deliveries.parcel_weight_kg
+    sources: [ENTREGAS.PS_PACOTE_G]
+    transforms: [{kind: scale, factor: "0.001", ndigits: 3}]
+    difficulty: medium
+    tags: [units, abbreviation]
+  - target: deliveries.shipping_cost
+    sources: [ENTREGAS.VL_FRETE_CENT]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: hard
+    tags: [units, decoy]
+    note: Carrier cost of the delivery, not the freight charged on the order (PEDIDOS.VL_FRETE).
+
+  # --- PAGAMENTOS -> payments
+  - {target: payments.payment_id, sources: [PAGAMENTOS.CD_PAGTO], difficulty: medium, tags: [abbreviation]}
+  - {target: payments.purchase_id, sources: [PAGAMENTOS.NR_PED], difficulty: medium, tags: [abbreviation]}
+  - target: payments.method
+    sources: [PAGAMENTOS.TP_PAGTO]
+    transforms:
+      - kind: map_values
+        mapping: {CRED: credit_card, DEB: debit_card, PIX: pix, BOL: boleto}
+    difficulty: medium
+    tags: [codes]
+  - {target: payments.installments, sources: [PAGAMENTOS.QT_PARCELAS], difficulty: medium, tags: [synonym]}
+  - target: payments.amount_paid
+    sources: [PAGAMENTOS.VL_PAGO_CENT]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: medium
+    tags: [units]
+  - target: payments.paid_at
+    sources: [PAGAMENTOS.DT_PAGTO, PAGAMENTOS.HR_PAGTO]
+    transforms:
+      - {kind: concat, separator: " "}
+      - {kind: parse_date, format: "%Y%m%d %H%M%S", output: timestamp}
+    difficulty: hard
+    tags: [date_format]
+  - target: payments.status
+    sources: [PAGAMENTOS.ST_PAGTO]
+    transforms: [{kind: map_values, mapping: {APROV: approved, RECUS: refused, ESTOR: refunded}}]
+    difficulty: hard
+    tags: [codes]
+    note: ESTOR is estornado (refunded).
+  - {target: payments.gateway_reference, sources: [PAGAMENTOS.CD_TRANSACAO], difficulty: hard, tags: [synonym]}
+
+no_match:
+  - {source: CLIENTES.NM_MAE, difficulty: hard, tags: [decoy, pii], note: "Mother's name, common in Brazilian records; not kept."}
+  - {source: CLIENTES.NR_RG, difficulty: hard, tags: [decoy, pii], note: "RG is a second identity document; tax_id is the CPF."}
+  - {source: CLIENTES.CD_SEXO, difficulty: easy}
+  - {source: CLIENTES.DT_ULT_ALT, difficulty: medium, tags: [decoy], note: "Last change date; the target has no such column."}
+  - {source: CLIENTES.CD_USU_CAD, difficulty: easy, tags: [internal]}
+  - {source: CLIENTES.FL_EXCLUIDO, difficulty: medium, tags: [internal], note: Soft-delete flag.}
+  - {source: CLIENTES.DS_OBS, difficulty: hard, tags: [decoy], note: "Customer remark; customer_note belongs to purchases."}
+  - {source: PRODUTOS.QT_EST_MIN, difficulty: easy}
+  - {source: PRODUTOS.CD_FORNEC, difficulty: easy}
+  - {source: PRODUTOS.CD_NCM, difficulty: easy, note: Tax classification code.}
+  - {source: PRODUTOS.PC_ICMS, difficulty: medium, tags: [decoy], note: "Tax rate in percent, not a discount."}
+  - {source: PEDIDOS.VL_IMPOSTO, difficulty: medium, tags: [decoy]}
+  - {source: PEDIDOS.DS_END_COBRANCA, difficulty: hard, tags: [decoy, packed], note: Billing address.}
+  - {source: PEDIDOS.NR_NF, difficulty: hard, tags: [decoy], note: "Invoice (nota fiscal) number, not the order number."}
+  - {source: PEDIDOS.CD_VENDEDOR, difficulty: easy, tags: [internal]}
+  - {source: ITENS_PEDIDO.CD_DEPOSITO, difficulty: easy, tags: [internal]}
+  - {source: ITENS_PEDIDO.FL_ENCOMENDA, difficulty: easy}
+  - {source: ENTREGAS.DT_PREV_ENTREGA, difficulty: hard, tags: [decoy], note: "Expected date; delivered_on is the actual date."}
+  - {source: ENTREGAS.FL_ASSINATURA, difficulty: easy}
+  - {source: PAGAMENTOS.NR_AUTORIZ, difficulty: medium}
+  - {source: PAGAMENTOS.NR_CARTAO_MASC, difficulty: easy, tags: [pii]}
+
+target_defaults:
+  - target: accounts.country
+    transforms: [{kind: default, value: BR}]
+  - target: purchases.currency_code
+    transforms: [{kind: default, value: BRL}]
+  - target: purchases.origin
+    transforms: [{kind: default, value: loja_b}]

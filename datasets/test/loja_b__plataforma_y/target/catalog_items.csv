@@ -1,0 +1,26 @@
+item_id,sku,title,long_description,brand,category,subcategory,list_price,unit_cost,weight_kg,height_cm,width_cm,depth_cm,enabled,stock_on_hand,listed_on
+1,SKU-00001,Ex Basic,Nesciunt eligendi ab quam repellat eveniet omnis.,Montenegro Co,home,3,2206.69,844.65,14.090,2.7,74.8,25.1,true,599,2018-04-24
+2,SKU-00002,Veniam Pro,A vel atque iste illum accusantium sint totam excepturi dolor dolor quasi.,Pastor Co,toys,5,2150.66,1645.14,12.149,2.1,82.6,6.5,true,315,2019-12-24
+3,SKU-00003,Qui Max,Odio repudiandae quasi molestiae unde sapiente dolorum.,Brito Co,home,2,233.11,177.67,7.988,62.7,26.9,38.5,true,285,2018-03-12
+4,SKU-00004,A Pro,Vitae perspiciatis corrupti placeat quam incidunt nulla quaerat rem hic eaque corrupti.,Nogueira Ltda,electronics,1,2380.83,1640.04,21.440,15.1,21.3,64.2,true,28,2019-07-06
+5,SKU-00005,Ipsa Basic,Odit cum earum sed hic in reprehenderit.,Araújo Brasil,books,2,545.96,337.81,21.854,9.7,64.3,56.1,true,530,2019-03-07
+6,SKU-00006,Ducimus Pro,Delectus nisi cumque aspernatur quasi illo quae.,Sales Brasil,beauty,2,71.53,53.87,13.865,61.3,39.1,71.0,true,98,2019-09-20
+7,SKU-00007,Nihil Plus,Assumenda odit ab quo delectus quasi.,Rezende Co,electronics,2,323.19,141.47,18.598,56.6,50.3,66.8,true,250,2019-08-15
+8,SKU-00008,Illum Max,Architecto minima tempora maxime sint sunt reprehenderit libero.,Sá Brasil,toys,5,631.88,282.16,19.216,28.5,42.1,10.6,true,91,2019-06-14
+9,SKU-00009,Accusamus Basic,Esse natus aut natus illo dolor.,Brito Co,sports,3,1824.39,911.42,7.947,62.0,70.7,75.6,true,884,2018-10-16
+10,SKU-00010,Impedit Basic,Asperiores illo dicta molestiae enim tempora occaecati ex assumenda rem.,Moreira Ltda,beauty,2,1887.82,1175.81,5.403,104.7,74.5,60.1,true,221,2019-02-22
+11,SKU-00011,Ea Pro,Nobis soluta quaerat pariatur quia ipsam iusto sapiente culpa sint.,Costa Ltda,electronics,3,2258.75,1082.15,8.175,29.1,16.5,1.5,true,353,2019-09-26
+12,SKU-00012,Dolorum Basic,At assumenda perspiciatis architecto adipisci sit debitis aperiam corporis sunt.,Camargo Co,electronics,3,1376.88,536.22,18.357,116.0,58.5,13.0,true,193,2018-03-09
+13,SKU-00013,Id Max,Corporis necessitatibus eius veniam animi facilis beatae.,Alves Ltda,electronics,1,1120.16,838.54,2.500,23.3,17.5,10.2,true,852,2019-02-21
+14,SKU-00014,Labore Plus,Odit saepe recusandae perferendis repellat et quam ut debitis neque.,Castro Ltda,beauty,4,1428.91,557.90,2.085,17.4,26.9,37.7,true,651,2018-11-28
+15,SKU-00015,Asperiores Basic,Voluptatibus assumenda quasi quos commodi maxime.,Cirino Brasil,beauty,1,2467.48,1295.38,5.285,82.4,57.6,32.1,true,787,2017-09-24
+16,SKU-00016,Iusto Lite,Ex nostrum reprehenderit voluptatum quaerat nesciunt.,Souza Brasil,books,5,317.74,196.54,9.308,66.2,22.7,72.2,true,18,2018-01-13
+17,SKU-00017,Voluptate Basic,Reiciendis error eaque temporibus praesentium vitae facere laborum.,Brito Ltda,toys,2,1942.54,1251.50,14.568,93.7,6.3,65.0,true,798,2019-05-18
+18,SKU-00018,Minima Plus,Porro assumenda libero sed cum iste aperiam.,Sampaio Co,sports,3,1278.01,666.55,12.551,85.4,87.7,54.6,true,136,2018-01-04
+19,SKU-00019,Eius Max,Veniam pariatur voluptas temporibus illum asperiores facilis.,da Cunha Brasil,books,4,2475.31,1697.32,11.761,20.8,13.8,72.3,false,413,2017-11-14
+20,SKU-00020,Blanditiis Lite,Rem nulla minus itaque est quos quisquam repellendus deserunt eum.,Araújo Co,electronics,3,354.60,215.76,3.217,63.4,86.4,20.8,true,124,2019-06-05
+21,SKU-00021,Quas Max,Harum omnis quo provident aliquid autem autem sunt aspernatur ad fugiat porro.,Cavalcante Ltda,home,3,2276.05,1271.99,2.814,117.3,83.3,69.6,true,432,2018-02-06
+22,SKU-00022,Explicabo Pro,Modi pariatur illum quo voluptatibus autem est voluptatem ut rerum culpa consequuntur quis.,Fogaça Brasil,electronics,1,1566.57,597.47,5.708,65.8,48.2,2.2,true,692,2019-05-15
+23,SKU-00023,Laboriosam Max,Vero vero commodi quisquam minus ut voluptatem.,Aparecida Brasil,books,5,1780.44,702.05,22.855,5.5,61.5,52.7,true,220,2018-03-18
+24,SKU-00024,Itaque Max,Ipsum magnam pariatur unde harum ab totam ex quo nobis.,Cunha Ltda,sports,2,1317.52,724.72,18.534,81.7,34.5,49.9,true,486,2019-05-15
+25,SKU-00025,Est Pro,Explicabo laborum aperiam illo corrupti facere rerum magni ducimus nostrum eum.,Correia Brasil,beauty,4,777.66,438.59,22.406,117.8,10.1,73.4,true,894,2017-09-30

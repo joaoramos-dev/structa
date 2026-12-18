@@ -1,0 +1,574 @@
+{
+  "system": "plataforma_y",
+  "tables": [
+    {
+      "name": "accounts",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "first_name",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "last_name",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "birth_date",
+          "type": "date",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "tax_id",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "signup_at",
+          "type": "timestamp",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "street_address",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "address_line2",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "district",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "state_code",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "postal_code",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "email_opt_in",
+          "type": "boolean",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "tier",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "credit_limit",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "loyalty_points",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "locale",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "nullable": false,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "account_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "catalog_items",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "sku",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "long_description",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "brand",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "subcategory",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "list_price",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "unit_cost",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "weight_kg",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "height_cm",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "width_cm",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "depth_cm",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "stock_on_hand",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "listed_on",
+          "type": "date",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "item_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "purchases",
+      "columns": [
+        {
+          "name": "purchase_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "account_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "ordered_at",
+          "type": "timestamp",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "sales_channel",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "items_total",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "freight_amount",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "discount_amount",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "grand_total",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "currency_code",
+          "type": "text",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "delivery_line1",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "delivery_city",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "delivery_state",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "delivery_postcode",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "promo_code",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "customer_note",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "gift",
+          "type": "boolean",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "cancellation_reason",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "origin",
+          "type": "text",
+          "nullable": false,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "purchase_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "account_id",
+          "ref_table": "accounts",
+          "ref_column": "account_id"
+        }
+      ]
+    },
+    {
+      "name": "purchase_lines",
+      "columns": [
+        {
+          "name": "line_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "purchase_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "item_id",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "qty",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "discount_ratio",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "line_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "purchase_id",
+          "ref_table": "purchases",
+          "ref_column": "purchase_id"
+        },
+        {
+          "column": "item_id",
+          "ref_table": "catalog_items",
+          "ref_column": "item_id"
+        }
+      ]
+    },
+    {
+      "name": "deliveries",
+      "columns": [
+        {
+          "name": "delivery_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "purchase_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "carrier",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "service_level",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "tracking_number",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "dispatched_on",
+          "type": "date",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "delivered_on",
+          "type": "date",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "parcel_weight_kg",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "shipping_cost",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "delivery_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "purchase_id",
+          "ref_table": "purchases",
+          "ref_column": "purchase_id"
+        }
+      ]
+    },
+    {
+      "name": "payments",
+      "columns": [
+        {
+          "name": "payment_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "purchase_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "method",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "installments",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "amount_paid",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "paid_at",
+          "type": "timestamp",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "gateway_reference",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "payment_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "purchase_id",
+          "ref_table": "purchases",
+          "ref_column": "purchase_id"
+        }
+      ]
+    }
+  ]
+}
