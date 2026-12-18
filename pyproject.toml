@@ -41,11 +41,11 @@ known-first-party = ["structa_api", "structa_core"]
 [tool.mypy]
 python_version = "3.13"
 strict = true
-files = ["apps/api/src", "apps/api/tests", "packages/core/src"]
+files = ["apps/api/src", "apps/api/tests", "packages/core/src", "packages/core/tests"]
 plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
-testpaths = ["apps/api/tests"]
+testpaths = ["apps/api/tests", "packages/core/tests"]
 addopts = ["--import-mode=importlib", "--strict-markers", "-m", "not integration"]
 markers = ["integration: needs a running PostgreSQL with pgvector (DATABASE_URL)"]
 
