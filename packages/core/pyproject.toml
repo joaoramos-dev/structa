@@ -1,0 +1,10 @@
+[project]
+name = "structa-core"
+version = "0.0.0"
+description = "Structa domain: profiling, mapping specs, ETL generation. No web or database dependencies."
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14"]
+build-backend = "uv_build"

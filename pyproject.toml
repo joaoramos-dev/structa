@@ -1,0 +1,57 @@
+[project]
+name = "structa"
+version = "0.0.0"
+description = "Workspace root for Structa (not published)."
+requires-python = ">=3.13,<3.14"
+dependencies = ["structa-api", "structa-core"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+structa-api = { workspace = true }
+structa-core = { workspace = true }
+
+[tool.uv.workspace]
+members = ["apps/api", "packages/core"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28",
+    "import-linter>=2.17",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["apps/web"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "N", "S", "RUF", "PTH", "C4"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["apps/api/src", "apps/api/tests", "packages/core/src"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["apps/api/tests"]
+addopts = ["--import-mode=importlib", "--strict-markers", "-m", "not integration"]
+markers = ["integration: needs a running PostgreSQL with pgvector (DATABASE_URL)"]
+
+[tool.importlinter]
+root_packages = ["structa_core", "structa_api"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Core stays pure: no API, web framework or database driver"
+type = "forbidden"
+source_modules = ["structa_core"]
+forbidden_modules = ["structa_api", "fastapi", "starlette", "uvicorn", "psycopg", "pydantic_settings"]

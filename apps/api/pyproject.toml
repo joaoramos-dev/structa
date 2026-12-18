@@ -1,0 +1,20 @@
+[project]
+name = "structa-api"
+version = "0.0.0"
+description = "Structa HTTP API."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi>=0.168.1",
+    "psycopg[binary]>=3.3.10",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.10",
+    "structa-core",
+    "uvicorn[standard]>=0.35",
+]
+
+[tool.uv.sources]
+structa-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14"]
+build-backend = "uv_build"
