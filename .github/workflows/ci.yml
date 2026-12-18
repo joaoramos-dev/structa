@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.17"
           enable-cache: true
@@ -58,7 +58,7 @@ jobs:
       DATABASE_URL: postgresql://structa:structa-dev-only@localhost:5433/structa
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.17"
           enable-cache: true
@@ -96,6 +96,9 @@ jobs:
 
   secrets:
     name: Secret scan (gitleaks)
+    permissions:
+      contents: read
+      pull-requests: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
