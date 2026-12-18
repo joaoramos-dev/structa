@@ -48,6 +48,23 @@ jobs:
       - name: Gold standards, consistency, test minimums and test.lock
         run: uv run structa-datagen verify
 
+  baseline:
+    name: Baseline (calibration and report reproducible)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.17"
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Calibrating on dev and rerunning the baseline changes nothing
+        run: |
+          uv run structa-eval calibrate
+          uv run structa-eval baseline
+          git diff --exit-code -- evals
+          test -z "$(git status --porcelain -- evals)"
+
   web:
     name: Web (lint, types, tests, build)
     runs-on: ubuntu-latest

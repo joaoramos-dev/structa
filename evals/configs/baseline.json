@@ -1,0 +1,25 @@
+{
+  "params": {
+    "column_weight": 0.6,
+    "table_weight": 0.4,
+    "type_weight": 0.0,
+    "threshold": 0.58,
+    "top_k": 5
+  },
+  "accept_threshold": 0.82,
+  "pairs": [
+    "loja_a__plataforma_x"
+  ],
+  "dev_accuracy": {
+    "hits": 68,
+    "total": 101
+  },
+  "dev_top1": {
+    "hits": 56,
+    "total": 75
+  },
+  "policy": {
+    "objective": "dev accuracy, then dev top-1",
+    "auto_approval": "lowest confidence with dev precision >= 0.95 over at least 5 decisions"
+  }
+}
