@@ -7,6 +7,7 @@ members = [
     "structa",
     "structa-api",
     "structa-core",
+    "structa-datagen",
 ]
 
 [[package]]
@@ -100,6 +101,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44", size = 27697, upload-time = "2022-10-25T02:36:22.414Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6", size = 25335, upload-time = "2022-10-25T02:36:20.889Z" },
+]
+
+[[package]]
+name = "faker"
+version = "40.83.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "tzdata", marker = "sys_platform == 'win32'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ec/2d/f340b04ecfbaa0e3e74669eb5b1e5a3a99f2827aabda3fd22115bcb4b998/faker-40.83.0.tar.gz", hash = "sha256:f3eccb1df45a24323b374a7a4c9a3bf2ed3cac6d22b82651a6e0f312cf662c73", size = 2052136, upload-time = "2026-12-17T18:08:06.333Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ed/5f/9400d7011cb65f18de9fd74fe47596bf03a2b2a91e5df25f64d649b6960a/faker-40.83.0-py3-none-any.whl", hash = "sha256:0e801b48607cb527c5b8758fb69f07fd5e627ac022e86882fbfb97e7db4273dc", size = 2081735, upload-time = "2026-12-17T18:08:04.742Z" },
 ]
 
 [[package]]
@@ -564,6 +577,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "structa-api" },
     { name = "structa-core" },
+    { name = "structa-datagen" },
 ]
 
 [package.dev-dependencies]
@@ -580,6 +594,7 @@ dev = [
 requires-dist = [
     { name = "structa-api", editable = "apps/api" },
     { name = "structa-core", editable = "packages/core" },
+    { name = "structa-datagen", editable = "packages/datagen" },
 ]
 
 [package.metadata.requires-dev]
@@ -628,6 +643,21 @@ dependencies = [
 requires-dist = [
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "pyyaml", specifier = ">=6.0" },
+]
+
+[[package]]
+name = "structa-datagen"
+version = "0.0.0"
+source = { editable = "packages/datagen" }
+dependencies = [
+    { name = "faker" },
+    { name = "structa-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "faker", specifier = ">=40.83.0" },
+    { name = "structa-core", editable = "packages/core" },
 ]
 
 [[package]]
