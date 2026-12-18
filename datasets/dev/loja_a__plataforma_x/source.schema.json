@@ -1,0 +1,703 @@
+{
+  "system": "loja_a",
+  "tables": [
+    {
+      "name": "CUST_MSTR",
+      "columns": [
+        {
+          "name": "CUST_ID",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "CUST_FST_NM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CUST_LST_NM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CUST_NM_UPPR",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CUST_EMAIL_ADDR",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PHN_NBR",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "FAX_NBR",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "BRTH_DT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CUST_AGE_YRS",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "GNDR_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "TAX_ID",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CRT_TS",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ADDR_LN1",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ADDR_LN2",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NBRHD_NM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ADDR_CITY",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ADDR_ST",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ADDR_ZIP_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ACTV_FLG",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "MKT_OPT_IN",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CUST_SEG_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CR_LMT_AMT",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PREF_LANG_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "LYLTY_PTS",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "REC_STS_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "BATCH_ID",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CRT_USR_ID",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "CUST_ID"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "PROD_MSTR",
+      "columns": [
+        {
+          "name": "PROD_ID",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "SKU_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PROD_DESC",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PROD_LONG_DESC",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "BRND_NM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CAT_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "UNIT_PRC_CENTS",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "UNIT_CST_CENTS",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "WT_LB",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PROD_HT_IN",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PROD_WD_IN",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PROD_DP_IN",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ACTV_IND",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "STK_QTY",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "REORDER_PT",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CRT_DT",
+          "type": "date",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SUPP_ID",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "PROD_ID"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "ORD_HDR",
+      "columns": [
+        {
+          "name": "ORD_ID",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "CUST_ID",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ORD_DT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ORD_TM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ORD_STS_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CHNL_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CRNCY_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SUB_TOT_AMT",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SHP_FEE_AMT",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DSCNT_AMT",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "TAX_AMT",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ORD_TOT_AMT",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SHP_ADDR_TXT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "BILL_ADDR_TXT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CPN_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ORD_NOTE_TXT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "GIFT_WRP_FLG",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CNCL_RSN_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SLS_REP_ID",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ORD_SRC_IP",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "ORD_ID"
+      ],
+      "foreign_keys": [
+        {
+          "column": "CUST_ID",
+          "ref_table": "CUST_MSTR",
+          "ref_column": "CUST_ID"
+        }
+      ]
+    },
+    {
+      "name": "ORD_LN",
+      "columns": [
+        {
+          "name": "LN_ID",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "ORD_ID",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "LN_NBR",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PROD_ID",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "QTY",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "UNIT_PRC_AMT",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "LN_DSCNT_PCT",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "LN_TOT_AMT",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "BKORD_FLG",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "WHSE_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "LN_ID"
+      ],
+      "foreign_keys": [
+        {
+          "column": "ORD_ID",
+          "ref_table": "ORD_HDR",
+          "ref_column": "ORD_ID"
+        },
+        {
+          "column": "PROD_ID",
+          "ref_table": "PROD_MSTR",
+          "ref_column": "PROD_ID"
+        }
+      ]
+    },
+    {
+      "name": "SHPMT",
+      "columns": [
+        {
+          "name": "SHPMT_ID",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "ORD_ID",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CARR_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SVC_LVL_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "TRK_NBR",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SHP_DT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DLVR_DT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "EST_DLVR_DT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PKG_WT_OZ",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "FRT_CST_CENTS",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SIG_RQRD_FLG",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "SHPMT_ID"
+      ],
+      "foreign_keys": [
+        {
+          "column": "ORD_ID",
+          "ref_table": "ORD_HDR",
+          "ref_column": "ORD_ID"
+        }
+      ]
+    },
+    {
+      "name": "PYMT",
+      "columns": [
+        {
+          "name": "PYMT_ID",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "ORD_ID",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PYMT_MTHD_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "INSTLMT_CNT",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PYMT_AMT",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PYMT_TS",
+          "type": "timestamp",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PYMT_STS_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CARD_LST4",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "AUTH_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "GTWY_TXN_ID",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "PYMT_ID"
+      ],
+      "foreign_keys": [
+        {
+          "column": "ORD_ID",
+          "ref_table": "ORD_HDR",
+          "ref_column": "ORD_ID"
+        }
+      ]
+    },
+    {
+      "name": "AUD_LOG",
+      "columns": [
+        {
+          "name": "AUD_ID",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "TBL_NM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "REC_ID",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ACTN_CD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CHG_TS",
+          "type": "timestamp",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "USR_ID",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "AUD_ID"
+      ],
+      "foreign_keys": []
+    }
+  ]
+}

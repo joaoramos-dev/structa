@@ -7,6 +7,7 @@ members = [
     "structa",
     "structa-api",
     "structa-core",
+    "structa-datagen",
 ]
 
 [[package]]
@@ -100,6 +101,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44", size = 27697, upload-time = "2022-10-25T02:36:22.414Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6", size = 25335, upload-time = "2022-10-25T02:36:20.889Z" },
+]
+
+[[package]]
+name = "faker"
+version = "40.83.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "tzdata", marker = "sys_platform == 'win32'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ec/2d/f340b04ecfbaa0e3e74669eb5b1e5a3a99f2827aabda3fd22115bcb4b998/faker-40.83.0.tar.gz", hash = "sha256:f3eccb1df45a24323b374a7a4c9a3bf2ed3cac6d22b82651a6e0f312cf662c73", size = 2052136, upload-time = "2026-12-17T18:08:06.333Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ed/5f/9400d7011cb65f18de9fd74fe47596bf03a2b2a91e5df25f64d649b6960a/faker-40.83.0-py3-none-any.whl", hash = "sha256:0e801b48607cb527c5b8758fb69f07fd5e627ac022e86882fbfb97e7db4273dc", size = 2081735, upload-time = "2026-12-17T18:08:04.742Z" },
 ]
 
 [[package]]
@@ -564,6 +577,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "structa-api" },
     { name = "structa-core" },
+    { name = "structa-datagen" },
 ]
 
 [package.dev-dependencies]
@@ -573,12 +587,14 @@ dev = [
     { name = "mypy" },
     { name = "pytest" },
     { name = "ruff" },
+    { name = "types-pyyaml" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "structa-api", editable = "apps/api" },
     { name = "structa-core", editable = "packages/core" },
+    { name = "structa-datagen", editable = "packages/datagen" },
 ]
 
 [package.metadata.requires-dev]
@@ -588,6 +604,7 @@ dev = [
     { name = "mypy", specifier = ">=2.5.0" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.7" },
+    { name = "types-pyyaml", specifier = ">=6.0" },
 ]
 
 [[package]]
@@ -617,6 +634,31 @@ requires-dist = [
 name = "structa-core"
 version = "0.0.0"
 source = { editable = "packages/core" }
+dependencies = [
+    { name = "pydantic" },
+    { name = "pyyaml" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "pydantic", specifier = ">=2.14.4" },
+    { name = "pyyaml", specifier = ">=6.0" },
+]
+
+[[package]]
+name = "structa-datagen"
+version = "0.0.0"
+source = { editable = "packages/datagen" }
+dependencies = [
+    { name = "faker" },
+    { name = "structa-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "faker", specifier = ">=40.83.0" },
+    { name = "structa-core", editable = "packages/core" },
+]
 
 [[package]]
 name = "truststore"
@@ -625,6 +667,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/ee/9f/c5201d42a484c061e528825fc8e2d565f5abd50a4ced6fb7d29c4ec99b2b/truststore-0.10.5.tar.gz", hash = "sha256:30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd", size = 28091, upload-time = "2026-10-12T22:27:31.808Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl", hash = "sha256:9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c", size = 19017, upload-time = "2026-10-12T22:27:30.377Z" },
+]
+
+[[package]]
+name = "types-pyyaml"
+version = "6.0.12.20261217"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/9a/37/1e224390143c8abdfba444586e5f393b237aea10ae2811316d02ee108b7d/types_pyyaml-6.0.12.20261217.tar.gz", hash = "sha256:34474947c7dde601b2afef65857add97b9abd5a3f22b84b57202aa5449db892f", size = 19390, upload-time = "2026-12-17T07:51:55.656Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/94/59/bbfe6fc3205ac9bdd33ccf4814ad076e756aedd603bb9bf3454db4c32cfe/types_pyyaml-6.0.12.20261217-py3-none-any.whl", hash = "sha256:046572601c2bbc19561b8dbc9f9c1fdc3e8c560230f9b36f10c1dcc00e50731d", size = 21488, upload-time = "2026-12-17T07:51:54.898Z" },
 ]
 
 [[package]]

@@ -1,0 +1,652 @@
+{
+  "system": "loja_b",
+  "tables": [
+    {
+      "name": "CLIENTES",
+      "columns": [
+        {
+          "name": "CD_CLI",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "NM_CLI",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NM_MAE",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DS_EMAIL",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NR_TEL_DDD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NR_TEL",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DT_NASC",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NR_CPF",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NR_RG",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CD_SEXO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DT_CAD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DT_ULT_ALT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DS_LOGRADOURO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NR_ENDERECO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DS_COMPLEMENTO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DS_BAIRRO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NM_CIDADE",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SG_UF",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NR_CEP",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "FL_ATIVO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "FL_ACEITA_EMAIL",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "TP_CLIENTE",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL_LIMITE_CENT",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "QT_PONTOS",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CD_IDIOMA",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CD_USU_CAD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "FL_EXCLUIDO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DS_OBS",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "CD_CLI"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "PRODUTOS",
+      "columns": [
+        {
+          "name": "CD_PROD",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "CD_REF",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DS_PROD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DS_DETALHADA",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NM_MARCA",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CD_CATEG_SUB",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL_VENDA",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL_CUSTO",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PS_BRUTO_G",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DS_DIMENSOES",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "FL_ATIVO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "QT_ESTOQUE",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "QT_EST_MIN",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DT_CAD_PROD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CD_FORNEC",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CD_NCM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PC_ICMS",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "CD_PROD"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "PEDIDOS",
+      "columns": [
+        {
+          "name": "NR_PED",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "CD_CLI",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DT_PED",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ST_PED",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CD_CANAL",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL_MERC",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL_FRETE",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL_DESC",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL_IMPOSTO",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL_TOTAL",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DS_END_ENTREGA",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DS_END_COBRANCA",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CD_CUPOM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DS_OBS_PED",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "FL_PRESENTE",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DS_MOTIVO_CANC",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NR_NF",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CD_VENDEDOR",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "NR_PED"
+      ],
+      "foreign_keys": [
+        {
+          "column": "CD_CLI",
+          "ref_table": "CLIENTES",
+          "ref_column": "CD_CLI"
+        }
+      ]
+    },
+    {
+      "name": "ITENS_PEDIDO",
+      "columns": [
+        {
+          "name": "ID_ITEM",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "NR_PED",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NR_ITEM",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CD_PROD",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "QT_ITEM",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL_UNIT_CENT",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PC_DESC",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL_TOT_ITEM",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CD_DEPOSITO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "FL_ENCOMENDA",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "ID_ITEM"
+      ],
+      "foreign_keys": [
+        {
+          "column": "NR_PED",
+          "ref_table": "PEDIDOS",
+          "ref_column": "NR_PED"
+        },
+        {
+          "column": "CD_PROD",
+          "ref_table": "PRODUTOS",
+          "ref_column": "CD_PROD"
+        }
+      ]
+    },
+    {
+      "name": "ENTREGAS",
+      "columns": [
+        {
+          "name": "CD_ENTREGA",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "NR_PED",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DS_TRANSP_SERV",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CD_RASTREIO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DT_ENVIO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DT_ENTREGA",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DT_PREV_ENTREGA",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PS_PACOTE_G",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL_FRETE_CENT",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "FL_ASSINATURA",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "CD_ENTREGA"
+      ],
+      "foreign_keys": [
+        {
+          "column": "NR_PED",
+          "ref_table": "PEDIDOS",
+          "ref_column": "NR_PED"
+        }
+      ]
+    },
+    {
+      "name": "PAGAMENTOS",
+      "columns": [
+        {
+          "name": "CD_PAGTO",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "NR_PED",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "TP_PAGTO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "QT_PARCELAS",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL_PAGO_CENT",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DT_PAGTO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "HR_PAGTO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ST_PAGTO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NR_AUTORIZ",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NR_CARTAO_MASC",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CD_TRANSACAO",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "CD_PAGTO"
+      ],
+      "foreign_keys": [
+        {
+          "column": "NR_PED",
+          "ref_table": "PEDIDOS",
+          "ref_column": "NR_PED"
+        }
+      ]
+    }
+  ]
+}

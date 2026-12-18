@@ -1,0 +1,26 @@
+CD_PROD,CD_REF,DS_PROD,DS_DETALHADA,NM_MARCA,CD_CATEG_SUB,VL_VENDA,VL_CUSTO,PS_BRUTO_G,DS_DIMENSOES,FL_ATIVO,QT_ESTOQUE,QT_EST_MIN,DT_CAD_PROD,CD_FORNEC,CD_NCM,PC_ICMS
+1,SKU-00001,Ex Basic,Nesciunt eligendi ab quam repellat eveniet omnis.,Montenegro Co,20.3,2206.69,844.65,14090,27x748x251,S,599,16,24/04/2018,133,27399799,7.00
+2,SKU-00002,Veniam Pro,A vel atque iste illum accusantium sint totam excepturi dolor dolor quasi.,Pastor Co,50.5,2150.66,1645.14,12149,21x826x65,S,315,42,24/12/2019,138,58507354,12.00
+3,SKU-00003,Qui Max,Odio repudiandae quasi molestiae unde sapiente dolorum.,Brito Co,20.2,233.11,177.67,7988,627x269x385,S,285,12,12/03/2018,126,76093277,18.00
+4,SKU-00004,A Pro,Vitae perspiciatis corrupti placeat quam incidunt nulla quaerat rem hic eaque corrupti.,Nogueira Ltda,10.1,2380.83,1640.04,21440,151x213x642,S,28,42,06/07/2019,107,05636572,12.00
+5,SKU-00005,Ipsa Basic,Odit cum earum sed hic in reprehenderit.,Araújo Brasil,40.2,545.96,337.81,21854,97x643x561,S,530,32,07/03/2019,139,87946839,12.00
+6,SKU-00006,Ducimus Pro,Delectus nisi cumque aspernatur quasi illo quae.,Sales Brasil,60.2,71.53,53.87,13865,613x391x710,S,98,46,20/09/2019,119,35794849,18.00
+7,SKU-00007,Nihil Plus,Assumenda odit ab quo delectus quasi.,Rezende Co,10.2,323.19,141.47,18598,566x503x668,S,250,15,15/08/2019,106,04136649,18.00
+8,SKU-00008,Illum Max,Architecto minima tempora maxime sint sunt reprehenderit libero.,Sá Brasil,50.5,631.88,282.16,19216,285x421x106,S,91,9,14/06/2019,107,36282575,18.00
+9,SKU-00009,Accusamus Basic,Esse natus aut natus illo dolor.,Brito Co,30.3,1824.39,911.42,7947,620x707x756,S,884,5,16/10/2018,135,87795335,7.00
+10,SKU-00010,Impedit Basic,Asperiores illo dicta molestiae enim tempora occaecati ex assumenda rem.,Moreira Ltda,60.2,1887.82,1175.81,5403,1047x745x601,S,221,45,22/02/2019,118,70831755,12.00
+11,SKU-00011,Ea Pro,Nobis soluta quaerat pariatur quia ipsam iusto sapiente culpa sint.,Costa Ltda,10.3,2258.75,1082.15,8175,291x165x15,S,353,22,26/09/2019,140,09219726,7.00
+12,SKU-00012,Dolorum Basic,At assumenda perspiciatis architecto adipisci sit debitis aperiam corporis sunt.,Camargo Co,10.3,1376.88,536.22,18357,1160x585x130,S,193,29,09/03/2018,103,19141244,18.00
+13,SKU-00013,Id Max,Corporis necessitatibus eius veniam animi facilis beatae.,Alves Ltda,10.1,1120.16,838.54,2500,233x175x102,S,852,47,21/02/2019,103,63693276,18.00
+14,SKU-00014,Labore Plus,Odit saepe recusandae perferendis repellat et quam ut debitis neque.,Castro Ltda,60.4,1428.91,557.90,2085,174x269x377,S,651,11,28/11/2018,109,71455795,18.00
+15,SKU-00015,Asperiores Basic,Voluptatibus assumenda quasi quos commodi maxime.,Cirino Brasil,60.1,2467.48,1295.38,5285,824x576x321,S,787,29,24/09/2017,111,35843998,18.00
+16,SKU-00016,Iusto Lite,Ex nostrum reprehenderit voluptatum quaerat nesciunt.,Souza Brasil,40.5,317.74,196.54,9308,662x227x722,S,18,29,13/01/2018,122,89789191,7.00
+17,SKU-00017,Voluptate Basic,Reiciendis error eaque temporibus praesentium vitae facere laborum.,Brito Ltda,50.2,1942.54,1251.50,14568,937x63x650,S,798,36,18/05/2019,101,34304686,18.00
+18,SKU-00018,Minima Plus,Porro assumenda libero sed cum iste aperiam.,Sampaio Co,30.3,1278.01,666.55,12551,854x877x546,S,136,19,04/01/2018,132,27892968,12.00
+19,SKU-00019,Eius Max,Veniam pariatur voluptas temporibus illum asperiores facilis.,da Cunha Brasil,40.4,2475.31,1697.32,11761,208x138x723,N,413,41,14/11/2017,121,32473605,12.00
+20,SKU-00020,Blanditiis Lite,Rem nulla minus itaque est quos quisquam repellendus deserunt eum.,Araújo Co,10.3,354.60,215.76,3217,634x864x208,S,124,7,05/06/2019,125,83180424,7.00
+21,SKU-00021,Quas Max,Harum omnis quo provident aliquid autem autem sunt aspernatur ad fugiat porro.,Cavalcante Ltda,20.3,2276.05,1271.99,2814,1173x833x696,S,432,42,06/02/2018,106,31730381,18.00
+22,SKU-00022,Explicabo Pro,Modi pariatur illum quo voluptatibus autem est voluptatem ut rerum culpa consequuntur quis.,Fogaça Brasil,10.1,1566.57,597.47,5708,658x482x22,S,692,30,15/05/2019,119,79956665,12.00
+23,SKU-00023,Laboriosam Max,Vero vero commodi quisquam minus ut voluptatem.,Aparecida Brasil,40.5,1780.44,702.05,22855,55x615x527,S,220,19,18/03/2018,140,97802851,12.00
+24,SKU-00024,Itaque Max,Ipsum magnam pariatur unde harum ab totam ex quo nobis.,Cunha Ltda,30.2,1317.52,724.72,18534,817x345x499,S,486,15,15/05/2019,139,06158288,12.00
+25,SKU-00025,Est Pro,Explicabo laborum aperiam illo corrupti facere rerum magni ducimus nostrum eum.,Correia Brasil,60.4,777.66,438.59,22406,1178x101x734,S,894,18,30/09/2017,139,75700104,7.00

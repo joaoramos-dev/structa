@@ -1,0 +1,121 @@
+NR_PED,CD_CLI,DT_PED,ST_PED,CD_CANAL,VL_MERC,VL_FRETE,VL_DESC,VL_IMPOSTO,VL_TOTAL,DS_END_ENTREGA,DS_END_COBRANCA,CD_CUPOM,DS_OBS_PED,FL_PRESENTE,DS_MOTIVO_CANC,NR_NF,CD_VENDEDOR
+1,9,06/10/2021 01:34,ET,APP,5994.70,14.90,0.00,539.52,6009.60,"Estação da Cruz, 2190;Vieira;RJ;31523-022","Estação da Cruz, 2190;Vieira;RJ;31523-022",,,N,,788399319,8
+2,43,05/08/2023 18:52,ET,SITE,10413.34,29.90,0.00,937.20,10443.24,"Fazenda de Lopes, 2774;Ferreira;ES;34892-634","Fazenda de Lopes, 2774;Ferreira;ES;34892-634",,,N,,980314260,5
+3,44,08/01/2022 05:59,ET,APP,16098.57,0.00,0.00,1448.87,16098.57,"Estação Castro, 3223;Ribeiro;PR;37061-309","Praça Julia da Luz, 1204;Monteiro;PE;43289-526",,Ligar antes,N,,057683435,4
+4,24,18/07/2021 14:23,EN,LOJA,8688.35,0.00,0.00,781.95,8688.35,"Fazenda da Rocha, 671;Dias das Pedras;PA;64181-253","Fazenda da Rocha, 671;Dias das Pedras;PA;64181-253",,,N,,681200892,11
+5,14,04/07/2020 16:26,AB,SITE,6701.37,0.00,0.00,603.12,6701.37,"Favela Joaquim Fernandes, 446;Abreu;BA;90575-640","Favela Joaquim Fernandes, 446;Abreu;BA;90575-640",,Deixar na portaria,N,,610997995,9
+6,21,10/12/2021 23:03,CA,SITE,20879.94,14.90,0.00,1879.19,20894.84,"Morro da Cruz, 2569;Ramos da Serra;RR;48200-306","Morro da Cruz, 2569;Ramos da Serra;RR;48200-306",,Ligar antes,N,FRAUDE,782387487,6
+7,21,11/11/2022 11:55,AB,SITE,5298.86,0.00,0.00,476.90,5298.86,"Morro da Cruz, 2569;Ramos da Serra;RR;48200-306","Morro da Cruz, 2569;Ramos da Serra;RR;48200-306",,,N,,774020262,12
+8,21,22/06/2021 09:18,EN,LOJA,13049.96,19.90,0.00,1174.50,13069.86,"Rua Costela, 777;Sousa das Pedras;RR;93694-604","Morro da Cruz, 2569;Ramos da Serra;RR;48200-306",,,N,,152860234,1
+9,30,01/03/2023 05:18,AB,LOJA,3751.37,0.00,0.00,337.62,3751.37,"Colônia Gabriela Aragão, 1453;Câmara;RJ;57061-019","Colônia Gabriela Aragão, 1453;Câmara;RJ;57061-019",,Ligar antes,N,,053089665,4
+10,42,25/10/2022 03:24,ET,APP,16591.04,49.90,1659.10,1493.19,14981.84,"Condomínio Machado, 3769;Moraes;TO;70834-561","Condomínio Machado, 3769;Moraes;TO;70834-561",PROMO30,Ligar antes,N,,013265656,12
+11,16,29/06/2023 09:01,PG,LOJA,12957.40,29.90,0.00,1166.17,12987.30,"Campo de Rocha, 2063;Sampaio de Vieira;AC;43010-765","Campo de Rocha, 2063;Sampaio de Vieira;AC;43010-765",,Ligar antes,N,,115266856,2
+12,49,27/11/2021 12:33,ET,SITE,11564.99,19.90,0.00,1040.85,11584.89,"Ladeira Rios, 3346;Marques;PE;63578-891","Ladeira Rios, 3346;Marques;PE;63578-891",,,N,,831978039,9
+13,45,22/11/2020 01:59,CA,SITE,6857.00,49.90,0.00,617.13,6906.90,"Chácara Eduardo Vieira, 1059;Cunha do Oeste;SE;19105-014","Chácara Eduardo Vieira, 1059;Cunha do Oeste;SE;19105-014",,Ligar antes,N,CLIENTE,546404610,4
+14,6,12/08/2020 20:57,ET,SITE,7558.24,29.90,0.00,680.24,7588.14,"Lago de Cunha, 2477;das Neves do Norte;RR;02671-122","Fazenda de Casa Grande, 517;Monteiro;PB;31195-302",,,N,,982886149,9
+15,35,02/08/2021 20:00,PG,APP,7475.13,0.00,0.00,672.76,7475.13,"Vila de Aragão, 477;Souza Alegre;AC;64094-949","Setor Alexia Sá, 2908;Campos;SC;42454-218",,,N,,433205312,6
+16,50,23/01/2023 07:26,PG,SITE,5957.90,29.90,0.00,536.21,5987.80,"Núcleo de Viana, 2621;da Cruz;MG;29171-817","Núcleo de Viana, 2621;da Cruz;MG;29171-817",,,N,,743114212,11
+17,15,07/02/2022 04:42,PG,SITE,28744.32,19.90,0.00,2586.99,28764.22,"Área Cassiano, 361;Nogueira Verde;BA;96968-997","Lagoa Rocha, 2478;Silveira;RO;52246-746",,Deixar na portaria,N,,274212878,2
+18,17,26/07/2021 12:14,ET,APP,12909.80,0.00,0.00,1161.88,12909.80,"Trecho Melina Borges, 253;Andrade;RO;01780-461","Trecho Melina Borges, 253;Andrade;RO;01780-461",,,N,,251749809,2
+19,23,13/06/2022 05:23,EN,SITE,20474.03,19.90,0.00,1842.66,20493.93,"Parque de Macedo, 2046;Peixoto Paulista;RJ;28408-876","Trevo Pinto, 779;Carvalho de da Rocha;SP;02319-130",,Deixar na portaria,N,,429994562,4
+20,8,01/09/2023 13:39,ET,APP,1706.08,0.00,0.00,153.55,1706.08,"Ladeira de Almeida, 2723;Rodrigues;RN;26977-958","Ladeira de Almeida, 2723;Rodrigues;RN;26977-958",,,S,,989455525,8
+21,22,15/01/2022 00:24,ET,APP,10839.49,49.90,0.00,975.55,10889.39,"Loteamento Larissa das Neves, 996;Caldeira;CE;97823-688","Loteamento Larissa das Neves, 996;Caldeira;CE;97823-688",,,N,,837264938,2
+22,14,11/04/2020 19:54,AB,SITE,19946.82,19.90,0.00,1795.21,19966.72,"Favela Joaquim Fernandes, 446;Abreu;BA;90575-640","Favela Joaquim Fernandes, 446;Abreu;BA;90575-640",,Deixar na portaria,N,,898283698,4
+23,4,14/12/2021 20:19,EN,SITE,10301.11,14.90,0.00,927.10,10316.01,"Trecho de Ferreira, 2103;da Rocha do Oeste;DF;14513-049","Aeroporto Duarte, 586;Montenegro de Sales;PB;53820-193",,,N,,217318838,2
+24,17,19/01/2021 00:59,ET,APP,9869.92,14.90,0.00,888.29,9884.82,"Trecho Melina Borges, 253;Andrade;RO;01780-461","Trecho Melina Borges, 253;Andrade;RO;01780-461",,Deixar na portaria,N,,560950347,5
+25,17,18/02/2023 06:44,AB,SITE,5977.39,19.90,0.00,537.97,5997.29,"Trecho Melina Borges, 253;Andrade;RO;01780-461","Trecho Melina Borges, 253;Andrade;RO;01780-461",,,N,,995473960,10
+26,36,17/11/2021 10:59,EN,SITE,4387.90,0.00,0.00,394.91,4387.90,"Pátio de Monteiro, 686;Vargas;MA;97708-716","Estrada da Paz, 2469;Vasconcelos;RN;84521-826",,Ligar antes,N,,787828098,11
+27,48,07/10/2020 16:25,CA,SITE,14569.98,0.00,0.00,1311.30,14569.98,"Condomínio de Andrade, 2570;da Luz de das Neves;AP;54011-492","Condomínio de Andrade, 2570;da Luz de das Neves;AP;54011-492",,Ligar antes,N,FRAUDE,836338224,3
+28,42,12/02/2023 08:47,ET,SITE,13888.13,29.90,1388.81,1249.93,12529.22,"Condomínio Machado, 3769;Moraes;TO;70834-561","Condomínio Machado, 3769;Moraes;TO;70834-561",PROMO73,Ligar antes,N,,779973934,4
+29,25,31/07/2021 03:04,EN,SITE,6000.28,49.90,0.00,540.03,6050.18,"Viaduto Barros, 734;Guerra de Freitas;PE;73603-653","Viaduto Barros, 734;Guerra de Freitas;PE;73603-653",,Ligar antes,S,,312611097,8
+30,37,17/06/2023 18:41,PG,APP,6044.21,0.00,0.00,543.98,6044.21,"Colônia de Almeida, 2449;Sá;RO;64640-860","Feira Guerra, 1391;Montenegro;AM;48205-510",,,N,,263871636,2
+31,13,06/04/2020 21:22,EN,LOJA,8926.83,29.90,0.00,803.41,8956.73,"Via Theodoro Castro, 3470;da Costa;MS;19586-543","Ladeira Ana Vitória Câmara, 1790;Correia;RR;07709-687",,Ligar antes,N,,819582120,12
+32,35,15/03/2021 02:27,ET,APP,17545.49,19.90,0.00,1579.09,17565.39,"Conjunto de Souza, 398;Peixoto das Pedras;ES;40040-453","Setor Alexia Sá, 2908;Campos;SC;42454-218",,Deixar na portaria,S,,242697617,7
+33,8,19/01/2020 12:08,PG,SITE,11460.39,49.90,1146.04,1031.44,10364.25,"Ladeira de Almeida, 2723;Rodrigues;RN;26977-958","Ladeira de Almeida, 2723;Rodrigues;RN;26977-958",PROMO68,Ligar antes,N,,004104559,6
+34,12,26/07/2021 04:27,ET,APP,15348.53,29.90,1534.85,1381.37,13843.58,"Conjunto Amanda Campos, 3545;Barros Grande;SP;15131-887","Conjunto Amanda Campos, 3545;Barros Grande;SP;15131-887",PROMO82,,S,,130714077,11
+35,47,19/07/2023 03:54,ET,SITE,5842.21,0.00,0.00,525.80,5842.21,"Loteamento Carvalho, 2124;Duarte;SC;25438-357","Loteamento Carvalho, 2124;Duarte;SC;25438-357",,,N,,995369378,7
+36,19,29/09/2021 10:28,ET,SITE,22964.48,19.90,0.00,2066.80,22984.38,"Rodovia Montenegro, 3352;Garcia;RN;35102-060","Rodovia Montenegro, 3352;Garcia;RN;35102-060",,Deixar na portaria,N,,337288267,4
+37,12,02/03/2020 21:33,CA,LOJA,11033.45,14.90,0.00,993.01,11048.35,"Trecho Agatha Caldeira, 2645;das Neves dos Dourados;MS;76810-137","Conjunto Amanda Campos, 3545;Barros Grande;SP;15131-887",,,N,CLIENTE,419698287,11
+38,21,27/10/2023 22:08,AB,SITE,15449.54,0.00,1544.95,1390.46,13904.59,"Morro da Cruz, 2569;Ramos da Serra;RR;48200-306","Morro da Cruz, 2569;Ramos da Serra;RR;48200-306",PROMO68,Ligar antes,S,,495779820,5
+39,13,30/05/2023 14:02,ET,APP,2240.32,19.90,224.03,201.63,2036.19,"Ladeira Ana Vitória Câmara, 1790;Correia;RR;07709-687","Ladeira Ana Vitória Câmara, 1790;Correia;RR;07709-687",PROMO84,,S,,811226060,8
+40,15,05/07/2020 12:04,ET,SITE,14842.88,0.00,0.00,1335.86,14842.88,"Trecho de da Paz, 1214;Borges;AC;42292-369","Lagoa Rocha, 2478;Silveira;RO;52246-746",,,N,,828969512,1
+41,25,19/04/2020 03:57,EN,APP,12967.95,0.00,1296.80,1167.12,11671.15,"Viaduto Barros, 734;Guerra de Freitas;PE;73603-653","Viaduto Barros, 734;Guerra de Freitas;PE;73603-653",PROMO25,Ligar antes,N,,899543344,1
+42,50,22/12/2022 10:50,EN,SITE,4434.68,14.90,443.47,399.12,4006.11,"Fazenda Valentina Costa, 1875;Machado do Galho;RR;93825-578","Núcleo de Viana, 2621;da Cruz;MG;29171-817",PROMO86,,S,,796254171,4
+43,43,14/07/2021 22:36,EN,APP,6478.07,0.00,0.00,583.03,6478.07,"Fazenda de Lopes, 2774;Ferreira;ES;34892-634","Fazenda de Lopes, 2774;Ferreira;ES;34892-634",,,N,,684957496,7
+44,17,20/02/2020 01:38,ET,SITE,372.98,14.90,0.00,33.57,387.88,"Trecho Melina Borges, 253;Andrade;RO;01780-461","Trecho Melina Borges, 253;Andrade;RO;01780-461",,Ligar antes,S,,246421776,8
+45,26,08/04/2023 03:31,AB,SITE,8882.93,49.90,0.00,799.46,8932.83,"Colônia Gomes, 3081;Rezende das Flores;PI;10752-257","Colônia Gomes, 3081;Rezende das Flores;PI;10752-257",,Deixar na portaria,N,,864584544,5
+46,1,24/10/2022 17:45,PG,LOJA,15253.54,0.00,0.00,1372.82,15253.54,"Vale Cavalcanti, 1999;Novais;CE;19218-223","Vale Cavalcanti, 1999;Novais;CE;19218-223",,,N,,618437708,8
+47,34,23/12/2023 09:41,ET,SITE,3258.53,0.00,0.00,293.27,3258.53,"Favela Thales Gomes, 526;Nogueira de Castro;ES;62422-484","Favela Thales Gomes, 526;Nogueira de Castro;ES;62422-484",,Deixar na portaria,N,,873899336,1
+48,18,17/07/2023 05:41,CA,SITE,2526.76,0.00,0.00,227.41,2526.76,"Passarela Vitor Hugo Novaes, 964;Campos do Oeste;AM;29929-305","Passarela Vitor Hugo Novaes, 964;Campos do Oeste;AM;29929-305",,,N,CLIENTE,211099905,4
+49,1,09/02/2022 19:17,ET,SITE,12376.55,14.90,0.00,1113.89,12391.45,"Vale Cavalcanti, 1999;Novais;CE;19218-223","Vale Cavalcanti, 1999;Novais;CE;19218-223",,,N,,771548101,10
+50,50,26/05/2020 08:12,ET,APP,14645.02,19.90,0.00,1318.05,14664.92,"Núcleo de Viana, 2621;da Cruz;MG;29171-817","Núcleo de Viana, 2621;da Cruz;MG;29171-817",,,N,,047946493,6
+51,48,15/04/2022 14:02,AB,APP,15459.10,19.90,0.00,1391.32,15479.00,"Campo Barbosa, 1725;Santos Grande;RS;69772-399","Condomínio de Andrade, 2570;da Luz de das Neves;AP;54011-492",,Deixar na portaria,N,,875178710,6
+52,23,25/02/2021 07:51,AB,SITE,2556.02,0.00,0.00,230.04,2556.02,"Trevo Pinto, 779;Carvalho de da Rocha;SP;02319-130","Trevo Pinto, 779;Carvalho de da Rocha;SP;02319-130",,,N,,873543022,12
+53,34,02/10/2021 19:14,ET,LOJA,7966.72,19.90,796.67,717.00,7189.95,"Favela Thales Gomes, 526;Nogueira de Castro;ES;62422-484","Favela Thales Gomes, 526;Nogueira de Castro;ES;62422-484",PROMO21,,N,,558246171,4
+54,9,15/04/2022 19:53,EN,SITE,5032.91,0.00,0.00,452.96,5032.91,"Estação da Cruz, 2190;Vieira;RJ;31523-022","Estação da Cruz, 2190;Vieira;RJ;31523-022",,,N,,212969326,1
+55,2,18/01/2020 09:44,EN,APP,2119.42,0.00,0.00,190.75,2119.42,"Núcleo Liz Campos, 2557;Cunha;RO;55761-296","Núcleo Liz Campos, 2557;Cunha;RO;55761-296",,,N,,875876703,11
+56,1,14/10/2020 09:27,EN,APP,7770.16,49.90,0.00,699.31,7820.06,"Vale Cavalcanti, 1999;Novais;CE;19218-223","Vale Cavalcanti, 1999;Novais;CE;19218-223",,Ligar antes,N,,683789069,10
+57,4,16/10/2021 19:05,EN,SITE,9439.10,0.00,943.91,849.52,8495.19,"Aeroporto Duarte, 586;Montenegro de Sales;PB;53820-193","Aeroporto Duarte, 586;Montenegro de Sales;PB;53820-193",PROMO40,Ligar antes,N,,857184915,6
+58,5,08/07/2022 12:41,PG,SITE,8713.12,19.90,0.00,784.18,8733.02,"Favela Bianca Viana, 3740;Lopes;PI;91240-282","Favela Bianca Viana, 3740;Lopes;PI;91240-282",,,N,,317068549,2
+59,40,08/07/2021 10:58,AB,SITE,20189.65,0.00,0.00,1817.07,20189.65,"Setor Sá, 494;Pimenta;PE;23226-955","Setor Sá, 494;Pimenta;PE;23226-955",,,N,,375993011,5
+60,45,13/02/2020 13:29,ET,APP,12695.30,0.00,0.00,1142.58,12695.30,"Chácara Eduardo Vieira, 1059;Cunha do Oeste;SE;19105-014","Chácara Eduardo Vieira, 1059;Cunha do Oeste;SE;19105-014",,,N,,300063529,9
+61,4,17/12/2023 01:36,ET,SITE,3632.74,0.00,0.00,326.95,3632.74,"Loteamento de Martins, 1844;Aragão;MT;57402-211","Aeroporto Duarte, 586;Montenegro de Sales;PB;53820-193",,,N,,360000718,8
+62,4,19/11/2022 19:38,ET,SITE,20320.38,0.00,0.00,1828.83,20320.38,"Aeroporto Duarte, 586;Montenegro de Sales;PB;53820-193","Aeroporto Duarte, 586;Montenegro de Sales;PB;53820-193",,,N,,714832046,12
+63,38,08/08/2021 19:45,EN,APP,7291.14,0.00,0.00,656.20,7291.14,"Estação Guerra, 1463;Montenegro;PI;93244-637","Estação Guerra, 1463;Montenegro;PI;93244-637",,Deixar na portaria,N,,020251184,12
+64,18,03/09/2022 20:12,ET,APP,5199.51,0.00,0.00,467.96,5199.51,"Passarela Vitor Hugo Novaes, 964;Campos do Oeste;AM;29929-305","Passarela Vitor Hugo Novaes, 964;Campos do Oeste;AM;29929-305",,,N,,284087087,11
+65,29,10/10/2020 13:25,ET,SITE,549.42,29.90,0.00,49.45,579.32,"Loteamento Allana Brito, 2187;da Rocha de Mendonça;PB;96383-745","Vale Sá, 121;Caldeira das Flores;MS;89960-732",,,N,,484557332,5
+66,16,29/03/2023 18:44,AB,SITE,2074.65,0.00,0.00,186.72,2074.65,"Campo de Rocha, 2063;Sampaio de Vieira;AC;43010-765","Campo de Rocha, 2063;Sampaio de Vieira;AC;43010-765",,Ligar antes,N,,145973473,9
+67,9,29/03/2022 15:14,ET,APP,6752.83,14.90,0.00,607.75,6767.73,"Estação da Cruz, 2190;Vieira;RJ;31523-022","Estação da Cruz, 2190;Vieira;RJ;31523-022",,Deixar na portaria,N,,414247407,2
+68,14,22/08/2020 14:32,ET,SITE,5980.10,49.90,0.00,538.21,6030.00,"Condomínio de Mendonça, 1941;Sousa;SC;52875-125","Favela Joaquim Fernandes, 446;Abreu;BA;90575-640",,,N,,661513386,2
+69,5,15/11/2020 20:27,ET,LOJA,16683.32,19.90,1668.33,1501.50,15034.89,"Vale de Rezende, 29;Nunes;TO;74896-675","Favela Bianca Viana, 3740;Lopes;PI;91240-282",PROMO55,,N,,249227117,2
+70,18,24/03/2021 23:33,PG,SITE,2023.82,19.90,0.00,182.14,2043.72,"Passarela Vitor Hugo Novaes, 964;Campos do Oeste;AM;29929-305","Passarela Vitor Hugo Novaes, 964;Campos do Oeste;AM;29929-305",,,N,,226854128,5
+71,13,24/11/2020 14:00,ET,APP,1566.57,29.90,0.00,140.99,1596.47,"Ladeira Ana Vitória Câmara, 1790;Correia;RR;07709-687","Ladeira Ana Vitória Câmara, 1790;Correia;RR;07709-687",,,N,,204191722,12
+72,47,23/04/2023 23:47,PG,APP,13246.09,0.00,0.00,1192.15,13246.09,"Loteamento Carvalho, 2124;Duarte;SC;25438-357","Loteamento Carvalho, 2124;Duarte;SC;25438-357",,,N,,485599076,5
+73,17,06/04/2022 00:50,ET,SITE,2594.08,19.90,0.00,233.47,2613.98,"Fazenda Maria Luiza Pereira, 3581;Aparecida;PA;59523-999","Trecho Melina Borges, 253;Andrade;RO;01780-461",,Deixar na portaria,N,,143385137,5
+74,12,11/05/2020 14:55,PG,APP,13701.82,29.90,0.00,1233.16,13731.72,"Conjunto Amanda Campos, 3545;Barros Grande;SP;15131-887","Conjunto Amanda Campos, 3545;Barros Grande;SP;15131-887",,Deixar na portaria,N,,971183214,2
+75,47,02/05/2022 23:20,CA,SITE,17843.46,0.00,0.00,1605.91,17843.46,"Loteamento Carvalho, 2124;Duarte;SC;25438-357","Loteamento Carvalho, 2124;Duarte;SC;25438-357",,,N,ESTOQUE,357395215,6
+76,37,09/12/2020 20:30,ET,SITE,17860.05,14.90,0.00,1607.40,17874.95,"Feira Guerra, 1391;Montenegro;AM;48205-510","Feira Guerra, 1391;Montenegro;AM;48205-510",,,N,,010596282,9
+77,23,17/12/2020 21:52,CA,APP,16114.16,0.00,0.00,1450.27,16114.16,"Trevo Pinto, 779;Carvalho de da Rocha;SP;02319-130","Trevo Pinto, 779;Carvalho de da Rocha;SP;02319-130",,,N,ESTOQUE,052368587,1
+78,32,25/06/2020 05:40,ET,SITE,7438.38,0.00,0.00,669.45,7438.38,"Aeroporto Caldeira, 21;Pastor;SC;41461-789","Aeroporto Caldeira, 21;Pastor;SC;41461-789",,,N,,794369677,4
+79,5,20/08/2023 00:16,AB,SITE,22363.96,0.00,0.00,2012.76,22363.96,"Favela Bianca Viana, 3740;Lopes;PI;91240-282","Favela Bianca Viana, 3740;Lopes;PI;91240-282",,,N,,413676966,4
+80,18,18/04/2020 21:32,ET,SITE,23234.46,49.90,0.00,2091.10,23284.36,"Distrito Pietro Cardoso, 1966;da Rocha;ES;07787-999","Passarela Vitor Hugo Novaes, 964;Campos do Oeste;AM;29929-305",,Deixar na portaria,N,,958498251,5
+81,32,26/09/2022 10:28,ET,SITE,15020.44,49.90,0.00,1351.84,15070.34,"Aeroporto Caldeira, 21;Pastor;SC;41461-789","Aeroporto Caldeira, 21;Pastor;SC;41461-789",,Deixar na portaria,N,,016514840,4
+82,7,19/12/2020 13:55,PG,SITE,10409.08,49.90,1040.91,936.82,9418.07,"Viaduto Isabela Alves, 1802;Cassiano;PR;55214-970","Chácara Bianca Albuquerque, 2831;Rios;SP;92914-565",PROMO97,,N,,675375728,12
+83,28,22/02/2023 04:50,ET,SITE,5663.46,14.90,566.35,509.71,5112.01,"Área Campos, 3893;Rezende;RO;98964-375","Travessa de Casa Grande, 2685;Aragão;MT;81531-841",PROMO69,,N,,296289697,4
+84,18,05/04/2022 05:27,ET,SITE,3231.92,19.90,0.00,290.87,3251.82,"Passarela Vitor Hugo Novaes, 964;Campos do Oeste;AM;29929-305","Passarela Vitor Hugo Novaes, 964;Campos do Oeste;AM;29929-305",,,N,,169094798,3
+85,20,25/12/2021 14:15,CA,APP,20309.77,19.90,0.00,1827.88,20329.67,"Chácara Aragão, 837;Jesus de da Mota;RN;17833-849","Chácara Aragão, 837;Jesus de da Mota;RN;17833-849",,,N,ESTOQUE,516206702,2
+86,1,04/09/2023 22:00,ET,APP,15296.22,14.90,0.00,1376.66,15311.12,"Fazenda Liz Silva, 658;Casa Grande de Duarte;DF;69530-726","Vale Cavalcanti, 1999;Novais;CE;19218-223",,,N,,532055337,5
+87,8,02/07/2022 14:52,PG,APP,14390.23,49.90,1439.02,1295.12,13001.11,"Ladeira de Almeida, 2723;Rodrigues;RN;26977-958","Ladeira de Almeida, 2723;Rodrigues;RN;26977-958",PROMO63,Deixar na portaria,N,,680706563,10
+88,26,08/09/2021 03:17,ET,SITE,4080.98,19.90,0.00,367.29,4100.88,"Colônia Gomes, 3081;Rezende das Flores;PI;10752-257","Colônia Gomes, 3081;Rezende das Flores;PI;10752-257",,,N,,476914143,10
+89,5,10/08/2023 15:56,ET,SITE,10611.32,49.90,1061.13,955.02,9600.09,"Favela Bianca Viana, 3740;Lopes;PI;91240-282","Favela Bianca Viana, 3740;Lopes;PI;91240-282",PROMO23,,S,,082451281,2
+90,22,19/05/2022 01:05,ET,SITE,6932.68,19.90,0.00,623.94,6952.58,"Loteamento Larissa das Neves, 996;Caldeira;CE;97823-688","Loteamento Larissa das Neves, 996;Caldeira;CE;97823-688",,,N,,204162488,10
+91,21,23/11/2022 18:33,EN,SITE,10302.01,14.90,0.00,927.18,10316.91,"Morro da Cruz, 2569;Ramos da Serra;RR;48200-306","Morro da Cruz, 2569;Ramos da Serra;RR;48200-306",,,N,,763186310,11
+92,39,05/02/2023 06:30,ET,APP,5381.35,29.90,538.14,484.32,4873.11,"Colônia da Mata, 2118;Melo do Galho;MA;72561-350","Colônia da Mata, 2118;Melo do Galho;MA;72561-350",PROMO93,,N,,190383008,2
+93,40,18/03/2023 06:17,ET,SITE,664.36,49.90,0.00,59.79,714.26,"Setor Sá, 494;Pimenta;PE;23226-955","Setor Sá, 494;Pimenta;PE;23226-955",,Ligar antes,S,,666762276,10
+94,24,20/03/2020 12:33,ET,APP,12369.89,0.00,0.00,1113.29,12369.89,"Fazenda da Rocha, 671;Dias das Pedras;PA;64181-253","Fazenda da Rocha, 671;Dias das Pedras;PA;64181-253",,Ligar antes,N,,907881459,1
+95,31,08/02/2021 08:51,EN,APP,9663.94,29.90,0.00,869.75,9693.84,"Via de Vieira, 970;Novaes de Sá;DF;64166-548","Via de Vieira, 970;Novaes de Sá;DF;64166-548",,Deixar na portaria,N,,031536689,3
+96,43,24/12/2022 18:42,ET,APP,3353.85,0.00,0.00,301.85,3353.85,"Colônia de das Neves, 983;Macedo Paulista;PE;55467-945","Fazenda de Lopes, 2774;Ferreira;ES;34892-634",,,N,,650233934,8
+97,44,14/03/2023 07:26,ET,LOJA,10903.59,29.90,0.00,981.32,10933.49,"Praça Julia da Luz, 1204;Monteiro;PE;43289-526","Praça Julia da Luz, 1204;Monteiro;PE;43289-526",,,N,,268612755,10
+98,18,30/10/2020 20:52,ET,LOJA,5040.72,14.90,0.00,453.66,5055.62,"Favela Correia, 3658;Melo de Goiás;MA;43002-819","Passarela Vitor Hugo Novaes, 964;Campos do Oeste;AM;29929-305",,Deixar na portaria,N,,330577060,3
+99,36,17/07/2022 06:30,ET,SITE,15022.73,0.00,0.00,1352.05,15022.73,"Estrada da Paz, 2469;Vasconcelos;RN;84521-826","Estrada da Paz, 2469;Vasconcelos;RN;84521-826",,Ligar antes,N,,268787531,9
+100,3,18/07/2023 23:43,ET,APP,4805.06,29.90,480.51,432.46,4354.45,"Rodovia Teixeira, 1409;Leão;RO;78771-583","Rodovia Teixeira, 1409;Leão;RO;78771-583",PROMO53,Ligar antes,N,,764943920,4
+101,1,25/05/2022 11:44,ET,APP,7895.94,14.90,0.00,710.63,7910.84,"Sítio de da Cruz, 970;Pimenta;PI;04634-691","Vale Cavalcanti, 1999;Novais;CE;19218-223",,,N,,027800902,8
+102,8,15/10/2023 14:42,AB,APP,7425.93,14.90,742.59,668.33,6698.24,"Ladeira de Almeida, 2723;Rodrigues;RN;26977-958","Ladeira de Almeida, 2723;Rodrigues;RN;26977-958",PROMO76,Ligar antes,N,,838717209,5
+103,21,18/07/2020 23:33,EN,LOJA,10685.89,49.90,0.00,961.73,10735.79,"Residencial Felipe Barbosa, 2900;Souza;DF;59265-878","Morro da Cruz, 2569;Ramos da Serra;RR;48200-306",,,N,,094331952,12
+104,38,18/12/2021 10:37,EN,LOJA,777.66,0.00,0.00,69.99,777.66,"Praia Eduarda Pacheco, 454;da Cunha Alegre;MT;62588-551","Estação Guerra, 1463;Montenegro;PI;93244-637",,,N,,213079247,9
+105,44,17/12/2020 05:16,ET,SITE,1459.51,19.90,145.95,131.36,1333.46,"Praça Julia da Luz, 1204;Monteiro;PE;43289-526","Praça Julia da Luz, 1204;Monteiro;PE;43289-526",PROMO82,,N,,828374911,3
+106,23,15/01/2020 23:24,ET,SITE,5497.07,0.00,0.00,494.74,5497.07,"Trevo Pinto, 779;Carvalho de da Rocha;SP;02319-130","Trevo Pinto, 779;Carvalho de da Rocha;SP;02319-130",,,N,,662486699,7
+107,9,04/11/2021 21:35,ET,SITE,9087.09,0.00,0.00,817.84,9087.09,"Estação da Cruz, 2190;Vieira;RJ;31523-022","Estação da Cruz, 2190;Vieira;RJ;31523-022",,,N,,211649837,4
+108,12,15/05/2023 11:14,CA,APP,7054.13,49.90,0.00,634.87,7104.03,"Conjunto Amanda Campos, 3545;Barros Grande;SP;15131-887","Conjunto Amanda Campos, 3545;Barros Grande;SP;15131-887",,,N,CLIENTE,169269880,3
+109,39,14/01/2021 02:48,CA,LOJA,4441.46,0.00,444.15,399.73,3997.31,"Colônia da Mata, 2118;Melo do Galho;MA;72561-350","Colônia da Mata, 2118;Melo do Galho;MA;72561-350",PROMO21,Ligar antes,N,FRAUDE,750385211,8
+110,18,26/12/2022 23:40,CA,SITE,26340.35,14.90,2634.04,2370.63,23721.21,"Passarela Vitor Hugo Novaes, 964;Campos do Oeste;AM;29929-305","Passarela Vitor Hugo Novaes, 964;Campos do Oeste;AM;29929-305",PROMO70,,S,ESTOQUE,168066254,12
+111,8,26/04/2023 15:43,ET,SITE,7179.08,14.90,0.00,646.12,7193.98,"Ladeira de Almeida, 2723;Rodrigues;RN;26977-958","Ladeira de Almeida, 2723;Rodrigues;RN;26977-958",,,N,,574561803,5
+112,31,10/04/2023 05:35,EN,SITE,9057.28,29.90,905.73,815.16,8181.45,"Via de Vieira, 970;Novaes de Sá;DF;64166-548","Via de Vieira, 970;Novaes de Sá;DF;64166-548",PROMO43,,N,,259936893,4
+113,47,12/10/2023 14:59,PG,APP,3063.77,0.00,306.38,275.74,2757.39,"Loteamento Carvalho, 2124;Duarte;SC;25438-357","Loteamento Carvalho, 2124;Duarte;SC;25438-357",PROMO31,Deixar na portaria,S,,839564683,2
+114,46,05/02/2021 14:52,ET,SITE,3614.00,0.00,361.40,325.26,3252.60,"Travessa Fogaça, 435;Oliveira dos Dourados;DF;51993-494","Travessa Fogaça, 435;Oliveira dos Dourados;DF;51993-494",PROMO50,Ligar antes,N,,150547560,2
+115,13,28/02/2021 04:59,PG,APP,5249.32,19.90,0.00,472.44,5269.22,"Loteamento Ana Vitória da Cunha, 3305;Barbosa;AL;99053-210","Ladeira Ana Vitória Câmara, 1790;Correia;RR;07709-687",,,N,,341009670,7
+116,39,27/09/2020 06:51,ET,SITE,11293.75,0.00,0.00,1016.44,11293.75,"Colônia da Mata, 2118;Melo do Galho;MA;72561-350","Colônia da Mata, 2118;Melo do Galho;MA;72561-350",,Ligar antes,N,,413900991,6
+117,23,21/08/2021 02:23,AB,SITE,11242.81,0.00,1124.28,1011.85,10118.53,"Morro Yuri Brito, 3655;Pastor;BA;70746-953","Trevo Pinto, 779;Carvalho de da Rocha;SP;02319-130",PROMO88,Deixar na portaria,N,,210486112,11
+118,20,14/09/2023 04:44,EN,SITE,10682.64,14.90,0.00,961.44,10697.54,"Chácara Aragão, 837;Jesus de da Mota;RN;17833-849","Chácara Aragão, 837;Jesus de da Mota;RN;17833-849",,,S,,215251063,7
+119,2,19/08/2021 11:18,PG,LOJA,27193.72,0.00,2719.37,2447.43,24474.35,"Vila de Silva, 3105;Camargo Alegre;AP;77876-041","Núcleo Liz Campos, 2557;Cunha;RO;55761-296",PROMO16,Deixar na portaria,N,,384128438,2
+120,15,19/02/2022 12:44,EN,SITE,16283.82,14.90,0.00,1465.54,16298.72,"Lagoa Rocha, 2478;Silveira;RO;52246-746","Lagoa Rocha, 2478;Silveira;RO;52246-746",,,N,,403148494,5

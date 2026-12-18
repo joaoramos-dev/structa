@@ -29,6 +29,25 @@ jobs:
       - run: uv run lint-imports
       - run: uv run pytest
 
+  datasets:
+    name: Datasets (reproducible, gold verified, test frozen)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.17"
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Regenerating data and review sheets changes nothing
+        run: |
+          uv run structa-datagen generate
+          uv run structa-datagen review
+          git diff --exit-code -- datasets
+          test -z "$(git status --porcelain -- datasets)"
+      - name: Gold standards, consistency, test minimums and test.lock
+        run: uv run structa-datagen verify
+
   web:
     name: Web (lint, types, tests, build)
     runs-on: ubuntu-latest

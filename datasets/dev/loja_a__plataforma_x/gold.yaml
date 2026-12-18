@@ -1,0 +1,287 @@
+# Gold standard for the development pair. Hand-written; checked by
+# `structa-datagen verify` against both schemas and the generated data.
+pair: loja_a__plataforma_x
+split: dev
+source_system: loja_a
+target_system: plataforma_x
+
+mappings:
+  # --- CUST_MSTR -> customers
+  - {target: customers.id, sources: [CUST_MSTR.CUST_ID], difficulty: easy}
+  - target: customers.full_name
+    sources: [CUST_MSTR.CUST_FST_NM, CUST_MSTR.CUST_LST_NM]
+    transforms: [{kind: concat, separator: " "}]
+    difficulty: medium
+    tags: [abbreviation]
+  - {target: customers.email, sources: [CUST_MSTR.CUST_EMAIL_ADDR], difficulty: easy}
+  - {target: customers.phone, sources: [CUST_MSTR.PHN_NBR], difficulty: medium, tags: [abbreviation]}
+  - target: customers.birth_date
+    sources: [CUST_MSTR.BRTH_DT]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: medium
+    tags: [abbreviation, date_format]
+  - target: customers.document_number
+    sources: [CUST_MSTR.TAX_ID]
+    difficulty: hard
+    tags: [synonym]
+    note: TAX_ID holds the CPF, the Brazilian personal tax number.
+  - target: customers.created_at
+    sources: [CUST_MSTR.CRT_TS]
+    transforms: [{kind: parse_date, format: "%Y%m%d%H%M%S", output: timestamp}]
+    difficulty: medium
+    tags: [abbreviation, date_format]
+  - {target: customers.address_street, sources: [CUST_MSTR.ADDR_LN1], difficulty: medium, tags: [abbreviation]}
+  - {target: customers.address_complement, sources: [CUST_MSTR.ADDR_LN2], difficulty: medium, tags: [abbreviation]}
+  - {target: customers.address_district, sources: [CUST_MSTR.NBRHD_NM], difficulty: hard, tags: [abbreviation, synonym]}
+  - {target: customers.address_city, sources: [CUST_MSTR.ADDR_CITY], difficulty: easy}
+  - target: customers.address_state
+    sources: [CUST_MSTR.ADDR_ST]
+    difficulty: medium
+    tags: [abbreviation, decoy]
+    note: ST is state, not street or status.
+  - {target: customers.address_zip, sources: [CUST_MSTR.ADDR_ZIP_CD], difficulty: easy}
+  - target: customers.is_active
+    sources: [CUST_MSTR.ACTV_FLG]
+    transforms: [{kind: map_values, mapping: {"Y": "true", "N": "false"}}]
+    difficulty: medium
+    tags: [codes]
+  - target: customers.marketing_opt_in
+    sources: [CUST_MSTR.MKT_OPT_IN]
+    transforms: [{kind: map_values, mapping: {"Y": "true", "N": "false"}}]
+    difficulty: medium
+    tags: [codes]
+  - target: customers.segment
+    sources: [CUST_MSTR.CUST_SEG_CD]
+    transforms: [{kind: map_values, mapping: {R: retail, W: wholesale, V: vip}}]
+    difficulty: medium
+    tags: [codes]
+  - {target: customers.credit_limit, sources: [CUST_MSTR.CR_LMT_AMT], difficulty: medium, tags: [abbreviation]}
+  - target: customers.preferred_language
+    sources: [CUST_MSTR.PREF_LANG_CD]
+    transforms: [{kind: map_values, mapping: {PT: pt-BR, EN: en-US}}]
+    difficulty: medium
+    tags: [codes]
+  - {target: customers.loyalty_points, sources: [CUST_MSTR.LYLTY_PTS], difficulty: medium, tags: [abbreviation]}
+
+  # --- PROD_MSTR -> products
+  - {target: products.id, sources: [PROD_MSTR.PROD_ID], difficulty: easy}
+  - {target: products.sku, sources: [PROD_MSTR.SKU_CD], difficulty: easy}
+  - target: products.name
+    sources: [PROD_MSTR.PROD_DESC]
+    difficulty: hard
+    tags: [synonym, decoy]
+    note: PROD_DESC is the short product name; the long text is PROD_LONG_DESC.
+  - {target: products.description, sources: [PROD_MSTR.PROD_LONG_DESC], difficulty: medium}
+  - {target: products.brand, sources: [PROD_MSTR.BRND_NM], difficulty: easy, tags: [abbreviation]}
+  - target: products.category
+    sources: [PROD_MSTR.CAT_CD]
+    transforms:
+      - kind: map_values
+        mapping: {ELE: electronics, HOM: home, SPT: sports, BOK: books, TOY: toys, BTY: beauty}
+    difficulty: medium
+    tags: [codes]
+  - target: products.price
+    sources: [PROD_MSTR.UNIT_PRC_CENTS]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: medium
+    tags: [units]
+  - target: products.cost
+    sources: [PROD_MSTR.UNIT_CST_CENTS]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: medium
+    tags: [units, abbreviation]
+  - target: products.weight_kg
+    sources: [PROD_MSTR.WT_LB]
+    transforms: [{kind: scale, factor: "0.45359237", ndigits: 3}]
+    difficulty: medium
+    tags: [units]
+  - target: products.height_cm
+    sources: [PROD_MSTR.PROD_HT_IN]
+    transforms: [{kind: scale, factor: "2.54", ndigits: 1}]
+    difficulty: medium
+    tags: [units, abbreviation]
+  - target: products.width_cm
+    sources: [PROD_MSTR.PROD_WD_IN]
+    transforms: [{kind: scale, factor: "2.54", ndigits: 1}]
+    difficulty: medium
+    tags: [units, abbreviation]
+  - target: products.depth_cm
+    sources: [PROD_MSTR.PROD_DP_IN]
+    transforms: [{kind: scale, factor: "2.54", ndigits: 1}]
+    difficulty: hard
+    tags: [units, abbreviation]
+  - target: products.is_active
+    sources: [PROD_MSTR.ACTV_IND]
+    transforms: [{kind: map_values, mapping: {"Y": "true", "N": "false"}}]
+    difficulty: medium
+    tags: [codes]
+  - {target: products.stock_quantity, sources: [PROD_MSTR.STK_QTY], difficulty: medium, tags: [abbreviation]}
+  - {target: products.created_on, sources: [PROD_MSTR.CRT_DT], difficulty: medium, tags: [abbreviation]}
+
+  # --- ORD_HDR -> orders
+  - {target: orders.id, sources: [ORD_HDR.ORD_ID], difficulty: easy}
+  - {target: orders.customer_id, sources: [ORD_HDR.CUST_ID], difficulty: easy}
+  - target: orders.placed_at
+    sources: [ORD_HDR.ORD_DT, ORD_HDR.ORD_TM]
+    transforms:
+      - {kind: concat, separator: " "}
+      - {kind: parse_date, format: "%Y%m%d %H%M", output: timestamp}
+    difficulty: hard
+    tags: [date_format]
+  - target: orders.status
+    sources: [ORD_HDR.ORD_STS_CD]
+    transforms:
+      - kind: map_values
+        mapping: {P: pending, A: paid, S: shipped, D: delivered, C: cancelled}
+    difficulty: medium
+    tags: [codes]
+  - target: orders.channel
+    sources: [ORD_HDR.CHNL_CD]
+    transforms: [{kind: map_values, mapping: {W: web, M: app, S: store}}]
+    difficulty: medium
+    tags: [codes]
+  - {target: orders.currency, sources: [ORD_HDR.CRNCY_CD], difficulty: easy, tags: [abbreviation]}
+  - {target: orders.subtotal, sources: [ORD_HDR.SUB_TOT_AMT], difficulty: medium, tags: [abbreviation]}
+  - {target: orders.shipping_fee, sources: [ORD_HDR.SHP_FEE_AMT], difficulty: medium, tags: [abbreviation]}
+  - {target: orders.discount_amount, sources: [ORD_HDR.DSCNT_AMT], difficulty: medium, tags: [abbreviation]}
+  - {target: orders.total, sources: [ORD_HDR.ORD_TOT_AMT], difficulty: easy}
+  - target: orders.ship_street
+    sources: [ORD_HDR.SHP_ADDR_TXT]
+    transforms: [{kind: split, separator: "|", index: 0}]
+    difficulty: hard
+    tags: [packed]
+  - target: orders.ship_city
+    sources: [ORD_HDR.SHP_ADDR_TXT]
+    transforms: [{kind: split, separator: "|", index: 1}]
+    difficulty: hard
+    tags: [packed]
+  - target: orders.ship_state
+    sources: [ORD_HDR.SHP_ADDR_TXT]
+    transforms: [{kind: split, separator: "|", index: 2}]
+    difficulty: hard
+    tags: [packed]
+  - target: orders.ship_zip
+    sources: [ORD_HDR.SHP_ADDR_TXT]
+    transforms: [{kind: split, separator: "|", index: 3}]
+    difficulty: hard
+    tags: [packed]
+  - {target: orders.coupon_code, sources: [ORD_HDR.CPN_CD], difficulty: medium, tags: [abbreviation]}
+  - {target: orders.notes, sources: [ORD_HDR.ORD_NOTE_TXT], difficulty: easy}
+  - target: orders.is_gift
+    sources: [ORD_HDR.GIFT_WRP_FLG]
+    transforms: [{kind: map_values, mapping: {"Y": "true", "N": "false"}}]
+    difficulty: medium
+    tags: [codes, synonym]
+
+  # --- ORD_LN -> order_items
+  - {target: order_items.id, sources: [ORD_LN.LN_ID], difficulty: medium, tags: [abbreviation]}
+  - {target: order_items.order_id, sources: [ORD_LN.ORD_ID], difficulty: easy}
+  - {target: order_items.line_number, sources: [ORD_LN.LN_NBR], difficulty: medium, tags: [abbreviation]}
+  - {target: order_items.product_id, sources: [ORD_LN.PROD_ID], difficulty: easy}
+  - {target: order_items.quantity, sources: [ORD_LN.QTY], difficulty: easy, tags: [abbreviation]}
+  - {target: order_items.unit_price, sources: [ORD_LN.UNIT_PRC_AMT], difficulty: easy}
+  - target: order_items.discount_rate
+    sources: [ORD_LN.LN_DSCNT_PCT]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: hard
+    tags: [units]
+    note: percent (15) to rate (0.15).
+  - {target: order_items.line_total, sources: [ORD_LN.LN_TOT_AMT], difficulty: medium, tags: [abbreviation]}
+
+  # --- SHPMT -> shipments
+  - {target: shipments.id, sources: [SHPMT.SHPMT_ID], difficulty: easy}
+  - {target: shipments.order_id, sources: [SHPMT.ORD_ID], difficulty: easy}
+  - target: shipments.carrier
+    sources: [SHPMT.CARR_CD]
+    transforms:
+      - kind: map_values
+        mapping: {CORR: correios, JADL: jadlog, LOGG: loggi, AZUL: azul_cargo}
+    difficulty: medium
+    tags: [codes, abbreviation]
+  - target: shipments.service_level
+    sources: [SHPMT.SVC_LVL_CD]
+    transforms: [{kind: map_values, mapping: {STD: standard, EXP: express}}]
+    difficulty: medium
+    tags: [codes, abbreviation]
+  - {target: shipments.tracking_code, sources: [SHPMT.TRK_NBR], difficulty: medium, tags: [abbreviation]}
+  - target: shipments.shipped_on
+    sources: [SHPMT.SHP_DT]
+    transforms: [{kind: parse_date, format: "%m/%d/%Y"}]
+    difficulty: medium
+    tags: [date_format]
+    note: US month-first format.
+  - target: shipments.delivered_on
+    sources: [SHPMT.DLVR_DT]
+    transforms: [{kind: parse_date, format: "%m/%d/%Y"}]
+    difficulty: medium
+    tags: [date_format, abbreviation]
+  - target: shipments.package_weight_kg
+    sources: [SHPMT.PKG_WT_OZ]
+    transforms: [{kind: scale, factor: "0.028349523125", ndigits: 3}]
+    difficulty: hard
+    tags: [units]
+  - target: shipments.freight_cost
+    sources: [SHPMT.FRT_CST_CENTS]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: medium
+    tags: [units, abbreviation]
+
+  # --- PYMT -> payments
+  - {target: payments.id, sources: [PYMT.PYMT_ID], difficulty: easy}
+  - {target: payments.order_id, sources: [PYMT.ORD_ID], difficulty: easy}
+  - target: payments.method
+    sources: [PYMT.PYMT_MTHD_CD]
+    transforms:
+      - kind: map_values
+        mapping: {CC: credit_card, DC: debit_card, PX: pix, BL: boleto}
+    difficulty: medium
+    tags: [codes]
+  - {target: payments.installments, sources: [PYMT.INSTLMT_CNT], difficulty: medium, tags: [abbreviation]}
+  - {target: payments.amount, sources: [PYMT.PYMT_AMT], difficulty: easy}
+  - {target: payments.paid_at, sources: [PYMT.PYMT_TS], difficulty: medium}
+  - target: payments.status
+    sources: [PYMT.PYMT_STS_CD]
+    transforms:
+      - kind: map_values
+        mapping: {APR: approved, REF: refused, RFD: refunded}
+    difficulty: hard
+    tags: [codes, decoy]
+    note: REF is refused, RFD is refunded.
+  - target: payments.transaction_reference
+    sources: [PYMT.GTWY_TXN_ID]
+    difficulty: hard
+    tags: [synonym]
+
+no_match:
+  - {source: CUST_MSTR.CUST_NM_UPPR, difficulty: hard, tags: [decoy, redundant], note: "Uppercase copy of the name; full_name comes from first and last name."}
+  - {source: CUST_MSTR.FAX_NBR, difficulty: easy, note: Always empty.}
+  - {source: CUST_MSTR.CUST_AGE_YRS, difficulty: medium, tags: [redundant], note: Derived from the birth date.}
+  - {source: CUST_MSTR.GNDR_CD, difficulty: easy, note: Not kept by the target.}
+  - {source: CUST_MSTR.REC_STS_CD, difficulty: medium, tags: [internal]}
+  - {source: CUST_MSTR.BATCH_ID, difficulty: easy, tags: [internal]}
+  - {source: CUST_MSTR.CRT_USR_ID, difficulty: medium, tags: [internal]}
+  - {source: PROD_MSTR.REORDER_PT, difficulty: easy, note: Inventory planning stays in the ERP.}
+  - {source: PROD_MSTR.SUPP_ID, difficulty: easy, note: Suppliers are not migrated.}
+  - {source: ORD_HDR.TAX_AMT, difficulty: medium, tags: [decoy], note: The target does not store tax.}
+  - {source: ORD_HDR.BILL_ADDR_TXT, difficulty: hard, tags: [decoy, packed], note: "Billing address; the target keeps only the shipping address."}
+  - {source: ORD_HDR.CNCL_RSN_CD, difficulty: easy}
+  - {source: ORD_HDR.SLS_REP_ID, difficulty: easy, tags: [internal]}
+  - {source: ORD_HDR.ORD_SRC_IP, difficulty: easy, tags: [pii]}
+  - {source: ORD_LN.BKORD_FLG, difficulty: easy}
+  - {source: ORD_LN.WHSE_CD, difficulty: easy, tags: [internal]}
+  - {source: SHPMT.EST_DLVR_DT, difficulty: hard, tags: [decoy], note: "Estimated date; delivered_on is the actual date."}
+  - {source: SHPMT.SIG_RQRD_FLG, difficulty: easy}
+  - {source: PYMT.CARD_LST4, difficulty: easy, tags: [pii]}
+  - {source: PYMT.AUTH_CD, difficulty: medium, tags: [decoy], note: "Acquirer authorization code, not the gateway transaction id."}
+  - {source: AUD_LOG.AUD_ID, difficulty: easy, tags: [no_table]}
+  - {source: AUD_LOG.TBL_NM, difficulty: easy, tags: [no_table]}
+  - {source: AUD_LOG.REC_ID, difficulty: easy, tags: [no_table]}
+  - {source: AUD_LOG.ACTN_CD, difficulty: easy, tags: [no_table]}
+  - {source: AUD_LOG.CHG_TS, difficulty: medium, tags: [no_table, decoy]}
+  - {source: AUD_LOG.USR_ID, difficulty: easy, tags: [no_table]}
+
+target_defaults:
+  - target: customers.country_code
+    transforms: [{kind: default, value: BR}]
+  - target: orders.source_system
+    transforms: [{kind: default, value: loja_a}]

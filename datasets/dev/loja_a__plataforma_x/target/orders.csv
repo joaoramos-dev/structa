@@ -1,0 +1,151 @@
+id,customer_id,placed_at,status,channel,currency,subtotal,shipping_fee,discount_amount,total,ship_street,ship_city,ship_state,ship_zip,coupon_code,notes,is_gift,source_system
+1,18,2021-08-23T23:40:00,paid,web,BRL,11238.49,0.00,1123.85,10114.64,"Núcleo Pietra Monteiro, 3887",Cassiano,MS,16342-278,PROMO90,Ligar antes,false,loja_a
+2,25,2022-03-16T14:04:00,delivered,store,BRL,21721.25,0.00,0.00,21721.25,"Via Pastor, 553",Silveira,RN,78638-136,,Ligar antes,false,loja_a
+3,44,2020-07-14T08:10:00,paid,web,BRL,58.95,0.00,0.00,58.95,"Viela Cunha, 2769",Jesus da Prata,AP,99037-651,,Deixar na portaria,false,loja_a
+4,52,2022-03-16T22:24:00,shipped,web,BRL,14126.06,19.90,0.00,14145.96,"Recanto Joana da Mata, 1178",Azevedo,GO,42042-212,,Deixar na portaria,false,loja_a
+5,12,2021-03-05T16:48:00,delivered,web,BRL,15242.50,19.90,1524.25,13738.15,"Fazenda Ana Laura Peixoto, 790",Cirino,MG,63674-430,PROMO77,Ligar antes,false,loja_a
+6,38,2021-05-24T22:13:00,paid,web,BRL,10336.88,29.90,0.00,10366.78,"Colônia de Correia, 3227",da Paz,DF,25021-130,,,false,loja_a
+7,58,2022-08-21T00:13:00,cancelled,web,BRL,10886.30,0.00,0.00,10886.30,"Viaduto João Lucas Ferreira, 1840",Cavalcante,SP,57850-083,,Ligar antes,false,loja_a
+8,11,2021-02-12T21:40:00,delivered,app,BRL,4029.10,29.90,0.00,4059.00,"Viaduto Ágatha Montenegro, 3126",Costela da Prata,BA,47857-372,,Ligar antes,false,loja_a
+9,51,2021-06-14T11:26:00,pending,web,BRL,19495.55,0.00,0.00,19495.55,"Aeroporto Macedo, 2762",Cunha das Pedras,MS,64361-602,,,false,loja_a
+10,4,2021-02-19T09:28:00,cancelled,app,BRL,13271.43,0.00,0.00,13271.43,"Trevo da Mota, 1010",Rocha,RN,19313-388,,Deixar na portaria,false,loja_a
+11,27,2023-05-30T22:15:00,paid,web,BRL,469.80,19.90,46.98,442.72,"Avenida de das Neves, 2278",Vieira,AM,21521-376,PROMO24,,false,loja_a
+12,11,2021-12-06T17:45:00,delivered,app,BRL,528.00,0.00,0.00,528.00,"Viaduto Ágatha Montenegro, 3126",Costela da Prata,BA,47857-372,,Deixar na portaria,false,loja_a
+13,40,2022-08-29T04:19:00,shipped,app,BRL,8392.46,0.00,0.00,8392.46,"Loteamento de Cassiano, 3725",Dias de Pinto,BA,20048-692,,,false,loja_a
+14,55,2023-04-25T17:23:00,delivered,web,BRL,8788.84,49.90,0.00,8838.74,"Rua Sofia Nogueira, 1279",Pires,PA,34004-139,,,false,loja_a
+15,25,2021-11-13T04:08:00,shipped,web,BRL,6856.98,29.90,0.00,6886.88,"Via Pastor, 553",Silveira,RN,78638-136,,,false,loja_a
+16,18,2021-11-14T04:47:00,paid,web,BRL,6838.76,29.90,0.00,6868.66,"Alameda Silveira, 3499",Pinto,SP,83686-627,,Ligar antes,false,loja_a
+17,38,2020-03-14T17:10:00,delivered,web,BRL,2271.08,29.90,0.00,2300.98,"Colônia de Correia, 3227",da Paz,DF,25021-130,,,false,loja_a
+18,46,2023-06-29T17:18:00,shipped,app,BRL,7891.45,49.90,789.15,7152.20,"Vila Luiz Otávio da Mata, 1520",Gomes,ES,81532-313,PROMO39,,false,loja_a
+19,32,2022-08-26T16:37:00,delivered,web,BRL,4410.54,14.90,441.05,3984.39,"Praça de Fernandes, 3273",Andrade do Sul,MG,87925-423,PROMO25,,false,loja_a
+20,40,2023-08-28T18:20:00,cancelled,app,BRL,22189.06,49.90,2218.91,20020.05,"Loteamento de Cassiano, 3725",Dias de Pinto,BA,20048-692,PROMO39,,false,loja_a
+21,44,2023-08-10T08:46:00,delivered,web,BRL,7210.23,19.90,0.00,7230.13,"Morro Pietro Pimenta, 474",Ribeiro,MG,72875-589,,,false,loja_a
+22,25,2022-09-23T00:33:00,pending,app,BRL,11830.91,0.00,0.00,11830.91,"Rua Fernandes, 3262",Carvalho de Dias,RN,46493-280,,,false,loja_a
+23,38,2023-12-17T08:16:00,shipped,web,BRL,6849.47,19.90,0.00,6869.37,"Colônia de Correia, 3227",da Paz,DF,25021-130,,Deixar na portaria,false,loja_a
+24,32,2021-01-03T02:38:00,shipped,web,BRL,901.61,0.00,0.00,901.61,"Esplanada de Fogaça, 1006",Sá de Minas,PA,43320-734,,,false,loja_a
+25,54,2021-05-25T18:57:00,cancelled,web,BRL,4350.78,0.00,0.00,4350.78,"Avenida Juan Peixoto, 3568",Gonçalves de Minas,AL,23853-725,,,false,loja_a
+26,54,2023-12-27T23:53:00,pending,web,BRL,6839.42,14.90,0.00,6854.32,"Avenida Juan Peixoto, 3568",Gonçalves de Minas,AL,23853-725,,,false,loja_a
+27,47,2020-10-28T03:46:00,cancelled,web,BRL,8709.04,19.90,0.00,8728.94,"Esplanada Pacheco, 1505",Porto,AM,62970-917,,,true,loja_a
+28,16,2023-08-21T02:11:00,delivered,web,BRL,6820.33,0.00,0.00,6820.33,"Ladeira Marques, 1415",Machado de Goiás,TO,58341-638,,Deixar na portaria,false,loja_a
+29,40,2021-09-26T04:17:00,shipped,app,BRL,8987.56,14.90,0.00,9002.46,"Distrito Costela, 2702",Monteiro,PA,69457-907,,,true,loja_a
+30,60,2021-12-13T10:33:00,paid,web,BRL,10336.77,0.00,0.00,10336.77,"Pátio Valentina Campos, 1171",Gonçalves,PB,40260-457,,,false,loja_a
+31,8,2023-10-25T03:50:00,delivered,web,BRL,779.65,0.00,0.00,779.65,"Trecho Sá, 1906",da Paz das Flores,PE,85506-159,,,false,loja_a
+32,19,2021-07-20T01:51:00,shipped,app,BRL,592.53,14.90,0.00,607.43,"Lago Lívia Vasconcelos, 848",Mendes do Campo,MT,53389-735,,,false,loja_a
+33,33,2021-02-07T07:33:00,pending,app,BRL,6368.19,0.00,0.00,6368.19,"Trecho Melo, 2801",Freitas do Oeste,MG,08164-540,,,false,loja_a
+34,22,2020-01-31T19:07:00,delivered,web,BRL,3533.19,0.00,0.00,3533.19,"Fazenda Alves, 1930",Farias da Prata,MA,79996-536,,,false,loja_a
+35,22,2021-05-20T22:10:00,delivered,web,BRL,1774.51,0.00,177.45,1597.06,"Fazenda Alves, 1930",Farias da Prata,MA,79996-536,PROMO74,,false,loja_a
+36,5,2022-12-31T17:44:00,delivered,web,BRL,8316.46,0.00,831.65,7484.81,"Estrada Rael Araújo, 707",Rocha,RN,76050-747,PROMO15,,false,loja_a
+37,27,2023-11-27T01:24:00,delivered,store,BRL,9509.05,19.90,0.00,9528.95,"Morro Marina Andrade, 2574",Câmara,RJ,35631-640,,,false,loja_a
+38,16,2021-09-21T13:24:00,delivered,app,BRL,12810.02,19.90,0.00,12829.92,"Setor Lopes, 3678",Brito,SP,62027-282,,,false,loja_a
+39,27,2021-01-23T19:52:00,shipped,web,BRL,1219.28,14.90,121.93,1112.25,"Estação de Martins, 680",Alves de Sampaio,RJ,97370-338,PROMO81,Deixar na portaria,false,loja_a
+40,31,2021-02-07T12:30:00,paid,web,BRL,1976.33,0.00,197.63,1778.70,"Travessa Vitória Casa Grande, 246",Ferreira de Rodrigues,RR,78152-299,PROMO31,Deixar na portaria,true,loja_a
+41,49,2022-06-01T19:30:00,delivered,web,BRL,935.47,19.90,0.00,955.37,"Via Brito, 2595",Casa Grande,RS,44978-879,,,false,loja_a
+42,51,2023-10-10T15:07:00,delivered,store,BRL,10737.77,14.90,0.00,10752.67,"Estrada da Paz, 3097",Camargo Alegre,AM,73303-176,,,false,loja_a
+43,5,2023-08-25T16:17:00,delivered,web,BRL,4583.39,49.90,0.00,4633.29,"Estrada Rael Araújo, 707",Rocha,RN,76050-747,,Ligar antes,true,loja_a
+44,50,2022-04-02T01:02:00,delivered,web,BRL,13968.40,19.90,1396.84,12591.46,"Condomínio Luiz Fernando Ramos, 1314",Moraes do Galho,AM,05092-962,PROMO32,,false,loja_a
+45,11,2021-12-04T18:44:00,delivered,web,BRL,3048.45,49.90,0.00,3098.35,"Viaduto Ágatha Montenegro, 3126",Costela da Prata,BA,47857-372,,,false,loja_a
+46,59,2020-09-01T19:02:00,shipped,web,BRL,950.66,49.90,0.00,1000.56,"Vale Camargo, 2069",Martins do Campo,MS,90993-758,,,false,loja_a
+47,1,2022-03-08T04:08:00,delivered,app,BRL,12983.19,19.90,0.00,13003.09,"Passarela Arthur Miguel Sá, 2586",Cassiano do Amparo,SE,46025-272,,,false,loja_a
+48,44,2021-09-03T23:49:00,cancelled,web,BRL,8417.44,0.00,841.74,7575.70,"Morro Pietro Pimenta, 474",Ribeiro,MG,72875-589,PROMO59,Ligar antes,false,loja_a
+49,16,2020-01-21T02:13:00,paid,app,BRL,14248.04,0.00,0.00,14248.04,"Ladeira Marques, 1415",Machado de Goiás,TO,58341-638,,Ligar antes,false,loja_a
+50,30,2020-05-23T21:06:00,shipped,web,BRL,5474.53,49.90,547.45,4976.98,"Vila Thomas Pires, 569",Correia,RO,62600-535,PROMO21,,false,loja_a
+51,14,2021-04-27T22:45:00,paid,web,BRL,12727.37,49.90,0.00,12777.27,"Praia Raquel Porto, 2329",Aparecida,PI,32471-408,,Deixar na portaria,false,loja_a
+52,31,2023-11-13T04:52:00,delivered,web,BRL,18021.31,0.00,0.00,18021.31,"Recanto de Melo, 2727",Sá do Amparo,SE,43597-466,,,true,loja_a
+53,32,2020-10-26T18:35:00,delivered,app,BRL,1488.99,29.90,0.00,1518.89,"Esplanada de Fogaça, 1006",Sá de Minas,PA,43320-734,,Ligar antes,false,loja_a
+54,15,2020-05-10T08:58:00,delivered,app,BRL,1287.85,29.90,0.00,1317.75,"Setor de Macedo, 180",Carvalho,MS,07558-452,,,false,loja_a
+55,46,2022-08-08T11:58:00,pending,web,BRL,1048.74,14.90,0.00,1063.64,"Vereda Moura, 312",Pimenta,RR,10046-328,,,false,loja_a
+56,60,2023-12-28T01:19:00,delivered,app,BRL,1735.66,0.00,0.00,1735.66,"Pátio Valentina Campos, 1171",Gonçalves,PB,40260-457,,,false,loja_a
+57,18,2021-06-24T22:33:00,delivered,app,BRL,3488.22,29.90,0.00,3518.12,"Núcleo Pietra Monteiro, 3887",Cassiano,MS,16342-278,,,false,loja_a
+58,36,2020-12-03T02:39:00,shipped,app,BRL,11294.28,19.90,1129.43,10184.75,"Passarela Sá, 2858",Nascimento das Pedras,GO,96917-343,PROMO63,Deixar na portaria,false,loja_a
+59,28,2022-03-30T00:56:00,delivered,web,BRL,8454.81,49.90,0.00,8504.71,"Pátio da Conceição, 66",Monteiro do Sul,RJ,52062-987,,Deixar na portaria,false,loja_a
+60,42,2023-09-03T01:29:00,delivered,web,BRL,13230.15,29.90,0.00,13260.05,"Setor Ísis Gomes, 972",Casa Grande Verde,RN,95918-381,,,false,loja_a
+61,43,2023-03-26T18:15:00,delivered,web,BRL,2014.55,0.00,201.46,1813.09,"Recanto Gustavo Henrique Nascimento, 2868",Rios da Prata,DF,35036-637,PROMO13,Deixar na portaria,false,loja_a
+62,41,2021-05-03T02:28:00,cancelled,web,BRL,5419.04,19.90,0.00,5438.94,"Favela da Costa, 2199",Machado,SE,23560-550,,Ligar antes,false,loja_a
+63,29,2020-08-07T22:27:00,paid,web,BRL,12073.40,49.90,1207.34,10915.96,"Área de Rios, 1018",Camargo,MG,82475-645,PROMO46,,false,loja_a
+64,13,2021-05-08T19:44:00,delivered,web,BRL,4090.60,0.00,0.00,4090.60,"Parque de Gomes, 3834",Mendes das Pedras,PI,54794-715,,,true,loja_a
+65,56,2023-11-29T10:33:00,delivered,app,BRL,132.54,29.90,13.25,149.19,"Distrito de Dias, 1766",Moura,MS,28620-145,PROMO73,,false,loja_a
+66,59,2020-11-24T01:30:00,shipped,app,BRL,12336.19,49.90,0.00,12386.09,"Vale Camargo, 2069",Martins do Campo,MS,90993-758,,,false,loja_a
+67,7,2021-11-16T21:58:00,paid,web,BRL,5450.52,0.00,0.00,5450.52,"Morro de Mendes, 3583",Freitas,AC,29668-981,,,true,loja_a
+68,12,2022-04-30T13:40:00,shipped,web,BRL,19198.63,29.90,0.00,19228.53,"Vereda Caio da Cruz, 3509",Farias do Amparo,RJ,30821-063,,,true,loja_a
+69,20,2020-05-03T09:53:00,delivered,web,BRL,17994.13,29.90,0.00,18024.03,"Conjunto Costa, 957",Vieira do Amparo,PE,41218-616,,,false,loja_a
+70,10,2020-09-22T04:11:00,shipped,web,BRL,30705.96,19.90,0.00,30725.86,"Lago de Cavalcante, 3822",Santos,AM,80166-436,,,false,loja_a
+71,11,2022-02-20T13:58:00,shipped,web,BRL,19015.92,0.00,0.00,19015.92,"Viaduto Ágatha Montenegro, 3126",Costela da Prata,BA,47857-372,,Ligar antes,false,loja_a
+72,42,2022-07-08T04:22:00,shipped,web,BRL,9281.97,0.00,928.20,8353.77,"Sítio de Silveira, 1076",Viana da Serra,AM,70834-752,PROMO73,,false,loja_a
+73,47,2020-02-05T13:36:00,pending,app,BRL,1422.32,49.90,0.00,1472.22,"Esplanada Pacheco, 1505",Porto,AM,62970-917,,,false,loja_a
+74,5,2021-04-11T01:14:00,delivered,web,BRL,8041.82,14.90,0.00,8056.72,"Estrada Rael Araújo, 707",Rocha,RN,76050-747,,,false,loja_a
+75,57,2022-03-09T19:55:00,cancelled,store,BRL,13014.28,19.90,0.00,13034.18,"Loteamento Leão, 2435",Pinto,AM,50711-451,,Ligar antes,false,loja_a
+76,15,2023-02-22T03:44:00,shipped,web,BRL,9310.08,19.90,0.00,9329.98,"Setor de Macedo, 180",Carvalho,MS,07558-452,,,false,loja_a
+77,42,2022-07-02T14:40:00,delivered,app,BRL,10420.94,49.90,0.00,10470.84,"Residencial Costela, 2981",Ramos da Praia,TO,72475-870,,Ligar antes,false,loja_a
+78,52,2021-07-03T10:47:00,paid,web,BRL,1567.66,29.90,0.00,1597.56,"Recanto Joana da Mata, 1178",Azevedo,GO,42042-212,,,false,loja_a
+79,27,2021-06-20T09:25:00,shipped,web,BRL,11821.78,49.90,1182.18,10689.50,"Feira Ana Carolina Martins, 3887",da Cunha Paulista,SP,63078-672,PROMO13,,false,loja_a
+80,57,2023-11-03T14:41:00,cancelled,store,BRL,10241.99,49.90,0.00,10291.89,"Loteamento Leão, 2435",Pinto,AM,50711-451,,,false,loja_a
+81,16,2021-01-03T18:16:00,delivered,web,BRL,9990.44,0.00,999.04,8991.40,"Lago de Sales, 2415",Rezende da Praia,BA,67934-392,PROMO51,Ligar antes,false,loja_a
+82,40,2020-03-24T11:31:00,cancelled,web,BRL,13225.91,49.90,1322.59,11953.22,"Largo de Monteiro, 1793",Azevedo,PE,66456-910,PROMO91,Ligar antes,false,loja_a
+83,45,2021-09-04T16:12:00,delivered,web,BRL,6506.48,49.90,0.00,6556.38,"Residencial Mendonça, 2493",Leão do Oeste,RS,80773-637,,,false,loja_a
+84,10,2023-06-23T22:24:00,paid,web,BRL,6464.68,0.00,646.47,5818.21,"Vale Lopes, 3305",Nascimento do Galho,AP,05740-080,PROMO28,,false,loja_a
+85,33,2021-07-11T22:51:00,delivered,web,BRL,17972.84,0.00,0.00,17972.84,"Trecho Melo, 2801",Freitas do Oeste,MG,08164-540,,,false,loja_a
+86,35,2023-10-13T03:13:00,cancelled,web,BRL,4354.52,29.90,0.00,4384.42,"Viela Castro, 1626",Mendonça,AC,38760-299,,Ligar antes,false,loja_a
+87,16,2022-01-03T12:07:00,delivered,web,BRL,8272.28,0.00,0.00,8272.28,"Ladeira Marques, 1415",Machado de Goiás,TO,58341-638,,,true,loja_a
+88,45,2023-01-05T21:35:00,delivered,app,BRL,7740.16,19.90,0.00,7760.06,"Vereda Felipe das Neves, 2514",da Paz,DF,39385-430,,Deixar na portaria,false,loja_a
+89,52,2023-08-09T02:52:00,cancelled,web,BRL,8576.72,19.90,0.00,8596.62,"Recanto Joana da Mata, 1178",Azevedo,GO,42042-212,,,false,loja_a
+90,54,2021-09-02T08:33:00,pending,app,BRL,1281.42,0.00,0.00,1281.42,"Avenida Juan Peixoto, 3568",Gonçalves de Minas,AL,23853-725,,,false,loja_a
+91,41,2020-06-18T00:55:00,shipped,web,BRL,8872.89,19.90,0.00,8892.79,"Favela da Costa, 2199",Machado,SE,23560-550,,Deixar na portaria,false,loja_a
+92,13,2020-11-25T15:48:00,delivered,web,BRL,4454.70,49.90,445.47,4059.13,"Parque de Gomes, 3834",Mendes das Pedras,PI,54794-715,PROMO49,,false,loja_a
+93,27,2022-08-29T22:10:00,delivered,app,BRL,9153.51,14.90,0.00,9168.41,"Estação de Martins, 680",Alves de Sampaio,RJ,97370-338,,Deixar na portaria,false,loja_a
+94,42,2022-07-27T10:33:00,cancelled,web,BRL,8291.18,14.90,0.00,8306.08,"Residencial Costela, 2981",Ramos da Praia,TO,72475-870,,,false,loja_a
+95,47,2022-03-14T16:42:00,delivered,app,BRL,17740.85,0.00,0.00,17740.85,"Aeroporto de Teixeira, 2884",Mendes de Duarte,RJ,78718-202,,Ligar antes,false,loja_a
+96,58,2023-07-26T15:31:00,delivered,web,BRL,9245.87,29.90,924.59,8351.18,"Viaduto João Lucas Ferreira, 1840",Cavalcante,SP,57850-083,PROMO79,,true,loja_a
+97,24,2022-06-20T02:34:00,delivered,web,BRL,15070.88,19.90,0.00,15090.78,"Chácara Isadora Câmara, 1636",Rios das Flores,ES,64291-272,,,false,loja_a
+98,35,2022-05-03T12:14:00,pending,web,BRL,10476.66,0.00,1047.67,9428.99,"Viela Castro, 1626",Mendonça,AC,38760-299,PROMO61,,false,loja_a
+99,55,2021-02-11T07:19:00,delivered,store,BRL,1075.32,14.90,0.00,1090.22,"Aeroporto Duarte, 590",Pacheco do Campo,PR,98979-385,,Deixar na portaria,true,loja_a
+100,20,2021-08-16T16:58:00,delivered,app,BRL,14802.31,0.00,0.00,14802.31,"Chácara de Ribeiro, 2256",Barros de Rios,PA,44503-521,,,false,loja_a
+101,45,2020-03-05T18:10:00,cancelled,app,BRL,3527.24,14.90,0.00,3542.14,"Vereda Felipe das Neves, 2514",da Paz,DF,39385-430,,Deixar na portaria,false,loja_a
+102,8,2021-01-31T09:29:00,pending,app,BRL,13995.10,0.00,0.00,13995.10,"Trecho Sá, 1906",da Paz das Flores,PE,85506-159,,Ligar antes,false,loja_a
+103,15,2022-06-21T06:59:00,delivered,web,BRL,2851.98,0.00,0.00,2851.98,"Setor de Macedo, 180",Carvalho,MS,07558-452,,,false,loja_a
+104,42,2020-08-21T05:55:00,shipped,app,BRL,2953.91,0.00,0.00,2953.91,"Residencial Costela, 2981",Ramos da Praia,TO,72475-870,,,false,loja_a
+105,2,2021-01-13T19:40:00,shipped,web,BRL,11418.71,19.90,0.00,11438.61,"Estrada de Jesus, 1940",Costela,MG,00654-600,,Ligar antes,true,loja_a
+106,59,2023-06-04T01:11:00,pending,app,BRL,1406.51,0.00,0.00,1406.51,"Vale Camargo, 2069",Martins do Campo,MS,90993-758,,Ligar antes,false,loja_a
+107,47,2021-03-02T18:37:00,shipped,store,BRL,10740.75,14.90,0.00,10755.65,"Esplanada Pacheco, 1505",Porto,AM,62970-917,,,true,loja_a
+108,15,2020-10-20T15:57:00,delivered,web,BRL,17318.70,14.90,0.00,17333.60,"Setor de Macedo, 180",Carvalho,MS,07558-452,,Ligar antes,true,loja_a
+109,23,2020-11-17T08:03:00,cancelled,app,BRL,11945.60,0.00,0.00,11945.60,"Quadra de Barbosa, 1767",Mendonça Verde,TO,07456-454,,,true,loja_a
+110,36,2020-07-10T16:24:00,shipped,web,BRL,2031.20,49.90,203.12,1877.98,"Estrada Moura, 2591",Brito,RN,53256-550,PROMO24,Ligar antes,false,loja_a
+111,35,2020-01-22T06:41:00,shipped,web,BRL,10066.01,19.90,0.00,10085.91,"Viela Castro, 1626",Mendonça,AC,38760-299,,Deixar na portaria,false,loja_a
+112,58,2020-08-17T01:24:00,pending,app,BRL,498.98,49.90,49.90,498.98,"Viaduto João Lucas Ferreira, 1840",Cavalcante,SP,57850-083,PROMO54,,true,loja_a
+113,39,2020-02-19T02:41:00,cancelled,web,BRL,7337.87,19.90,733.79,6623.98,"Parque Ayla Siqueira, 3249",Rezende,ES,01293-817,PROMO72,Ligar antes,false,loja_a
+114,9,2020-03-30T02:57:00,pending,web,BRL,3539.44,0.00,0.00,3539.44,"Largo Larissa da Mota, 674",Viana,RS,16978-012,,Ligar antes,false,loja_a
+115,16,2023-12-04T09:14:00,paid,web,BRL,748.38,49.90,0.00,798.28,"Via Alícia Albuquerque, 2212",Martins,GO,69155-315,,,false,loja_a
+116,30,2021-08-14T10:31:00,cancelled,web,BRL,1192.50,0.00,119.25,1073.25,"Vila Thomas Pires, 569",Correia,RO,62600-535,PROMO76,,false,loja_a
+117,51,2023-06-21T20:53:00,shipped,web,BRL,1870.94,0.00,0.00,1870.94,"Aeroporto Macedo, 2762",Cunha das Pedras,MS,64361-602,,,false,loja_a
+118,47,2020-09-01T12:23:00,shipped,web,BRL,20331.80,0.00,0.00,20331.80,"Distrito João Felipe Lopes, 392",Costa da Mata,AM,63418-817,,,false,loja_a
+119,23,2020-03-17T20:05:00,delivered,web,BRL,235.80,19.90,0.00,255.70,"Residencial Clarice Câmara, 3427",Marques,SE,63763-797,,,false,loja_a
+120,23,2021-09-14T15:10:00,paid,store,BRL,17006.72,49.90,1700.67,15355.95,"Conjunto Pereira, 97",Moura,DF,77746-797,PROMO21,,false,loja_a
+121,51,2022-03-08T23:50:00,delivered,web,BRL,2896.03,49.90,289.60,2656.33,"Rua Ramos, 2333",Abreu do Sul,DF,83056-890,PROMO37,,true,loja_a
+122,1,2023-09-25T13:36:00,delivered,web,BRL,7793.12,0.00,0.00,7793.12,"Passarela Arthur Miguel Sá, 2586",Cassiano do Amparo,SE,46025-272,,Ligar antes,false,loja_a
+123,12,2023-01-20T20:06:00,delivered,app,BRL,8985.98,49.90,0.00,9035.88,"Fazenda Ana Laura Peixoto, 790",Cirino,MG,63674-430,,,false,loja_a
+124,7,2020-01-11T19:37:00,cancelled,app,BRL,13979.58,14.90,0.00,13994.48,"Morro de Mendes, 3583",Freitas,AC,29668-981,,,false,loja_a
+125,41,2021-05-19T14:24:00,delivered,web,BRL,2661.77,0.00,0.00,2661.77,"Favela da Costa, 2199",Machado,SE,23560-550,,,false,loja_a
+126,1,2023-11-18T20:48:00,delivered,web,BRL,22500.53,0.00,2250.05,20250.48,"Viela de Cunha, 1148",Mendes,GO,01577-461,PROMO73,Deixar na portaria,false,loja_a
+127,29,2020-04-03T14:00:00,shipped,web,BRL,2947.16,49.90,0.00,2997.06,"Praça Eloah Pimenta, 1310",Fogaça de Peixoto,RS,52329-596,,Ligar antes,false,loja_a
+128,26,2020-09-17T04:24:00,delivered,web,BRL,5905.86,29.90,0.00,5935.76,"Lagoa Arthur Miguel Lopes, 2707",Silva,AC,51169-709,,,false,loja_a
+129,58,2022-09-04T11:39:00,delivered,web,BRL,4318.64,14.90,431.86,3901.68,"Viaduto João Lucas Ferreira, 1840",Cavalcante,SP,57850-083,PROMO48,,false,loja_a
+130,23,2020-11-26T15:02:00,pending,app,BRL,4122.19,14.90,0.00,4137.09,"Quadra de Barbosa, 1767",Mendonça Verde,TO,07456-454,,Deixar na portaria,false,loja_a
+131,55,2023-01-17T17:09:00,delivered,app,BRL,14861.82,0.00,1486.18,13375.64,"Aeroporto Duarte, 590",Pacheco do Campo,PR,98979-385,PROMO16,,false,loja_a
+132,38,2023-02-10T23:45:00,shipped,web,BRL,4382.53,49.90,0.00,4432.43,"Colônia de Correia, 3227",da Paz,DF,25021-130,,,false,loja_a
+133,20,2022-01-15T14:21:00,delivered,web,BRL,19484.47,49.90,1948.45,17585.92,"Chácara de Ribeiro, 2256",Barros de Rios,PA,44503-521,PROMO67,Deixar na portaria,false,loja_a
+134,60,2021-07-23T01:24:00,cancelled,app,BRL,9129.27,0.00,0.00,9129.27,"Pátio Valentina Campos, 1171",Gonçalves,PB,40260-457,,,false,loja_a
+135,36,2020-12-20T07:42:00,delivered,web,BRL,3483.62,14.90,0.00,3498.52,"Chácara Murilo Freitas, 1524",Leão,DF,42441-323,,,false,loja_a
+136,14,2022-09-25T16:27:00,cancelled,app,BRL,11770.46,0.00,1177.05,10593.41,"Travessa Igor Sousa, 2859",Araújo do Sul,RO,43560-281,PROMO19,,false,loja_a
+137,23,2020-06-30T01:28:00,delivered,app,BRL,3693.90,0.00,369.39,3324.51,"Quadra de Barbosa, 1767",Mendonça Verde,TO,07456-454,PROMO36,,false,loja_a
+138,20,2022-12-07T14:52:00,delivered,app,BRL,27745.60,0.00,2774.56,24971.04,"Viela Sarah Oliveira, 948",Ferreira,BA,15553-395,PROMO67,Deixar na portaria,false,loja_a
+139,10,2023-04-13T16:47:00,shipped,web,BRL,10449.49,19.90,0.00,10469.39,"Vale Lopes, 3305",Nascimento do Galho,AP,05740-080,,,false,loja_a
+140,21,2021-10-24T01:01:00,cancelled,app,BRL,15076.37,19.90,1507.64,13588.63,"Chácara de Monteiro, 1513",Andrade do Norte,AC,64363-050,PROMO87,,false,loja_a
+141,11,2021-06-28T05:35:00,delivered,store,BRL,11143.43,0.00,0.00,11143.43,"Jardim Anthony Gabriel Andrade, 1235",Oliveira Verde,MT,74060-922,,,false,loja_a
+142,2,2023-11-29T21:24:00,shipped,web,BRL,20881.41,49.90,0.00,20931.31,"Estrada de Jesus, 1940",Costela,MG,00654-600,,Deixar na portaria,false,loja_a
+143,34,2020-02-22T12:38:00,delivered,app,BRL,4245.39,49.90,424.54,3870.75,"Feira de Albuquerque, 270",Mendonça,SC,76401-455,PROMO95,Ligar antes,false,loja_a
+144,35,2021-12-14T02:59:00,delivered,store,BRL,1057.05,29.90,105.71,981.24,"Viela Castro, 1626",Mendonça,AC,38760-299,PROMO72,,false,loja_a
+145,2,2020-12-04T21:51:00,pending,web,BRL,2177.26,0.00,217.73,1959.53,"Estrada de Jesus, 1940",Costela,MG,00654-600,PROMO76,Deixar na portaria,false,loja_a
+146,44,2020-08-09T12:59:00,shipped,app,BRL,6493.10,0.00,649.31,5843.79,"Morro Pietro Pimenta, 474",Ribeiro,MG,72875-589,PROMO75,Deixar na portaria,false,loja_a
+147,38,2021-08-26T10:07:00,delivered,web,BRL,8735.28,0.00,0.00,8735.28,"Colônia de Correia, 3227",da Paz,DF,25021-130,,,false,loja_a
+148,39,2023-11-21T04:50:00,paid,web,BRL,6507.38,29.90,0.00,6537.28,"Praça Larissa da Cunha, 548",da Conceição de Correia,GO,74866-628,,Deixar na portaria,false,loja_a
+149,27,2020-10-05T06:17:00,delivered,web,BRL,20031.44,49.90,0.00,20081.34,"Estação de Martins, 680",Alves de Sampaio,RJ,97370-338,,Deixar na portaria,false,loja_a
+150,56,2021-02-06T13:07:00,cancelled,web,BRL,367.98,0.00,0.00,367.98,"Rua Bárbara da Mata, 1981",Siqueira do Norte,MT,64807-651,,,false,loja_a

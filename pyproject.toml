@@ -3,7 +3,7 @@ name = "structa"
 version = "0.0.0"
 description = "Workspace root for Structa (not published)."
 requires-python = ">=3.13,<3.14"
-dependencies = ["structa-api", "structa-core"]
+dependencies = ["structa-api", "structa-core", "structa-datagen"]
 
 [tool.uv]
 package = false
@@ -11,9 +11,10 @@ package = false
 [tool.uv.sources]
 structa-api = { workspace = true }
 structa-core = { workspace = true }
+structa-datagen = { workspace = true }
 
 [tool.uv.workspace]
-members = ["apps/api", "packages/core"]
+members = ["apps/api", "packages/core", "packages/datagen"]
 
 [dependency-groups]
 dev = [
@@ -21,6 +22,7 @@ dev = [
     "import-linter>=2.17",
     "mypy>=2.5.0",
     "pytest>=9.2.0",
+    "types-pyyaml>=6.0",
     "ruff>=0.17.7",
 ]
 
@@ -33,28 +35,52 @@ extend-exclude = ["apps/web"]
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "N", "S", "RUF", "PTH", "C4"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["structa_api", "structa_core"]
+known-first-party = ["structa_api", "structa_core", "structa_datagen"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101"]
+# Seeded, reproducible synthetic data: not cryptography.
+"packages/datagen/**" = ["S311"]
 
 [tool.mypy]
 python_version = "3.13"
 strict = true
-files = ["apps/api/src", "apps/api/tests", "packages/core/src"]
+files = [
+    "apps/api/src",
+    "apps/api/tests",
+    "packages/core/src",
+    "packages/core/tests",
+    "packages/datagen/src",
+    "packages/datagen/tests",
+]
 plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
-testpaths = ["apps/api/tests"]
+testpaths = ["apps/api/tests", "packages/core/tests", "packages/datagen/tests"]
 addopts = ["--import-mode=importlib", "--strict-markers", "-m", "not integration"]
 markers = ["integration: needs a running PostgreSQL with pgvector (DATABASE_URL)"]
 
 [tool.importlinter]
-root_packages = ["structa_core", "structa_api"]
+root_packages = ["structa_core", "structa_api", "structa_datagen"]
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
 name = "Core stays pure: no API, web framework or database driver"
 type = "forbidden"
 source_modules = ["structa_core"]
-forbidden_modules = ["structa_api", "fastapi", "starlette", "uvicorn", "psycopg", "pydantic_settings"]
+forbidden_modules = [
+    "structa_api",
+    "structa_datagen",
+    "fastapi",
+    "starlette",
+    "uvicorn",
+    "psycopg",
+    "pydantic_settings",
+    "faker",
+]
+
+[[tool.importlinter.contracts]]
+name = "The API does not depend on the dataset generator"
+type = "forbidden"
+source_modules = ["structa_api"]
+forbidden_modules = ["structa_datagen", "faker"]

@@ -1,0 +1,31 @@
+PROD_ID,SKU_CD,PROD_DESC,PROD_LONG_DESC,BRND_NM,CAT_CD,UNIT_PRC_CENTS,UNIT_CST_CENTS,WT_LB,PROD_HT_IN,PROD_WD_IN,PROD_DP_IN,ACTV_IND,STK_QTY,REORDER_PT,CRT_DT,SUPP_ID
+1,SKU-00001,Aliquam Basic,Dolore earum quod hic repellat quod dolorem temporibus minus tenetur repudiandae.,Fernandes Brasil,TOY,62643,38251,24.3986,38.70,24.69,6.73,Y,24,16,2017-07-19,108
+2,SKU-00002,Atque Max,Nisi architecto accusamus accusamus eaque in ratione delectus veniam.,Castro Co,ELE,144952,84300,0.8267,10.35,19.80,19.37,Y,544,50,2018-06-15,137
+3,SKU-00003,Repellendus Basic,Tempora dolore fugiat velit quas iste deserunt.,Vieira Co,BTY,220527,175182,33.7043,46.42,21.73,19.65,Y,231,47,2018-03-18,116
+4,SKU-00004,Et Lite,Placeat assumenda deleniti ad magni incidunt officia non ut reprehenderit eligendi.,Vargas Co,SPT,116621,46932,26.5701,3.86,23.11,10.98,N,528,27,2018-07-02,118
+5,SKU-00005,Beatae Max,Debitis saepe suscipit illo exercitationem facere modi voluptatem optio.,Mendes Ltda,TOY,190181,110105,40.8935,24.96,5.04,20.12,Y,291,31,2019-06-16,104
+6,SKU-00006,Consequuntur Pro,Non cumque dolore autem provident cupiditate id ut at quam praesentium repellat hic.,da Conceição Brasil,BOK,15593,8601,20.5802,25.31,6.10,14.21,N,886,25,2019-03-07,110
+7,SKU-00007,Facere Basic,Non unde eos quod possimus itaque soluta labore mollitia amet enim accusantium.,Vargas Ltda,BOK,5895,2947,0.6283,37.91,20.04,13.35,Y,864,17,2018-09-27,128
+8,SKU-00008,Officia Pro,Nihil dolores hic eius velit quos quam earum excepturi est autem laudantium ea.,Cirino Ltda,TOY,213746,160144,14.8018,8.82,13.66,14.09,Y,895,34,2019-01-30,101
+9,SKU-00009,Quia Max,Nesciunt unde soluta dolorem optio dolor.,Leão Co,BOK,104383,64295,51.7028,17.13,3.39,16.42,Y,355,39,2017-12-25,109
+10,SKU-00010,Velit Basic,Omnis iusto exercitationem vel delectus sint nihil neque veritatis reiciendis molestias.,da Rocha Brasil,ELE,132500,82782,3.0115,8.50,23.11,10.79,Y,642,12,2018-02-24,102
+11,SKU-00011,Occaecati Max,Fugit error eaque iste exercitationem sit omnis voluptatum illum ab enim.,Andrade Brasil,BTY,69345,45510,3.7523,23.94,30.98,30.08,Y,853,5,2019-01-04,107
+12,SKU-00012,Perspiciatis Max,Recusandae suscipit soluta laudantium odit facere praesentium molestiae.,Camargo Co,HOM,113192,88132,31.5481,11.69,15.16,8.39,Y,115,7,2019-09-13,129
+13,SKU-00013,Ea Max,Corrupti eos iusto facere hic iusto repudiandae perspiciatis reiciendis necessitatibus dolores distinctio a.,Rocha Co,ELE,201455,83208,2.6786,43.58,8.74,15.16,Y,658,26,2019-06-17,133
+14,SKU-00014,Voluptate Plus,Dolores officia culpa veritatis ullam fugiat.,da Cruz Brasil,HOM,93547,59970,4.0278,1.38,16.81,8.15,Y,439,25,2019-10-06,130
+15,SKU-00015,Tempore Lite,Necessitatibus magnam officia dolore repudiandae voluptate nostrum laudantium.,Nunes Brasil,TOY,78383,40103,47.5361,28.19,33.15,1.18,N,183,24,2019-03-21,100
+16,SKU-00016,Sapiente Pro,Nam eos a cupiditate quam doloremque necessitatibus ipsum nemo ea.,Cardoso Co,BTY,101615,38351,44.8068,7.64,11.02,6.57,Y,850,10,2019-06-10,123
+17,SKU-00017,Temporibus Max,Repellat totam qui expedita veritatis eum.,Viana Co,ELE,213811,139981,31.2968,43.31,23.82,21.46,Y,352,14,2019-11-23,132
+18,SKU-00018,Deserunt Lite,Quis doloremque odio eius ea quasi dicta aliquam impedit.,Silva Brasil,TOY,95066,70328,49.1388,41.22,17.17,6.81,Y,556,38,2018-12-29,119
+19,SKU-00019,Nesciunt Pro,Praesentium quam aliquid odio dolorum consequatur at nulla blanditiis.,Nascimento Brasil,BTY,217726,107546,46.5197,44.92,3.58,10.63,Y,751,31,2019-04-13,104
+20,SKU-00020,Fugit Lite,Deleniti quae a eos quam hic unde reprehenderit.,da Cruz Brasil,SPT,58725,40700,24.5022,22.24,33.03,22.48,Y,633,43,2018-03-26,102
+21,SKU-00021,Quidem Lite,Quasi culpa iusto nostrum laboriosam dolores odit atque.,da Cunha Co,ELE,23742,11658,51.5816,14.25,28.31,19.92,Y,514,31,2018-06-12,113
+22,SKU-00022,Alias Basic,Similique quas doloribus quae laborum aperiam aliquid at sequi ab atque assumenda quis.,Câmara Ltda,TOY,26518,12659,45.7040,42.40,1.77,11.85,Y,273,27,2019-03-01,112
+23,SKU-00023,Deserunt Basic,Earum maiores sapiente earum omnis ullam at iusto.,Mendes Ltda,ELE,176972,124316,18.1264,28.07,3.03,26.93,Y,352,8,2019-07-18,134
+24,SKU-00024,Sit Pro,Eos expedita cum officiis soluta quae itaque praesentium distinctio dolores.,Azevedo Co,ELE,40567,24937,28.5234,32.28,25.24,21.34,N,888,25,2018-05-25,135
+25,SKU-00025,Molestias Basic,Repudiandae fugit laborum eaque aut adipisci pariatur necessitatibus soluta repellendus.,Araújo Co,BTY,148961,60235,37.4676,40.39,20.08,6.06,Y,331,25,2019-04-18,103
+26,SKU-00026,Nisi Pro,Nisi eaque sequi esse maiores repudiandae qui saepe.,Rezende Ltda,HOM,135476,106337,10.3750,18.11,3.23,15.43,Y,536,20,2019-03-18,128
+27,SKU-00027,Totam Plus,Cum ducimus omnis quod maxime ratione fugit.,Caldeira Brasil,ELE,139684,109526,21.4157,11.81,12.24,6.34,N,83,42,2019-01-14,119
+28,SKU-00028,Voluptate Basic,Aperiam ipsum deleniti magnam autem cupiditate eos explicabo aspernatur quibusdam ad consectetur inventore.,Ramos Ltda,BOK,86783,30594,2.6345,32.64,12.17,20.24,Y,550,6,2019-03-23,110
+29,SKU-00029,Consequatur Pro,Eveniet totam doloribus ab fugiat sapiente repellat molestiae omnis saepe.,Peixoto Ltda,TOY,36798,19936,0.4740,38.58,12.95,9.25,Y,179,13,2019-12-21,115
+30,SKU-00030,Fugiat Lite,Cupiditate dolorum laborum vitae officia repellendus mollitia fuga quis.,Monteiro Ltda,ELE,180470,75287,27.2976,31.81,28.82,24.13,Y,124,40,2019-04-13,117

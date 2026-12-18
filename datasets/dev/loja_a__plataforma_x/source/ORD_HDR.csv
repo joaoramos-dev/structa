@@ -1,0 +1,151 @@
+ORD_ID,CUST_ID,ORD_DT,ORD_TM,ORD_STS_CD,CHNL_CD,CRNCY_CD,SUB_TOT_AMT,SHP_FEE_AMT,DSCNT_AMT,TAX_AMT,ORD_TOT_AMT,SHP_ADDR_TXT,BILL_ADDR_TXT,CPN_CD,ORD_NOTE_TXT,GIFT_WRP_FLG,CNCL_RSN_CD,SLS_REP_ID,ORD_SRC_IP
+1,18,20210823,2340,A,W,BRL,11238.49,0.00,1123.85,1011.46,10114.64,"Núcleo Pietra Monteiro, 3887|Cassiano|MS|16342-278","Núcleo Pietra Monteiro, 3887|Cassiano|MS|16342-278",PROMO90,Ligar antes,N,,8,172.23.24.133
+2,25,20220316,1404,D,S,BRL,21721.25,0.00,0.00,1954.91,21721.25,"Via Pastor, 553|Silveira|RN|78638-136","Via Pastor, 553|Silveira|RN|78638-136",,Ligar antes,N,,6,172.17.117.54
+3,44,20200714,0810,A,W,BRL,58.95,0.00,0.00,5.31,58.95,"Viela Cunha, 2769|Jesus da Prata|AP|99037-651","Morro Pietro Pimenta, 474|Ribeiro|MG|72875-589",,Deixar na portaria,N,,4,172.21.217.75
+4,52,20220316,2224,S,W,BRL,14126.06,19.90,0.00,1271.35,14145.96,"Recanto Joana da Mata, 1178|Azevedo|GO|42042-212","Recanto Joana da Mata, 1178|Azevedo|GO|42042-212",,Deixar na portaria,N,,6,10.84.208.90
+5,12,20210305,1648,D,W,BRL,15242.50,19.90,1524.25,1371.83,13738.15,"Fazenda Ana Laura Peixoto, 790|Cirino|MG|63674-430","Fazenda Ana Laura Peixoto, 790|Cirino|MG|63674-430",PROMO77,Ligar antes,N,,11,10.3.122.179
+6,38,20210524,2213,A,W,BRL,10336.88,29.90,0.00,930.32,10366.78,"Colônia de Correia, 3227|da Paz|DF|25021-130","Colônia de Correia, 3227|da Paz|DF|25021-130",,,N,,3,10.211.212.68
+7,58,20220821,0013,C,W,BRL,10886.30,0.00,0.00,979.77,10886.30,"Viaduto João Lucas Ferreira, 1840|Cavalcante|SP|57850-083","Viaduto João Lucas Ferreira, 1840|Cavalcante|SP|57850-083",,Ligar antes,N,stock,2,10.106.120.104
+8,11,20210212,2140,D,M,BRL,4029.10,29.90,0.00,362.62,4059.00,"Viaduto Ágatha Montenegro, 3126|Costela da Prata|BA|47857-372","Viaduto Ágatha Montenegro, 3126|Costela da Prata|BA|47857-372",,Ligar antes,N,,7,172.18.151.189
+9,51,20210614,1126,P,W,BRL,19495.55,0.00,0.00,1754.60,19495.55,"Aeroporto Macedo, 2762|Cunha das Pedras|MS|64361-602","Aeroporto Macedo, 2762|Cunha das Pedras|MS|64361-602",,,N,,9,172.23.43.245
+10,4,20210219,0928,C,M,BRL,13271.43,0.00,0.00,1194.43,13271.43,"Trevo da Mota, 1010|Rocha|RN|19313-388","Trevo da Mota, 1010|Rocha|RN|19313-388",,Deixar na portaria,N,customer,1,192.168.65.240
+11,27,20230530,2215,A,W,BRL,469.80,19.90,46.98,42.28,442.72,"Avenida de das Neves, 2278|Vieira|AM|21521-376","Estação de Martins, 680|Alves de Sampaio|RJ|97370-338",PROMO24,,N,,6,10.166.117.17
+12,11,20211206,1745,D,M,BRL,528.00,0.00,0.00,47.52,528.00,"Viaduto Ágatha Montenegro, 3126|Costela da Prata|BA|47857-372","Viaduto Ágatha Montenegro, 3126|Costela da Prata|BA|47857-372",,Deixar na portaria,N,,5,192.168.176.64
+13,40,20220829,0419,S,M,BRL,8392.46,0.00,0.00,755.32,8392.46,"Loteamento de Cassiano, 3725|Dias de Pinto|BA|20048-692","Loteamento de Cassiano, 3725|Dias de Pinto|BA|20048-692",,,N,,10,172.17.223.247
+14,55,20230425,1723,D,W,BRL,8788.84,49.90,0.00,791.00,8838.74,"Rua Sofia Nogueira, 1279|Pires|PA|34004-139","Aeroporto Duarte, 590|Pacheco do Campo|PR|98979-385",,,N,,12,10.125.73.159
+15,25,20211113,0408,S,W,BRL,6856.98,29.90,0.00,617.13,6886.88,"Via Pastor, 553|Silveira|RN|78638-136","Via Pastor, 553|Silveira|RN|78638-136",,,N,,11,172.27.236.218
+16,18,20211114,0447,A,W,BRL,6838.76,29.90,0.00,615.49,6868.66,"Alameda Silveira, 3499|Pinto|SP|83686-627","Núcleo Pietra Monteiro, 3887|Cassiano|MS|16342-278",,Ligar antes,N,,4,172.18.179.131
+17,38,20200314,1710,D,W,BRL,2271.08,29.90,0.00,204.40,2300.98,"Colônia de Correia, 3227|da Paz|DF|25021-130","Colônia de Correia, 3227|da Paz|DF|25021-130",,,N,,4,10.97.134.241
+18,46,20230629,1718,S,M,BRL,7891.45,49.90,789.15,710.23,7152.20,"Vila Luiz Otávio da Mata, 1520|Gomes|ES|81532-313","Núcleo Carvalho, 2968|Fogaça de Minas|MS|83474-773",PROMO39,,N,,1,172.24.158.95
+19,32,20220826,1637,D,W,BRL,4410.54,14.90,441.05,396.95,3984.39,"Praça de Fernandes, 3273|Andrade do Sul|MG|87925-423","Esplanada de Fogaça, 1006|Sá de Minas|PA|43320-734",PROMO25,,N,,2,10.174.202.225
+20,40,20230828,1820,C,M,BRL,22189.06,49.90,2218.91,1997.02,20020.05,"Loteamento de Cassiano, 3725|Dias de Pinto|BA|20048-692","Loteamento de Cassiano, 3725|Dias de Pinto|BA|20048-692",PROMO39,,N,fraud,5,172.21.47.20
+21,44,20230810,0846,D,W,BRL,7210.23,19.90,0.00,648.92,7230.13,"Morro Pietro Pimenta, 474|Ribeiro|MG|72875-589","Morro Pietro Pimenta, 474|Ribeiro|MG|72875-589",,,N,,9,172.21.190.74
+22,25,20220923,0033,P,M,BRL,11830.91,0.00,0.00,1064.78,11830.91,"Rua Fernandes, 3262|Carvalho de Dias|RN|46493-280","Via Pastor, 553|Silveira|RN|78638-136",,,N,,1,172.21.202.153
+23,38,20231217,0816,S,W,BRL,6849.47,19.90,0.00,616.45,6869.37,"Colônia de Correia, 3227|da Paz|DF|25021-130","Colônia de Correia, 3227|da Paz|DF|25021-130",,Deixar na portaria,N,,4,172.25.181.124
+24,32,20210103,0238,S,W,BRL,901.61,0.00,0.00,81.14,901.61,"Esplanada de Fogaça, 1006|Sá de Minas|PA|43320-734","Esplanada de Fogaça, 1006|Sá de Minas|PA|43320-734",,,N,,8,192.168.186.44
+25,54,20210525,1857,C,W,BRL,4350.78,0.00,0.00,391.57,4350.78,"Avenida Juan Peixoto, 3568|Gonçalves de Minas|AL|23853-725","Avenida Juan Peixoto, 3568|Gonçalves de Minas|AL|23853-725",,,N,fraud,12,10.16.179.54
+26,54,20231227,2353,P,W,BRL,6839.42,14.90,0.00,615.55,6854.32,"Avenida Juan Peixoto, 3568|Gonçalves de Minas|AL|23853-725","Avenida Juan Peixoto, 3568|Gonçalves de Minas|AL|23853-725",,,N,,11,172.30.180.121
+27,47,20201028,0346,C,W,BRL,8709.04,19.90,0.00,783.81,8728.94,"Esplanada Pacheco, 1505|Porto|AM|62970-917","Esplanada Pacheco, 1505|Porto|AM|62970-917",,,Y,stock,9,192.168.92.113
+28,16,20230821,0211,D,W,BRL,6820.33,0.00,0.00,613.83,6820.33,"Ladeira Marques, 1415|Machado de Goiás|TO|58341-638","Ladeira Marques, 1415|Machado de Goiás|TO|58341-638",,Deixar na portaria,N,,4,192.168.111.46
+29,40,20210926,0417,S,M,BRL,8987.56,14.90,0.00,808.88,9002.46,"Distrito Costela, 2702|Monteiro|PA|69457-907","Loteamento de Cassiano, 3725|Dias de Pinto|BA|20048-692",,,Y,,9,10.225.122.221
+30,60,20211213,1033,A,W,BRL,10336.77,0.00,0.00,930.31,10336.77,"Pátio Valentina Campos, 1171|Gonçalves|PB|40260-457","Pátio Valentina Campos, 1171|Gonçalves|PB|40260-457",,,N,,12,192.168.169.146
+31,8,20231025,0350,D,W,BRL,779.65,0.00,0.00,70.17,779.65,"Trecho Sá, 1906|da Paz das Flores|PE|85506-159","Trecho Sá, 1906|da Paz das Flores|PE|85506-159",,,N,,8,10.252.212.50
+32,19,20210720,0151,S,M,BRL,592.53,14.90,0.00,53.33,607.43,"Lago Lívia Vasconcelos, 848|Mendes do Campo|MT|53389-735","Lago Lívia Vasconcelos, 848|Mendes do Campo|MT|53389-735",,,N,,5,192.168.58.63
+33,33,20210207,0733,P,M,BRL,6368.19,0.00,0.00,573.14,6368.19,"Trecho Melo, 2801|Freitas do Oeste|MG|08164-540","Trecho Melo, 2801|Freitas do Oeste|MG|08164-540",,,N,,7,10.145.78.67
+34,22,20200131,1907,D,W,BRL,3533.19,0.00,0.00,317.99,3533.19,"Fazenda Alves, 1930|Farias da Prata|MA|79996-536","Fazenda Alves, 1930|Farias da Prata|MA|79996-536",,,N,,3,10.57.155.252
+35,22,20210520,2210,D,W,BRL,1774.51,0.00,177.45,159.71,1597.06,"Fazenda Alves, 1930|Farias da Prata|MA|79996-536","Fazenda Alves, 1930|Farias da Prata|MA|79996-536",PROMO74,,N,,11,172.18.172.137
+36,5,20221231,1744,D,W,BRL,8316.46,0.00,831.65,748.48,7484.81,"Estrada Rael Araújo, 707|Rocha|RN|76050-747","Estrada Rael Araújo, 707|Rocha|RN|76050-747",PROMO15,,N,,4,192.168.253.189
+37,27,20231127,0124,D,S,BRL,9509.05,19.90,0.00,855.81,9528.95,"Morro Marina Andrade, 2574|Câmara|RJ|35631-640","Estação de Martins, 680|Alves de Sampaio|RJ|97370-338",,,N,,6,10.162.221.3
+38,16,20210921,1324,D,M,BRL,12810.02,19.90,0.00,1152.90,12829.92,"Setor Lopes, 3678|Brito|SP|62027-282","Ladeira Marques, 1415|Machado de Goiás|TO|58341-638",,,N,,9,172.26.62.120
+39,27,20210123,1952,S,W,BRL,1219.28,14.90,121.93,109.74,1112.25,"Estação de Martins, 680|Alves de Sampaio|RJ|97370-338","Estação de Martins, 680|Alves de Sampaio|RJ|97370-338",PROMO81,Deixar na portaria,N,,1,172.23.188.147
+40,31,20210207,1230,A,W,BRL,1976.33,0.00,197.63,177.87,1778.70,"Travessa Vitória Casa Grande, 246|Ferreira de Rodrigues|RR|78152-299","Vila Teixeira, 2128|Aragão Paulista|PR|79254-718",PROMO31,Deixar na portaria,Y,,7,10.84.93.49
+41,49,20220601,1930,D,W,BRL,935.47,19.90,0.00,84.19,955.37,"Via Brito, 2595|Casa Grande|RS|44978-879","Feira Carvalho, 2107|Cunha de da Paz|ES|06391-448",,,N,,7,192.168.241.62
+42,51,20231010,1507,D,S,BRL,10737.77,14.90,0.00,966.40,10752.67,"Estrada da Paz, 3097|Camargo Alegre|AM|73303-176","Aeroporto Macedo, 2762|Cunha das Pedras|MS|64361-602",,,N,,10,192.168.8.182
+43,5,20230825,1617,D,W,BRL,4583.39,49.90,0.00,412.51,4633.29,"Estrada Rael Araújo, 707|Rocha|RN|76050-747","Estrada Rael Araújo, 707|Rocha|RN|76050-747",,Ligar antes,Y,,10,172.24.185.110
+44,50,20220402,0102,D,W,BRL,13968.40,19.90,1396.84,1257.16,12591.46,"Condomínio Luiz Fernando Ramos, 1314|Moraes do Galho|AM|05092-962","Distrito Vasconcelos, 1774|Garcia|PE|51530-828",PROMO32,,N,,11,192.168.182.84
+45,11,20211204,1844,D,W,BRL,3048.45,49.90,0.00,274.36,3098.35,"Viaduto Ágatha Montenegro, 3126|Costela da Prata|BA|47857-372","Viaduto Ágatha Montenegro, 3126|Costela da Prata|BA|47857-372",,,N,,8,192.168.177.176
+46,59,20200901,1902,S,W,BRL,950.66,49.90,0.00,85.56,1000.56,"Vale Camargo, 2069|Martins do Campo|MS|90993-758","Vale Camargo, 2069|Martins do Campo|MS|90993-758",,,N,,3,192.168.5.202
+47,1,20220308,0408,D,M,BRL,12983.19,19.90,0.00,1168.49,13003.09,"Passarela Arthur Miguel Sá, 2586|Cassiano do Amparo|SE|46025-272","Passarela Arthur Miguel Sá, 2586|Cassiano do Amparo|SE|46025-272",,,N,,5,10.44.16.100
+48,44,20210903,2349,C,W,BRL,8417.44,0.00,841.74,757.57,7575.70,"Morro Pietro Pimenta, 474|Ribeiro|MG|72875-589","Morro Pietro Pimenta, 474|Ribeiro|MG|72875-589",PROMO59,Ligar antes,N,stock,12,172.28.79.75
+49,16,20200121,0213,A,M,BRL,14248.04,0.00,0.00,1282.32,14248.04,"Ladeira Marques, 1415|Machado de Goiás|TO|58341-638","Ladeira Marques, 1415|Machado de Goiás|TO|58341-638",,Ligar antes,N,,8,172.17.187.83
+50,30,20200523,2106,S,W,BRL,5474.53,49.90,547.45,492.71,4976.98,"Vila Thomas Pires, 569|Correia|RO|62600-535","Vila Thomas Pires, 569|Correia|RO|62600-535",PROMO21,,N,,3,10.81.106.215
+51,14,20210427,2245,A,W,BRL,12727.37,49.90,0.00,1145.46,12777.27,"Praia Raquel Porto, 2329|Aparecida|PI|32471-408","Travessa Igor Sousa, 2859|Araújo do Sul|RO|43560-281",,Deixar na portaria,N,,10,10.96.109.104
+52,31,20231113,0452,D,W,BRL,18021.31,0.00,0.00,1621.92,18021.31,"Recanto de Melo, 2727|Sá do Amparo|SE|43597-466","Vila Teixeira, 2128|Aragão Paulista|PR|79254-718",,,Y,,10,10.187.55.244
+53,32,20201026,1835,D,M,BRL,1488.99,29.90,0.00,134.01,1518.89,"Esplanada de Fogaça, 1006|Sá de Minas|PA|43320-734","Esplanada de Fogaça, 1006|Sá de Minas|PA|43320-734",,Ligar antes,N,,7,10.63.241.220
+54,15,20200510,0858,D,M,BRL,1287.85,29.90,0.00,115.91,1317.75,"Setor de Macedo, 180|Carvalho|MS|07558-452","Setor de Macedo, 180|Carvalho|MS|07558-452",,,N,,8,10.60.119.110
+55,46,20220808,1158,P,W,BRL,1048.74,14.90,0.00,94.39,1063.64,"Vereda Moura, 312|Pimenta|RR|10046-328","Núcleo Carvalho, 2968|Fogaça de Minas|MS|83474-773",,,N,,4,172.26.5.248
+56,60,20231228,0119,D,M,BRL,1735.66,0.00,0.00,156.21,1735.66,"Pátio Valentina Campos, 1171|Gonçalves|PB|40260-457","Pátio Valentina Campos, 1171|Gonçalves|PB|40260-457",,,N,,6,172.29.177.213
+57,18,20210624,2233,D,M,BRL,3488.22,29.90,0.00,313.94,3518.12,"Núcleo Pietra Monteiro, 3887|Cassiano|MS|16342-278","Núcleo Pietra Monteiro, 3887|Cassiano|MS|16342-278",,,N,,4,172.23.102.126
+58,36,20201203,0239,S,M,BRL,11294.28,19.90,1129.43,1016.49,10184.75,"Passarela Sá, 2858|Nascimento das Pedras|GO|96917-343","Passarela Sá, 2858|Nascimento das Pedras|GO|96917-343",PROMO63,Deixar na portaria,N,,3,172.19.67.57
+59,28,20220330,0056,D,W,BRL,8454.81,49.90,0.00,760.93,8504.71,"Pátio da Conceição, 66|Monteiro do Sul|RJ|52062-987","Pátio da Conceição, 66|Monteiro do Sul|RJ|52062-987",,Deixar na portaria,N,,6,10.55.48.174
+60,42,20230903,0129,D,W,BRL,13230.15,29.90,0.00,1190.71,13260.05,"Setor Ísis Gomes, 972|Casa Grande Verde|RN|95918-381","Residencial Costela, 2981|Ramos da Praia|TO|72475-870",,,N,,10,10.253.120.208
+61,43,20230326,1815,D,W,BRL,2014.55,0.00,201.46,181.31,1813.09,"Recanto Gustavo Henrique Nascimento, 2868|Rios da Prata|DF|35036-637","Recanto Gustavo Henrique Nascimento, 2868|Rios da Prata|DF|35036-637",PROMO13,Deixar na portaria,N,,4,172.24.230.48
+62,41,20210503,0228,C,W,BRL,5419.04,19.90,0.00,487.71,5438.94,"Favela da Costa, 2199|Machado|SE|23560-550","Favela da Costa, 2199|Machado|SE|23560-550",,Ligar antes,N,stock,2,192.168.178.242
+63,29,20200807,2227,A,W,BRL,12073.40,49.90,1207.34,1086.61,10915.96,"Área de Rios, 1018|Camargo|MG|82475-645","Praia de Novais, 175|Sousa do Oeste|MS|16768-091",PROMO46,,N,,2,10.152.163.73
+64,13,20210508,1944,D,W,BRL,4090.60,0.00,0.00,368.15,4090.60,"Parque de Gomes, 3834|Mendes das Pedras|PI|54794-715","Parque de Gomes, 3834|Mendes das Pedras|PI|54794-715",,,Y,,10,192.168.71.183
+65,56,20231129,1033,D,M,BRL,132.54,29.90,13.25,11.93,149.19,"Distrito de Dias, 1766|Moura|MS|28620-145","Distrito de Dias, 1766|Moura|MS|28620-145",PROMO73,,N,,4,172.26.172.179
+66,59,20201124,0130,S,M,BRL,12336.19,49.90,0.00,1110.26,12386.09,"Vale Camargo, 2069|Martins do Campo|MS|90993-758","Vale Camargo, 2069|Martins do Campo|MS|90993-758",,,N,,10,172.16.131.96
+67,7,20211116,2158,A,W,BRL,5450.52,0.00,0.00,490.55,5450.52,"Morro de Mendes, 3583|Freitas|AC|29668-981","Morro de Mendes, 3583|Freitas|AC|29668-981",,,Y,,9,192.168.249.57
+68,12,20220430,1340,S,W,BRL,19198.63,29.90,0.00,1727.88,19228.53,"Vereda Caio da Cruz, 3509|Farias do Amparo|RJ|30821-063","Fazenda Ana Laura Peixoto, 790|Cirino|MG|63674-430",,,Y,,2,10.12.30.100
+69,20,20200503,0953,D,W,BRL,17994.13,29.90,0.00,1619.47,18024.03,"Conjunto Costa, 957|Vieira do Amparo|PE|41218-616","Chácara de Ribeiro, 2256|Barros de Rios|PA|44503-521",,,N,,12,192.168.135.239
+70,10,20200922,0411,S,W,BRL,30705.96,19.90,0.00,2763.54,30725.86,"Lago de Cavalcante, 3822|Santos|AM|80166-436","Vale Lopes, 3305|Nascimento do Galho|AP|05740-080",,,N,,5,192.168.4.156
+71,11,20220220,1358,S,W,BRL,19015.92,0.00,0.00,1711.43,19015.92,"Viaduto Ágatha Montenegro, 3126|Costela da Prata|BA|47857-372","Viaduto Ágatha Montenegro, 3126|Costela da Prata|BA|47857-372",,Ligar antes,N,,2,10.61.14.134
+72,42,20220708,0422,S,W,BRL,9281.97,0.00,928.20,835.38,8353.77,"Sítio de Silveira, 1076|Viana da Serra|AM|70834-752","Residencial Costela, 2981|Ramos da Praia|TO|72475-870",PROMO73,,N,,11,10.11.255.58
+73,47,20200205,1336,P,M,BRL,1422.32,49.90,0.00,128.01,1472.22,"Esplanada Pacheco, 1505|Porto|AM|62970-917","Esplanada Pacheco, 1505|Porto|AM|62970-917",,,N,,3,192.168.136.198
+74,5,20210411,0114,D,W,BRL,8041.82,14.90,0.00,723.76,8056.72,"Estrada Rael Araújo, 707|Rocha|RN|76050-747","Estrada Rael Araújo, 707|Rocha|RN|76050-747",,,N,,12,192.168.237.161
+75,57,20220309,1955,C,S,BRL,13014.28,19.90,0.00,1171.29,13034.18,"Loteamento Leão, 2435|Pinto|AM|50711-451","Loteamento Leão, 2435|Pinto|AM|50711-451",,Ligar antes,N,customer,3,192.168.27.95
+76,15,20230222,0344,S,W,BRL,9310.08,19.90,0.00,837.91,9329.98,"Setor de Macedo, 180|Carvalho|MS|07558-452","Setor de Macedo, 180|Carvalho|MS|07558-452",,,N,,7,10.135.52.218
+77,42,20220702,1440,D,M,BRL,10420.94,49.90,0.00,937.88,10470.84,"Residencial Costela, 2981|Ramos da Praia|TO|72475-870","Residencial Costela, 2981|Ramos da Praia|TO|72475-870",,Ligar antes,N,,1,192.168.180.249
+78,52,20210703,1047,A,W,BRL,1567.66,29.90,0.00,141.09,1597.56,"Recanto Joana da Mata, 1178|Azevedo|GO|42042-212","Recanto Joana da Mata, 1178|Azevedo|GO|42042-212",,,N,,10,192.168.221.226
+79,27,20210620,0925,S,W,BRL,11821.78,49.90,1182.18,1063.96,10689.50,"Feira Ana Carolina Martins, 3887|da Cunha Paulista|SP|63078-672","Estação de Martins, 680|Alves de Sampaio|RJ|97370-338",PROMO13,,N,,1,192.168.187.18
+80,57,20231103,1441,C,S,BRL,10241.99,49.90,0.00,921.78,10291.89,"Loteamento Leão, 2435|Pinto|AM|50711-451","Loteamento Leão, 2435|Pinto|AM|50711-451",,,N,fraud,3,10.181.81.69
+81,16,20210103,1816,D,W,BRL,9990.44,0.00,999.04,899.14,8991.40,"Lago de Sales, 2415|Rezende da Praia|BA|67934-392","Ladeira Marques, 1415|Machado de Goiás|TO|58341-638",PROMO51,Ligar antes,N,,7,192.168.61.205
+82,40,20200324,1131,C,W,BRL,13225.91,49.90,1322.59,1190.33,11953.22,"Largo de Monteiro, 1793|Azevedo|PE|66456-910","Loteamento de Cassiano, 3725|Dias de Pinto|BA|20048-692",PROMO91,Ligar antes,N,stock,1,10.153.137.184
+83,45,20210904,1612,D,W,BRL,6506.48,49.90,0.00,585.58,6556.38,"Residencial Mendonça, 2493|Leão do Oeste|RS|80773-637","Vereda Felipe das Neves, 2514|da Paz|DF|39385-430",,,N,,2,10.166.129.104
+84,10,20230623,2224,A,W,BRL,6464.68,0.00,646.47,581.82,5818.21,"Vale Lopes, 3305|Nascimento do Galho|AP|05740-080","Vale Lopes, 3305|Nascimento do Galho|AP|05740-080",PROMO28,,N,,10,10.251.46.254
+85,33,20210711,2251,D,W,BRL,17972.84,0.00,0.00,1617.56,17972.84,"Trecho Melo, 2801|Freitas do Oeste|MG|08164-540","Trecho Melo, 2801|Freitas do Oeste|MG|08164-540",,,N,,6,10.30.6.156
+86,35,20231013,0313,C,W,BRL,4354.52,29.90,0.00,391.91,4384.42,"Viela Castro, 1626|Mendonça|AC|38760-299","Viela Castro, 1626|Mendonça|AC|38760-299",,Ligar antes,N,customer,10,10.219.138.251
+87,16,20220103,1207,D,W,BRL,8272.28,0.00,0.00,744.51,8272.28,"Ladeira Marques, 1415|Machado de Goiás|TO|58341-638","Ladeira Marques, 1415|Machado de Goiás|TO|58341-638",,,Y,,3,192.168.18.252
+88,45,20230105,2135,D,M,BRL,7740.16,19.90,0.00,696.61,7760.06,"Vereda Felipe das Neves, 2514|da Paz|DF|39385-430","Vereda Felipe das Neves, 2514|da Paz|DF|39385-430",,Deixar na portaria,N,,5,172.20.57.154
+89,52,20230809,0252,C,W,BRL,8576.72,19.90,0.00,771.90,8596.62,"Recanto Joana da Mata, 1178|Azevedo|GO|42042-212","Recanto Joana da Mata, 1178|Azevedo|GO|42042-212",,,N,fraud,6,172.26.39.243
+90,54,20210902,0833,P,M,BRL,1281.42,0.00,0.00,115.33,1281.42,"Avenida Juan Peixoto, 3568|Gonçalves de Minas|AL|23853-725","Avenida Juan Peixoto, 3568|Gonçalves de Minas|AL|23853-725",,,N,,8,172.19.246.103
+91,41,20200618,0055,S,W,BRL,8872.89,19.90,0.00,798.56,8892.79,"Favela da Costa, 2199|Machado|SE|23560-550","Favela da Costa, 2199|Machado|SE|23560-550",,Deixar na portaria,N,,8,192.168.68.60
+92,13,20201125,1548,D,W,BRL,4454.70,49.90,445.47,400.92,4059.13,"Parque de Gomes, 3834|Mendes das Pedras|PI|54794-715","Parque de Gomes, 3834|Mendes das Pedras|PI|54794-715",PROMO49,,N,,2,172.16.161.96
+93,27,20220829,2210,D,M,BRL,9153.51,14.90,0.00,823.82,9168.41,"Estação de Martins, 680|Alves de Sampaio|RJ|97370-338","Estação de Martins, 680|Alves de Sampaio|RJ|97370-338",,Deixar na portaria,N,,6,192.168.9.234
+94,42,20220727,1033,C,W,BRL,8291.18,14.90,0.00,746.21,8306.08,"Residencial Costela, 2981|Ramos da Praia|TO|72475-870","Residencial Costela, 2981|Ramos da Praia|TO|72475-870",,,N,fraud,7,172.26.170.134
+95,47,20220314,1642,D,M,BRL,17740.85,0.00,0.00,1596.68,17740.85,"Aeroporto de Teixeira, 2884|Mendes de Duarte|RJ|78718-202","Esplanada Pacheco, 1505|Porto|AM|62970-917",,Ligar antes,N,,9,192.168.230.167
+96,58,20230726,1531,D,W,BRL,9245.87,29.90,924.59,832.13,8351.18,"Viaduto João Lucas Ferreira, 1840|Cavalcante|SP|57850-083","Viaduto João Lucas Ferreira, 1840|Cavalcante|SP|57850-083",PROMO79,,Y,,6,172.23.22.41
+97,24,20220620,0234,D,W,BRL,15070.88,19.90,0.00,1356.38,15090.78,"Chácara Isadora Câmara, 1636|Rios das Flores|ES|64291-272","Chácara Isadora Câmara, 1636|Rios das Flores|ES|64291-272",,,N,,9,192.168.38.47
+98,35,20220503,1214,P,W,BRL,10476.66,0.00,1047.67,942.90,9428.99,"Viela Castro, 1626|Mendonça|AC|38760-299","Viela Castro, 1626|Mendonça|AC|38760-299",PROMO61,,N,,3,172.16.94.48
+99,55,20210211,0719,D,S,BRL,1075.32,14.90,0.00,96.78,1090.22,"Aeroporto Duarte, 590|Pacheco do Campo|PR|98979-385","Aeroporto Duarte, 590|Pacheco do Campo|PR|98979-385",,Deixar na portaria,Y,,12,10.103.168.18
+100,20,20210816,1658,D,M,BRL,14802.31,0.00,0.00,1332.21,14802.31,"Chácara de Ribeiro, 2256|Barros de Rios|PA|44503-521","Chácara de Ribeiro, 2256|Barros de Rios|PA|44503-521",,,N,,9,10.130.186.231
+101,45,20200305,1810,C,M,BRL,3527.24,14.90,0.00,317.45,3542.14,"Vereda Felipe das Neves, 2514|da Paz|DF|39385-430","Vereda Felipe das Neves, 2514|da Paz|DF|39385-430",,Deixar na portaria,N,fraud,12,172.28.34.232
+102,8,20210131,0929,P,M,BRL,13995.10,0.00,0.00,1259.56,13995.10,"Trecho Sá, 1906|da Paz das Flores|PE|85506-159","Trecho Sá, 1906|da Paz das Flores|PE|85506-159",,Ligar antes,N,,6,192.168.92.85
+103,15,20220621,0659,D,W,BRL,2851.98,0.00,0.00,256.68,2851.98,"Setor de Macedo, 180|Carvalho|MS|07558-452","Setor de Macedo, 180|Carvalho|MS|07558-452",,,N,,2,192.168.212.151
+104,42,20200821,0555,S,M,BRL,2953.91,0.00,0.00,265.85,2953.91,"Residencial Costela, 2981|Ramos da Praia|TO|72475-870","Residencial Costela, 2981|Ramos da Praia|TO|72475-870",,,N,,10,192.168.192.128
+105,2,20210113,1940,S,W,BRL,11418.71,19.90,0.00,1027.68,11438.61,"Estrada de Jesus, 1940|Costela|MG|00654-600","Estrada de Jesus, 1940|Costela|MG|00654-600",,Ligar antes,Y,,2,10.103.220.24
+106,59,20230604,0111,P,M,BRL,1406.51,0.00,0.00,126.59,1406.51,"Vale Camargo, 2069|Martins do Campo|MS|90993-758","Vale Camargo, 2069|Martins do Campo|MS|90993-758",,Ligar antes,N,,8,10.206.51.211
+107,47,20210302,1837,S,S,BRL,10740.75,14.90,0.00,966.67,10755.65,"Esplanada Pacheco, 1505|Porto|AM|62970-917","Esplanada Pacheco, 1505|Porto|AM|62970-917",,,Y,,3,172.20.247.231
+108,15,20201020,1557,D,W,BRL,17318.70,14.90,0.00,1558.68,17333.60,"Setor de Macedo, 180|Carvalho|MS|07558-452","Setor de Macedo, 180|Carvalho|MS|07558-452",,Ligar antes,Y,,11,10.106.96.88
+109,23,20201117,0803,C,M,BRL,11945.60,0.00,0.00,1075.10,11945.60,"Quadra de Barbosa, 1767|Mendonça Verde|TO|07456-454","Quadra de Barbosa, 1767|Mendonça Verde|TO|07456-454",,,Y,customer,4,10.167.120.155
+110,36,20200710,1624,S,W,BRL,2031.20,49.90,203.12,182.81,1877.98,"Estrada Moura, 2591|Brito|RN|53256-550","Passarela Sá, 2858|Nascimento das Pedras|GO|96917-343",PROMO24,Ligar antes,N,,8,10.132.82.186
+111,35,20200122,0641,S,W,BRL,10066.01,19.90,0.00,905.94,10085.91,"Viela Castro, 1626|Mendonça|AC|38760-299","Viela Castro, 1626|Mendonça|AC|38760-299",,Deixar na portaria,N,,8,10.20.53.50
+112,58,20200817,0124,P,M,BRL,498.98,49.90,49.90,44.91,498.98,"Viaduto João Lucas Ferreira, 1840|Cavalcante|SP|57850-083","Viaduto João Lucas Ferreira, 1840|Cavalcante|SP|57850-083",PROMO54,,Y,,11,10.208.128.5
+113,39,20200219,0241,C,W,BRL,7337.87,19.90,733.79,660.41,6623.98,"Parque Ayla Siqueira, 3249|Rezende|ES|01293-817","Parque Ayla Siqueira, 3249|Rezende|ES|01293-817",PROMO72,Ligar antes,N,fraud,6,172.25.53.202
+114,9,20200330,0257,P,W,BRL,3539.44,0.00,0.00,318.55,3539.44,"Largo Larissa da Mota, 674|Viana|RS|16978-012","Feira Cassiano, 3533|Cavalcanti da Serra|BA|66676-877",,Ligar antes,N,,11,192.168.25.89
+115,16,20231204,0914,A,W,BRL,748.38,49.90,0.00,67.35,798.28,"Via Alícia Albuquerque, 2212|Martins|GO|69155-315","Ladeira Marques, 1415|Machado de Goiás|TO|58341-638",,,N,,12,172.21.181.164
+116,30,20210814,1031,C,W,BRL,1192.50,0.00,119.25,107.33,1073.25,"Vila Thomas Pires, 569|Correia|RO|62600-535","Vila Thomas Pires, 569|Correia|RO|62600-535",PROMO76,,N,stock,3,10.124.112.197
+117,51,20230621,2053,S,W,BRL,1870.94,0.00,0.00,168.38,1870.94,"Aeroporto Macedo, 2762|Cunha das Pedras|MS|64361-602","Aeroporto Macedo, 2762|Cunha das Pedras|MS|64361-602",,,N,,2,172.20.25.3
+118,47,20200901,1223,S,W,BRL,20331.80,0.00,0.00,1829.86,20331.80,"Distrito João Felipe Lopes, 392|Costa da Mata|AM|63418-817","Esplanada Pacheco, 1505|Porto|AM|62970-917",,,N,,5,10.112.236.208
+119,23,20200317,2005,D,W,BRL,235.80,19.90,0.00,21.22,255.70,"Residencial Clarice Câmara, 3427|Marques|SE|63763-797","Quadra de Barbosa, 1767|Mendonça Verde|TO|07456-454",,,N,,7,10.3.237.25
+120,23,20210914,1510,A,S,BRL,17006.72,49.90,1700.67,1530.60,15355.95,"Conjunto Pereira, 97|Moura|DF|77746-797","Quadra de Barbosa, 1767|Mendonça Verde|TO|07456-454",PROMO21,,N,,5,172.26.211.46
+121,51,20220308,2350,D,W,BRL,2896.03,49.90,289.60,260.64,2656.33,"Rua Ramos, 2333|Abreu do Sul|DF|83056-890","Aeroporto Macedo, 2762|Cunha das Pedras|MS|64361-602",PROMO37,,Y,,9,10.45.34.109
+122,1,20230925,1336,D,W,BRL,7793.12,0.00,0.00,701.38,7793.12,"Passarela Arthur Miguel Sá, 2586|Cassiano do Amparo|SE|46025-272","Passarela Arthur Miguel Sá, 2586|Cassiano do Amparo|SE|46025-272",,Ligar antes,N,,9,172.20.142.171
+123,12,20230120,2006,D,M,BRL,8985.98,49.90,0.00,808.74,9035.88,"Fazenda Ana Laura Peixoto, 790|Cirino|MG|63674-430","Fazenda Ana Laura Peixoto, 790|Cirino|MG|63674-430",,,N,,7,10.27.76.47
+124,7,20200111,1937,C,M,BRL,13979.58,14.90,0.00,1258.16,13994.48,"Morro de Mendes, 3583|Freitas|AC|29668-981","Morro de Mendes, 3583|Freitas|AC|29668-981",,,N,stock,4,10.224.5.96
+125,41,20210519,1424,D,W,BRL,2661.77,0.00,0.00,239.56,2661.77,"Favela da Costa, 2199|Machado|SE|23560-550","Favela da Costa, 2199|Machado|SE|23560-550",,,N,,5,172.31.67.64
+126,1,20231118,2048,D,W,BRL,22500.53,0.00,2250.05,2025.05,20250.48,"Viela de Cunha, 1148|Mendes|GO|01577-461","Passarela Arthur Miguel Sá, 2586|Cassiano do Amparo|SE|46025-272",PROMO73,Deixar na portaria,N,,7,172.25.13.248
+127,29,20200403,1400,S,W,BRL,2947.16,49.90,0.00,265.24,2997.06,"Praça Eloah Pimenta, 1310|Fogaça de Peixoto|RS|52329-596","Praia de Novais, 175|Sousa do Oeste|MS|16768-091",,Ligar antes,N,,10,192.168.10.3
+128,26,20200917,0424,D,W,BRL,5905.86,29.90,0.00,531.53,5935.76,"Lagoa Arthur Miguel Lopes, 2707|Silva|AC|51169-709","Lagoa Arthur Miguel Lopes, 2707|Silva|AC|51169-709",,,N,,9,10.5.232.74
+129,58,20220904,1139,D,W,BRL,4318.64,14.90,431.86,388.68,3901.68,"Viaduto João Lucas Ferreira, 1840|Cavalcante|SP|57850-083","Viaduto João Lucas Ferreira, 1840|Cavalcante|SP|57850-083",PROMO48,,N,,4,172.16.217.137
+130,23,20201126,1502,P,M,BRL,4122.19,14.90,0.00,371.00,4137.09,"Quadra de Barbosa, 1767|Mendonça Verde|TO|07456-454","Quadra de Barbosa, 1767|Mendonça Verde|TO|07456-454",,Deixar na portaria,N,,6,192.168.137.254
+131,55,20230117,1709,D,M,BRL,14861.82,0.00,1486.18,1337.56,13375.64,"Aeroporto Duarte, 590|Pacheco do Campo|PR|98979-385","Aeroporto Duarte, 590|Pacheco do Campo|PR|98979-385",PROMO16,,N,,2,172.28.238.97
+132,38,20230210,2345,S,W,BRL,4382.53,49.90,0.00,394.43,4432.43,"Colônia de Correia, 3227|da Paz|DF|25021-130","Colônia de Correia, 3227|da Paz|DF|25021-130",,,N,,10,192.168.31.49
+133,20,20220115,1421,D,W,BRL,19484.47,49.90,1948.45,1753.60,17585.92,"Chácara de Ribeiro, 2256|Barros de Rios|PA|44503-521","Chácara de Ribeiro, 2256|Barros de Rios|PA|44503-521",PROMO67,Deixar na portaria,N,,12,172.18.185.96
+134,60,20210723,0124,C,M,BRL,9129.27,0.00,0.00,821.63,9129.27,"Pátio Valentina Campos, 1171|Gonçalves|PB|40260-457","Pátio Valentina Campos, 1171|Gonçalves|PB|40260-457",,,N,stock,11,172.31.208.162
+135,36,20201220,0742,D,W,BRL,3483.62,14.90,0.00,313.53,3498.52,"Chácara Murilo Freitas, 1524|Leão|DF|42441-323","Passarela Sá, 2858|Nascimento das Pedras|GO|96917-343",,,N,,9,172.25.56.26
+136,14,20220925,1627,C,M,BRL,11770.46,0.00,1177.05,1059.34,10593.41,"Travessa Igor Sousa, 2859|Araújo do Sul|RO|43560-281","Travessa Igor Sousa, 2859|Araújo do Sul|RO|43560-281",PROMO19,,N,stock,1,172.23.223.171
+137,23,20200630,0128,D,M,BRL,3693.90,0.00,369.39,332.45,3324.51,"Quadra de Barbosa, 1767|Mendonça Verde|TO|07456-454","Quadra de Barbosa, 1767|Mendonça Verde|TO|07456-454",PROMO36,,N,,4,172.21.129.245
+138,20,20221207,1452,D,M,BRL,27745.60,0.00,2774.56,2497.10,24971.04,"Viela Sarah Oliveira, 948|Ferreira|BA|15553-395","Chácara de Ribeiro, 2256|Barros de Rios|PA|44503-521",PROMO67,Deixar na portaria,N,,8,10.84.110.127
+139,10,20230413,1647,S,W,BRL,10449.49,19.90,0.00,940.45,10469.39,"Vale Lopes, 3305|Nascimento do Galho|AP|05740-080","Vale Lopes, 3305|Nascimento do Galho|AP|05740-080",,,N,,10,192.168.128.135
+140,21,20211024,0101,C,M,BRL,15076.37,19.90,1507.64,1356.87,13588.63,"Chácara de Monteiro, 1513|Andrade do Norte|AC|64363-050","Chácara de Monteiro, 1513|Andrade do Norte|AC|64363-050",PROMO87,,N,stock,2,10.19.72.170
+141,11,20210628,0535,D,S,BRL,11143.43,0.00,0.00,1002.91,11143.43,"Jardim Anthony Gabriel Andrade, 1235|Oliveira Verde|MT|74060-922","Viaduto Ágatha Montenegro, 3126|Costela da Prata|BA|47857-372",,,N,,11,192.168.208.89
+142,2,20231129,2124,S,W,BRL,20881.41,49.90,0.00,1879.33,20931.31,"Estrada de Jesus, 1940|Costela|MG|00654-600","Estrada de Jesus, 1940|Costela|MG|00654-600",,Deixar na portaria,N,,8,10.184.77.110
+143,34,20200222,1238,D,M,BRL,4245.39,49.90,424.54,382.09,3870.75,"Feira de Albuquerque, 270|Mendonça|SC|76401-455","Feira de Albuquerque, 270|Mendonça|SC|76401-455",PROMO95,Ligar antes,N,,9,172.20.96.8
+144,35,20211214,0259,D,S,BRL,1057.05,29.90,105.71,95.13,981.24,"Viela Castro, 1626|Mendonça|AC|38760-299","Viela Castro, 1626|Mendonça|AC|38760-299",PROMO72,,N,,7,10.5.27.169
+145,2,20201204,2151,P,W,BRL,2177.26,0.00,217.73,195.95,1959.53,"Estrada de Jesus, 1940|Costela|MG|00654-600","Estrada de Jesus, 1940|Costela|MG|00654-600",PROMO76,Deixar na portaria,N,,8,192.168.32.114
+146,44,20200809,1259,S,M,BRL,6493.10,0.00,649.31,584.38,5843.79,"Morro Pietro Pimenta, 474|Ribeiro|MG|72875-589","Morro Pietro Pimenta, 474|Ribeiro|MG|72875-589",PROMO75,Deixar na portaria,N,,9,10.213.22.164
+147,38,20210826,1007,D,W,BRL,8735.28,0.00,0.00,786.18,8735.28,"Colônia de Correia, 3227|da Paz|DF|25021-130","Colônia de Correia, 3227|da Paz|DF|25021-130",,,N,,11,172.18.61.17
+148,39,20231121,0450,A,W,BRL,6507.38,29.90,0.00,585.66,6537.28,"Praça Larissa da Cunha, 548|da Conceição de Correia|GO|74866-628","Parque Ayla Siqueira, 3249|Rezende|ES|01293-817",,Deixar na portaria,N,,12,10.85.62.242
+149,27,20201005,0617,D,W,BRL,20031.44,49.90,0.00,1802.83,20081.34,"Estação de Martins, 680|Alves de Sampaio|RJ|97370-338","Estação de Martins, 680|Alves de Sampaio|RJ|97370-338",,Deixar na portaria,N,,12,10.158.16.193
+150,56,20210206,1307,C,W,BRL,367.98,0.00,0.00,33.12,367.98,"Rua Bárbara da Mata, 1981|Siqueira do Norte|MT|64807-651","Distrito de Dias, 1766|Moura|MS|28620-145",,,N,customer,3,192.168.49.151
