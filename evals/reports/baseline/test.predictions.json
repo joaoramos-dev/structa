@@ -1,0 +1,2597 @@
+{
+  "pair": "loja_b__plataforma_y",
+  "split": "test",
+  "system": "baseline",
+  "version": "1",
+  "params": {
+    "column_weight": 0.6,
+    "table_weight": 0.4,
+    "type_weight": 0.0,
+    "threshold": 0.58,
+    "top_k": 5
+  },
+  "predictions": [
+    {
+      "source": "CLIENTES.CD_CLI",
+      "candidates": [
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.59
+        },
+        {
+          "target": "purchase_lines.line_id",
+          "score": 0.55989
+        },
+        {
+          "target": "purchase_lines.purchase_id",
+          "score": 0.518462
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.51619
+        },
+        {
+          "target": "accounts.city",
+          "score": 0.495238
+        }
+      ],
+      "chosen": [
+        "accounts.credit_limit"
+      ],
+      "confidence": 0.59
+    },
+    {
+      "source": "CLIENTES.NM_CLI",
+      "candidates": [
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.571313
+        },
+        {
+          "target": "accounts.last_name",
+          "score": 0.525714
+        },
+        {
+          "target": "purchase_lines.line_id",
+          "score": 0.51989
+        },
+        {
+          "target": "accounts.first_name",
+          "score": 0.515
+        },
+        {
+          "target": "catalog_items.listed_on",
+          "score": 0.482991
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.571313
+    },
+    {
+      "source": "CLIENTES.NM_MAE",
+      "candidates": [
+        {
+          "target": "accounts.last_name",
+          "score": 0.568571
+        },
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.558889
+        },
+        {
+          "target": "accounts.first_name",
+          "score": 0.525714
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.46453
+        },
+        {
+          "target": "accounts.email",
+          "score": 0.457143
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.568571
+    },
+    {
+      "source": "CLIENTES.DS_EMAIL",
+      "candidates": [
+        {
+          "target": "accounts.email",
+          "score": 0.6
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.598462
+        },
+        {
+          "target": "accounts.district",
+          "score": 0.550769
+        },
+        {
+          "target": "purchase_lines.item_id",
+          "score": 0.521795
+        },
+        {
+          "target": "catalog_items.long_description",
+          "score": 0.510491
+        }
+      ],
+      "chosen": [
+        "accounts.email"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "source": "CLIENTES.NR_TEL_DDD",
+      "candidates": [
+        {
+          "target": "purchase_lines.item_id",
+          "score": 0.471604
+        },
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.464889
+        },
+        {
+          "target": "deliveries.delivered_on",
+          "score": 0.462222
+        },
+        {
+          "target": "catalog_items.listed_on",
+          "score": 0.452991
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.452991
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.471604
+    },
+    {
+      "source": "CLIENTES.NR_TEL",
+      "candidates": [
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.525556
+        },
+        {
+          "target": "accounts.tier",
+          "score": 0.495238
+        },
+        {
+          "target": "catalog_items.listed_on",
+          "score": 0.482991
+        },
+        {
+          "target": "accounts.email_opt_in",
+          "score": 0.48
+        },
+        {
+          "target": "deliveries.delivered_on",
+          "score": 0.472222
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.525556
+    },
+    {
+      "source": "CLIENTES.DT_NASC",
+      "candidates": [
+        {
+          "target": "accounts.district",
+          "score": 0.586667
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.571319
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.562222
+        },
+        {
+          "target": "catalog_items.depth_cm",
+          "score": 0.539658
+        },
+        {
+          "target": "accounts.birth_date",
+          "score": 0.520357
+        }
+      ],
+      "chosen": [
+        "accounts.district"
+      ],
+      "confidence": 0.586667
+    },
+    {
+      "source": "CLIENTES.NR_CPF",
+      "candidates": [
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.519495
+        },
+        {
+          "target": "catalog_items.stock_on_hand",
+          "score": 0.419658
+        },
+        {
+          "target": "purchase_lines.unit_price",
+          "score": 0.418819
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.418376
+        },
+        {
+          "target": "accounts.country",
+          "score": 0.417778
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.519495
+    },
+    {
+      "source": "CLIENTES.NR_RG",
+      "candidates": [
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.582222
+        },
+        {
+          "target": "deliveries.parcel_weight_kg",
+          "score": 0.432222
+        },
+        {
+          "target": "deliveries.delivered_on",
+          "score": 0.426768
+        },
+        {
+          "target": "purchase_lines.unit_price",
+          "score": 0.424176
+        },
+        {
+          "target": "accounts.country",
+          "score": 0.422222
+        }
+      ],
+      "chosen": [
+        "deliveries.tracking_number"
+      ],
+      "confidence": 0.582222
+    },
+    {
+      "source": "CLIENTES.CD_SEXO",
+      "candidates": [
+        {
+          "target": "accounts.state_code",
+          "score": 0.573333
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.5075
+        },
+        {
+          "target": "deliveries.purchase_id",
+          "score": 0.472222
+        },
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.47
+        },
+        {
+          "target": "purchase_lines.item_id",
+          "score": 0.463462
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.573333
+    },
+    {
+      "source": "CLIENTES.DT_CAD",
+      "candidates": [
+        {
+          "target": "catalog_items.depth_cm",
+          "score": 0.559658
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.558819
+        },
+        {
+          "target": "accounts.district",
+          "score": 0.556364
+        },
+        {
+          "target": "accounts.birth_date",
+          "score": 0.525714
+        },
+        {
+          "target": "payments.paid_at",
+          "score": 0.521429
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.559658
+    },
+    {
+      "source": "CLIENTES.DT_ULT_ALT",
+      "candidates": [
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.594098
+        },
+        {
+          "target": "payments.paid_at",
+          "score": 0.54
+        },
+        {
+          "target": "accounts.birth_date",
+          "score": 0.529143
+        },
+        {
+          "target": "accounts.signup_at",
+          "score": 0.526667
+        },
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.5
+        }
+      ],
+      "chosen": [
+        "purchase_lines.discount_ratio"
+      ],
+      "confidence": 0.594098
+    },
+    {
+      "source": "CLIENTES.DS_LOGRADOURO",
+      "candidates": [
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.598462
+        },
+        {
+          "target": "catalog_items.long_description",
+          "score": 0.56823
+        },
+        {
+          "target": "accounts.district",
+          "score": 0.564444
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.512222
+        },
+        {
+          "target": "purchases.discount_amount",
+          "score": 0.493676
+        }
+      ],
+      "chosen": [
+        "purchase_lines.discount_ratio"
+      ],
+      "confidence": 0.598462
+    },
+    {
+      "source": "CLIENTES.NR_ENDERECO",
+      "candidates": [
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.556508
+        },
+        {
+          "target": "deliveries.delivered_on",
+          "score": 0.513399
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.439973
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.438889
+        },
+        {
+          "target": "catalog_items.listed_on",
+          "score": 0.435372
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.556508
+    },
+    {
+      "source": "CLIENTES.DS_COMPLEMENTO",
+      "candidates": [
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.579119
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.55453
+        },
+        {
+          "target": "accounts.district",
+          "score": 0.541053
+        },
+        {
+          "target": "catalog_items.depth_cm",
+          "score": 0.525372
+        },
+        {
+          "target": "catalog_items.width_cm",
+          "score": 0.525372
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.579119
+    },
+    {
+      "source": "CLIENTES.DS_BAIRRO",
+      "candidates": [
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.587552
+        },
+        {
+          "target": "accounts.district",
+          "score": 0.577143
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.537222
+        },
+        {
+          "target": "catalog_items.long_description",
+          "score": 0.504952
+        },
+        {
+          "target": "purchase_lines.purchase_id",
+          "score": 0.488462
+        }
+      ],
+      "chosen": [
+        "purchase_lines.discount_ratio"
+      ],
+      "confidence": 0.587552
+    },
+    {
+      "source": "CLIENTES.NM_CIDADE",
+      "candidates": [
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.547937
+        },
+        {
+          "target": "accounts.last_name",
+          "score": 0.53
+        },
+        {
+          "target": "accounts.first_name",
+          "score": 0.527273
+        },
+        {
+          "target": "purchase_lines.item_id",
+          "score": 0.498462
+        },
+        {
+          "target": "purchase_lines.line_id",
+          "score": 0.498462
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.547937
+    },
+    {
+      "source": "CLIENTES.SG_UF",
+      "candidates": [
+        {
+          "target": "catalog_items.subcategory",
+          "score": 0.550427
+        },
+        {
+          "target": "deliveries.shipping_cost",
+          "score": 0.512222
+        },
+        {
+          "target": "accounts.signup_at",
+          "score": 0.4775
+        },
+        {
+          "target": "catalog_items.sku",
+          "score": 0.439658
+        },
+        {
+          "target": "catalog_items.unit_cost",
+          "score": 0.399658
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.550427
+    },
+    {
+      "source": "CLIENTES.NR_CEP",
+      "candidates": [
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.525556
+        },
+        {
+          "target": "purchase_lines.unit_price",
+          "score": 0.488462
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.46453
+        },
+        {
+          "target": "accounts.email_opt_in",
+          "score": 0.43
+        },
+        {
+          "target": "deliveries.carrier",
+          "score": 0.426667
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.525556
+    },
+    {
+      "source": "CLIENTES.FL_ATIVO",
+      "candidates": [
+        {
+          "target": "payments.paid_at",
+          "score": 0.506667
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.501538
+        },
+        {
+          "target": "accounts.active",
+          "score": 0.490909
+        },
+        {
+          "target": "accounts.signup_at",
+          "score": 0.467273
+        },
+        {
+          "target": "purchase_lines.line_id",
+          "score": 0.424176
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.506667
+    },
+    {
+      "source": "CLIENTES.FL_ACEITA_EMAIL",
+      "candidates": [
+        {
+          "target": "accounts.email",
+          "score": 0.597403
+        },
+        {
+          "target": "accounts.email_opt_in",
+          "score": 0.515729
+        },
+        {
+          "target": "payments.paid_at",
+          "score": 0.498667
+        },
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.490286
+        },
+        {
+          "target": "accounts.signup_at",
+          "score": 0.448104
+        }
+      ],
+      "chosen": [
+        "accounts.email"
+      ],
+      "confidence": 0.597403
+    },
+    {
+      "source": "CLIENTES.TP_CLIENTE",
+      "candidates": [
+        {
+          "target": "purchase_lines.qty",
+          "score": 0.478462
+        },
+        {
+          "target": "payments.paid_at",
+          "score": 0.466667
+        },
+        {
+          "target": "accounts.signup_at",
+          "score": 0.45
+        },
+        {
+          "target": "purchase_lines.unit_price",
+          "score": 0.428938
+        },
+        {
+          "target": "accounts.city",
+          "score": 0.4
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.478462
+    },
+    {
+      "source": "CLIENTES.VL_LIMITE_CENT",
+      "candidates": [
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.596468
+        },
+        {
+          "target": "catalog_items.list_price",
+          "score": 0.490325
+        },
+        {
+          "target": "deliveries.service_level",
+          "score": 0.490274
+        },
+        {
+          "target": "purchase_lines.line_id",
+          "score": 0.482462
+        },
+        {
+          "target": "catalog_items.listed_on",
+          "score": 0.469658
+        }
+      ],
+      "chosen": [
+        "accounts.credit_limit"
+      ],
+      "confidence": 0.596468
+    },
+    {
+      "source": "CLIENTES.QT_PONTOS",
+      "candidates": [
+        {
+          "target": "purchase_lines.qty",
+          "score": 0.602906
+        },
+        {
+          "target": "accounts.loyalty_points",
+          "score": 0.533654
+        },
+        {
+          "target": "purchase_lines.amount",
+          "score": 0.488462
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.464436
+        },
+        {
+          "target": "purchase_lines.position",
+          "score": 0.44989
+        }
+      ],
+      "chosen": [
+        "purchase_lines.qty"
+      ],
+      "confidence": 0.602906
+    },
+    {
+      "source": "CLIENTES.CD_IDIOMA",
+      "candidates": [
+        {
+          "target": "purchase_lines.purchase_id",
+          "score": 0.658462
+        },
+        {
+          "target": "accounts.account_id",
+          "score": 0.62
+        },
+        {
+          "target": "payments.payment_id",
+          "score": 0.62
+        },
+        {
+          "target": "purchase_lines.item_id",
+          "score": 0.613462
+        },
+        {
+          "target": "purchase_lines.line_id",
+          "score": 0.583462
+        }
+      ],
+      "chosen": [
+        "purchase_lines.purchase_id"
+      ],
+      "confidence": 0.658462
+    },
+    {
+      "source": "CLIENTES.CD_USU_CAD",
+      "candidates": [
+        {
+          "target": "accounts.state_code",
+          "score": 0.520571
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.513905
+        },
+        {
+          "target": "deliveries.purchase_id",
+          "score": 0.477495
+        },
+        {
+          "target": "payments.purchase_id",
+          "score": 0.455273
+        },
+        {
+          "target": "purchase_lines.purchase_id",
+          "score": 0.448462
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.520571
+    },
+    {
+      "source": "CLIENTES.FL_EXCLUIDO",
+      "candidates": [
+        {
+          "target": "purchase_lines.line_id",
+          "score": 0.458462
+        },
+        {
+          "target": "catalog_items.long_description",
+          "score": 0.425974
+        },
+        {
+          "target": "deliveries.delivered_on",
+          "score": 0.420671
+        },
+        {
+          "target": "catalog_items.enabled",
+          "score": 0.404103
+        },
+        {
+          "target": "deliveries.delivery_id",
+          "score": 0.402222
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.458462
+    },
+    {
+      "source": "CLIENTES.DS_OBS",
+      "candidates": [
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.582222
+        },
+        {
+          "target": "accounts.district",
+          "score": 0.556364
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.553462
+        },
+        {
+          "target": "catalog_items.long_description",
+          "score": 0.525372
+        },
+        {
+          "target": "deliveries.shipping_cost",
+          "score": 0.473651
+        }
+      ],
+      "chosen": [
+        "deliveries.dispatched_on"
+      ],
+      "confidence": 0.582222
+    },
+    {
+      "source": "PRODUTOS.CD_PROD",
+      "candidates": [
+        {
+          "target": "purchases.promo_code",
+          "score": 0.581176
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.575
+        },
+        {
+          "target": "accounts.state_code",
+          "score": 0.515
+        },
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.5
+        },
+        {
+          "target": "purchases.currency_code",
+          "score": 0.486176
+        }
+      ],
+      "chosen": [
+        "purchases.promo_code"
+      ],
+      "confidence": 0.581176
+    },
+    {
+      "source": "PRODUTOS.CD_REF",
+      "candidates": [
+        {
+          "target": "accounts.state_code",
+          "score": 0.520357
+        },
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.506667
+        },
+        {
+          "target": "purchases.currency_code",
+          "score": 0.490267
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.482857
+        },
+        {
+          "target": "purchases.promo_code",
+          "score": 0.461534
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.520357
+    },
+    {
+      "source": "PRODUTOS.DS_PROD",
+      "candidates": [
+        {
+          "target": "accounts.district",
+          "score": 0.553333
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.493846
+        },
+        {
+          "target": "accounts.account_id",
+          "score": 0.466667
+        },
+        {
+          "target": "purchases.promo_code",
+          "score": 0.466176
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.46
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.553333
+    },
+    {
+      "source": "PRODUTOS.DS_DETALHADA",
+      "candidates": [
+        {
+          "target": "accounts.district",
+          "score": 0.567059
+        },
+        {
+          "target": "accounts.tax_id",
+          "score": 0.45
+        },
+        {
+          "target": "purchases.discount_amount",
+          "score": 0.436471
+        },
+        {
+          "target": "accounts.account_id",
+          "score": 0.436364
+        },
+        {
+          "target": "catalog_items.long_description",
+          "score": 0.425684
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.567059
+    },
+    {
+      "source": "PRODUTOS.NM_MARCA",
+      "candidates": [
+        {
+          "target": "accounts.last_name",
+          "score": 0.506667
+        },
+        {
+          "target": "accounts.first_name",
+          "score": 0.503333
+        },
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.429588
+        },
+        {
+          "target": "accounts.email",
+          "score": 0.417143
+        },
+        {
+          "target": "accounts.email_opt_in",
+          "score": 0.416
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.506667
+    },
+    {
+      "source": "PRODUTOS.CD_CATEG_SUB",
+      "candidates": [
+        {
+          "target": "accounts.state_code",
+          "score": 0.566
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.498667
+        },
+        {
+          "target": "catalog_items.subcategory",
+          "score": 0.474434
+        },
+        {
+          "target": "accounts.birth_date",
+          "score": 0.46
+        },
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.459636
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.566
+    },
+    {
+      "source": "PRODUTOS.VL_VENDA",
+      "candidates": [
+        {
+          "target": "accounts.last_name",
+          "score": 0.433333
+        },
+        {
+          "target": "accounts.email",
+          "score": 0.417143
+        },
+        {
+          "target": "accounts.active",
+          "score": 0.395455
+        },
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.394805
+        },
+        {
+          "target": "deliveries.service_level",
+          "score": 0.370317
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.433333
+    },
+    {
+      "source": "PRODUTOS.VL_CUSTO",
+      "candidates": [
+        {
+          "target": "accounts.postal_code",
+          "score": 0.425379
+        },
+        {
+          "target": "purchases.customer_note",
+          "score": 0.41451
+        },
+        {
+          "target": "accounts.country",
+          "score": 0.4
+        },
+        {
+          "target": "accounts.active",
+          "score": 0.395455
+        },
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.394805
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.425379
+    },
+    {
+      "source": "PRODUTOS.PS_BRUTO_G",
+      "candidates": [
+        {
+          "target": "accounts.postal_code",
+          "score": 0.445333
+        },
+        {
+          "target": "accounts.loyalty_points",
+          "score": 0.433818
+        },
+        {
+          "target": "purchase_lines.position",
+          "score": 0.406667
+        },
+        {
+          "target": "purchases.delivery_postcode",
+          "score": 0.388561
+        },
+        {
+          "target": "accounts.birth_date",
+          "score": 0.370667
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.445333
+    },
+    {
+      "source": "PRODUTOS.DS_DIMENSOES",
+      "candidates": [
+        {
+          "target": "accounts.district",
+          "score": 0.590588
+        },
+        {
+          "target": "purchases.discount_amount",
+          "score": 0.491765
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.473958
+        },
+        {
+          "target": "accounts.account_id",
+          "score": 0.436364
+        },
+        {
+          "target": "accounts.street_address",
+          "score": 0.429583
+        }
+      ],
+      "chosen": [
+        "accounts.district"
+      ],
+      "confidence": 0.590588
+    },
+    {
+      "source": "PRODUTOS.FL_ATIVO",
+      "candidates": [
+        {
+          "target": "accounts.active",
+          "score": 0.490909
+        },
+        {
+          "target": "accounts.signup_at",
+          "score": 0.467273
+        },
+        {
+          "target": "payments.paid_at",
+          "score": 0.456667
+        },
+        {
+          "target": "accounts.email",
+          "score": 0.417143
+        },
+        {
+          "target": "accounts.last_name",
+          "score": 0.416667
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.490909
+    },
+    {
+      "source": "PRODUTOS.QT_ESTOQUE",
+      "candidates": [
+        {
+          "target": "purchase_lines.qty",
+          "score": 0.480513
+        },
+        {
+          "target": "accounts.state_code",
+          "score": 0.447403
+        },
+        {
+          "target": "accounts.signup_at",
+          "score": 0.442308
+        },
+        {
+          "target": "accounts.street_address",
+          "score": 0.418819
+        },
+        {
+          "target": "accounts.tier",
+          "score": 0.412121
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.480513
+    },
+    {
+      "source": "PRODUTOS.QT_EST_MIN",
+      "candidates": [
+        {
+          "target": "accounts.email_opt_in",
+          "score": 0.523333
+        },
+        {
+          "target": "accounts.signup_at",
+          "score": 0.474667
+        },
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.460952
+        },
+        {
+          "target": "accounts.last_name",
+          "score": 0.445714
+        },
+        {
+          "target": "accounts.tax_id",
+          "score": 0.432
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.523333
+    },
+    {
+      "source": "PRODUTOS.DT_CAD_PROD",
+      "candidates": [
+        {
+          "target": "accounts.district",
+          "score": 0.492273
+        },
+        {
+          "target": "accounts.birth_date",
+          "score": 0.490571
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.485143
+        },
+        {
+          "target": "purchases.promo_code",
+          "score": 0.478319
+        },
+        {
+          "target": "accounts.state_code",
+          "score": 0.471429
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.492273
+    },
+    {
+      "source": "PRODUTOS.CD_FORNEC",
+      "candidates": [
+        {
+          "target": "purchases.currency_code",
+          "score": 0.509748
+        },
+        {
+          "target": "accounts.state_code",
+          "score": 0.497273
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.495
+        },
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.465
+        },
+        {
+          "target": "purchases.promo_code",
+          "score": 0.438449
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.509748
+    },
+    {
+      "source": "PRODUTOS.CD_NCM",
+      "candidates": [
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.515
+        },
+        {
+          "target": "purchases.currency_code",
+          "score": 0.490267
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.482857
+        },
+        {
+          "target": "accounts.state_code",
+          "score": 0.482857
+        },
+        {
+          "target": "catalog_items.depth_cm",
+          "score": 0.475464
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.515
+    },
+    {
+      "source": "PRODUTOS.PC_ICMS",
+      "candidates": [
+        {
+          "target": "catalog_items.list_price",
+          "score": 0.507607
+        },
+        {
+          "target": "payments.purchase_id",
+          "score": 0.49
+        },
+        {
+          "target": "purchase_lines.unit_price",
+          "score": 0.464679
+        },
+        {
+          "target": "catalog_items.depth_cm",
+          "score": 0.435464
+        },
+        {
+          "target": "purchases.delivery_postcode",
+          "score": 0.431176
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.507607
+    },
+    {
+      "source": "PEDIDOS.NR_PED",
+      "candidates": [
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.44451
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.429638
+        },
+        {
+          "target": "payments.amount_paid",
+          "score": 0.406429
+        },
+        {
+          "target": "catalog_items.listed_on",
+          "score": 0.39127
+        },
+        {
+          "target": "deliveries.delivered_on",
+          "score": 0.391176
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.44451
+    },
+    {
+      "source": "PEDIDOS.CD_CLI",
+      "candidates": [
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.496667
+        },
+        {
+          "target": "purchases.currency_code",
+          "score": 0.462857
+        },
+        {
+          "target": "purchase_lines.line_id",
+          "score": 0.445873
+        },
+        {
+          "target": "payments.payment_id",
+          "score": 0.44
+        },
+        {
+          "target": "purchases.promo_code",
+          "score": 0.432857
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.496667
+    },
+    {
+      "source": "PEDIDOS.DT_PED",
+      "candidates": [
+        {
+          "target": "payments.paid_at",
+          "score": 0.481429
+        },
+        {
+          "target": "accounts.district",
+          "score": 0.46303
+        },
+        {
+          "target": "purchases.discount_amount",
+          "score": 0.454773
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.450407
+        },
+        {
+          "target": "payments.payment_id",
+          "score": 0.44
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.481429
+    },
+    {
+      "source": "PEDIDOS.ST_PED",
+      "candidates": [
+        {
+          "target": "purchases.state",
+          "score": 0.52
+        },
+        {
+          "target": "payments.paid_at",
+          "score": 0.481429
+        },
+        {
+          "target": "payments.status",
+          "score": 0.48
+        },
+        {
+          "target": "catalog_items.list_price",
+          "score": 0.457937
+        },
+        {
+          "target": "catalog_items.subcategory",
+          "score": 0.456508
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.52
+    },
+    {
+      "source": "PEDIDOS.CD_CANAL",
+      "candidates": [
+        {
+          "target": "purchases.currency_code",
+          "score": 0.482308
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.455758
+        },
+        {
+          "target": "purchases.sales_channel",
+          "score": 0.443333
+        },
+        {
+          "target": "purchases.promo_code",
+          "score": 0.423333
+        },
+        {
+          "target": "accounts.state_code",
+          "score": 0.41
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.482308
+    },
+    {
+      "source": "PEDIDOS.VL_MERC",
+      "candidates": [
+        {
+          "target": "deliveries.service_level",
+          "score": 0.476241
+        },
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.371176
+        },
+        {
+          "target": "accounts.last_name",
+          "score": 0.356667
+        },
+        {
+          "target": "purchases.customer_note",
+          "score": 0.3375
+        },
+        {
+          "target": "payments.gateway_reference",
+          "score": 0.325734
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.476241
+    },
+    {
+      "source": "PEDIDOS.VL_FRETE",
+      "candidates": [
+        {
+          "target": "deliveries.service_level",
+          "score": 0.422605
+        },
+        {
+          "target": "purchases.freight_amount",
+          "score": 0.377273
+        },
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.356017
+        },
+        {
+          "target": "purchases.items_total",
+          "score": 0.355714
+        },
+        {
+          "target": "payments.gateway_reference",
+          "score": 0.338571
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.422605
+    },
+    {
+      "source": "PEDIDOS.VL_DESC",
+      "candidates": [
+        {
+          "target": "catalog_items.long_description",
+          "score": 0.447937
+        },
+        {
+          "target": "deliveries.service_level",
+          "score": 0.421696
+        },
+        {
+          "target": "purchases.items_total",
+          "score": 0.369048
+        },
+        {
+          "target": "purchases.sales_channel",
+          "score": 0.359524
+        },
+        {
+          "target": "purchases.currency_code",
+          "score": 0.35
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.447937
+    },
+    {
+      "source": "PEDIDOS.VL_IMPOSTO",
+      "candidates": [
+        {
+          "target": "purchases.delivery_postcode",
+          "score": 0.41
+        },
+        {
+          "target": "purchase_lines.position",
+          "score": 0.391111
+        },
+        {
+          "target": "deliveries.service_level",
+          "score": 0.367367
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.356055
+        },
+        {
+          "target": "purchases.discount_amount",
+          "score": 0.348462
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.41
+    },
+    {
+      "source": "PEDIDOS.VL_TOTAL",
+      "candidates": [
+        {
+          "target": "purchases.grand_total",
+          "score": 0.522857
+        },
+        {
+          "target": "purchases.items_total",
+          "score": 0.522857
+        },
+        {
+          "target": "catalog_items.title",
+          "score": 0.405079
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.395682
+        },
+        {
+          "target": "deliveries.service_level",
+          "score": 0.375938
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.522857
+    },
+    {
+      "source": "PEDIDOS.DS_END_ENTREGA",
+      "candidates": [
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.455843
+        },
+        {
+          "target": "catalog_items.enabled",
+          "score": 0.445556
+        },
+        {
+          "target": "purchases.discount_amount",
+          "score": 0.442513
+        },
+        {
+          "target": "catalog_items.long_description",
+          "score": 0.421495
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.418263
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.455843
+    },
+    {
+      "source": "PEDIDOS.DS_END_COBRANCA",
+      "candidates": [
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.477176
+        },
+        {
+          "target": "purchases.discount_amount",
+          "score": 0.447952
+        },
+        {
+          "target": "catalog_items.enabled",
+          "score": 0.42127
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.420186
+        },
+        {
+          "target": "catalog_items.long_description",
+          "score": 0.414222
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.477176
+    },
+    {
+      "source": "PEDIDOS.CD_CUPOM",
+      "candidates": [
+        {
+          "target": "purchases.promo_code",
+          "score": 0.57
+        },
+        {
+          "target": "purchases.currency_code",
+          "score": 0.502821
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.467879
+        },
+        {
+          "target": "catalog_items.depth_cm",
+          "score": 0.465794
+        },
+        {
+          "target": "catalog_items.width_cm",
+          "score": 0.465794
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.57
+    },
+    {
+      "source": "PEDIDOS.DS_OBS_PED",
+      "candidates": [
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.484561
+        },
+        {
+          "target": "purchases.discount_amount",
+          "score": 0.417152
+        },
+        {
+          "target": "accounts.district",
+          "score": 0.401212
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.398263
+        },
+        {
+          "target": "payments.purchase_id",
+          "score": 0.393455
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.484561
+    },
+    {
+      "source": "PEDIDOS.FL_PRESENTE",
+      "candidates": [
+        {
+          "target": "payments.gateway_reference",
+          "score": 0.403743
+        },
+        {
+          "target": "purchases.cancellation_reason",
+          "score": 0.372857
+        },
+        {
+          "target": "purchases.delivery_postcode",
+          "score": 0.3675
+        },
+        {
+          "target": "purchases.customer_note",
+          "score": 0.35625
+        },
+        {
+          "target": "purchases.delivery_state",
+          "score": 0.355962
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.403743
+    },
+    {
+      "source": "PEDIDOS.DS_MOTIVO_CANC",
+      "candidates": [
+        {
+          "target": "purchases.discount_amount",
+          "score": 0.51
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.487354
+        },
+        {
+          "target": "purchases.cancellation_reason",
+          "score": 0.46
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.443176
+        },
+        {
+          "target": "accounts.district",
+          "score": 0.414524
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.51
+    },
+    {
+      "source": "PEDIDOS.NR_NF",
+      "candidates": [
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.448676
+        },
+        {
+          "target": "deliveries.delivered_on",
+          "score": 0.393449
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.366176
+        },
+        {
+          "target": "catalog_items.listed_on",
+          "score": 0.332937
+        },
+        {
+          "target": "purchases.customer_note",
+          "score": 0.33
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.448676
+    },
+    {
+      "source": "PEDIDOS.CD_VENDEDOR",
+      "candidates": [
+        {
+          "target": "purchases.currency_code",
+          "score": 0.4775
+        },
+        {
+          "target": "purchases.promo_code",
+          "score": 0.463077
+        },
+        {
+          "target": "accounts.state_code",
+          "score": 0.419744
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.418095
+        },
+        {
+          "target": "deliveries.delivery_id",
+          "score": 0.403676
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.4775
+    },
+    {
+      "source": "ITENS_PEDIDO.ID_ITEM",
+      "candidates": [
+        {
+          "target": "catalog_items.item_id",
+          "score": 0.794848
+        },
+        {
+          "target": "purchase_lines.item_id",
+          "score": 0.777143
+        },
+        {
+          "target": "purchase_lines.purchase_id",
+          "score": 0.64381
+        },
+        {
+          "target": "payments.payment_id",
+          "score": 0.627839
+        },
+        {
+          "target": "purchase_lines.line_id",
+          "score": 0.627143
+        }
+      ],
+      "chosen": [
+        "catalog_items.item_id"
+      ],
+      "confidence": 0.794848
+    },
+    {
+      "source": "ITENS_PEDIDO.NR_PED",
+      "candidates": [
+        {
+          "target": "catalog_items.listed_on",
+          "score": 0.478182
+        },
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.443333
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.428462
+        },
+        {
+          "target": "purchase_lines.unit_price",
+          "score": 0.427143
+        },
+        {
+          "target": "payments.amount_paid",
+          "score": 0.407601
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.478182
+    },
+    {
+      "source": "ITENS_PEDIDO.NR_ITEM",
+      "candidates": [
+        {
+          "target": "catalog_items.item_id",
+          "score": 0.544848
+        },
+        {
+          "target": "purchase_lines.item_id",
+          "score": 0.527143
+        },
+        {
+          "target": "catalog_items.listed_on",
+          "score": 0.524848
+        },
+        {
+          "target": "catalog_items.title",
+          "score": 0.461515
+        },
+        {
+          "target": "catalog_items.list_price",
+          "score": 0.454372
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.544848
+    },
+    {
+      "source": "ITENS_PEDIDO.CD_PROD",
+      "candidates": [
+        {
+          "target": "purchases.promo_code",
+          "score": 0.551746
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.476099
+        },
+        {
+          "target": "purchases.currency_code",
+          "score": 0.456746
+        },
+        {
+          "target": "purchase_lines.purchase_id",
+          "score": 0.44381
+        },
+        {
+          "target": "catalog_items.brand",
+          "score": 0.429769
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.551746
+    },
+    {
+      "source": "ITENS_PEDIDO.QT_ITEM",
+      "candidates": [
+        {
+          "target": "catalog_items.item_id",
+          "score": 0.594848
+        },
+        {
+          "target": "purchase_lines.item_id",
+          "score": 0.577143
+        },
+        {
+          "target": "purchase_lines.qty",
+          "score": 0.554286
+        },
+        {
+          "target": "catalog_items.title",
+          "score": 0.518658
+        },
+        {
+          "target": "purchases.items_total",
+          "score": 0.464127
+        }
+      ],
+      "chosen": [
+        "catalog_items.item_id"
+      ],
+      "confidence": 0.594848
+    },
+    {
+      "source": "ITENS_PEDIDO.VL_UNIT_CENT",
+      "candidates": [
+        {
+          "target": "catalog_items.unit_cost",
+          "score": 0.554848
+        },
+        {
+          "target": "purchase_lines.unit_price",
+          "score": 0.530476
+        },
+        {
+          "target": "catalog_items.list_price",
+          "score": 0.461515
+        },
+        {
+          "target": "purchase_lines.amount",
+          "score": 0.417143
+        },
+        {
+          "target": "catalog_items.title",
+          "score": 0.404372
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.554848
+    },
+    {
+      "source": "ITENS_PEDIDO.PC_DESC",
+      "candidates": [
+        {
+          "target": "catalog_items.list_price",
+          "score": 0.509848
+        },
+        {
+          "target": "payments.purchase_id",
+          "score": 0.501172
+        },
+        {
+          "target": "deliveries.purchase_id",
+          "score": 0.48
+        },
+        {
+          "target": "catalog_items.depth_cm",
+          "score": 0.478182
+        },
+        {
+          "target": "catalog_items.long_description",
+          "score": 0.457925
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.509848
+    },
+    {
+      "source": "ITENS_PEDIDO.VL_TOT_ITEM",
+      "candidates": [
+        {
+          "target": "purchases.items_total",
+          "score": 0.551365
+        },
+        {
+          "target": "catalog_items.title",
+          "score": 0.512706
+        },
+        {
+          "target": "catalog_items.item_id",
+          "score": 0.509134
+        },
+        {
+          "target": "purchase_lines.item_id",
+          "score": 0.491429
+        },
+        {
+          "target": "catalog_items.listed_on",
+          "score": 0.464848
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.551365
+    },
+    {
+      "source": "ITENS_PEDIDO.CD_DEPOSITO",
+      "candidates": [
+        {
+          "target": "catalog_items.depth_cm",
+          "score": 0.529464
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.512527
+        },
+        {
+          "target": "purchases.promo_code",
+          "score": 0.490208
+        },
+        {
+          "target": "purchase_lines.position",
+          "score": 0.477143
+        },
+        {
+          "target": "catalog_items.height_cm",
+          "score": 0.47342
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.529464
+    },
+    {
+      "source": "ITENS_PEDIDO.FL_ENCOMENDA",
+      "candidates": [
+        {
+          "target": "catalog_items.enabled",
+          "score": 0.389293
+        },
+        {
+          "target": "catalog_items.listed_on",
+          "score": 0.381439
+        },
+        {
+          "target": "catalog_items.list_price",
+          "score": 0.380563
+        },
+        {
+          "target": "catalog_items.long_description",
+          "score": 0.371002
+        },
+        {
+          "target": "purchase_lines.line_id",
+          "score": 0.350569
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.389293
+    },
+    {
+      "source": "ENTREGAS.CD_ENTREGA",
+      "candidates": [
+        {
+          "target": "purchases.currency_code",
+          "score": 0.501176
+        },
+        {
+          "target": "payments.payment_id",
+          "score": 0.5
+        },
+        {
+          "target": "purchase_lines.purchase_id",
+          "score": 0.473077
+        },
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.47
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.47
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.501176
+    },
+    {
+      "source": "ENTREGAS.NR_PED",
+      "candidates": [
+        {
+          "target": "deliveries.tracking_number",
+          "score": 0.481111
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.466239
+        },
+        {
+          "target": "payments.amount_paid",
+          "score": 0.446429
+        },
+        {
+          "target": "deliveries.delivered_on",
+          "score": 0.427778
+        },
+        {
+          "target": "catalog_items.listed_on",
+          "score": 0.424188
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.481111
+    },
+    {
+      "source": "ENTREGAS.DS_TRANSP_SERV",
+      "candidates": [
+        {
+          "target": "accounts.district",
+          "score": 0.482857
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.479016
+        },
+        {
+          "target": "deliveries.service_level",
+          "score": 0.468239
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.464063
+        },
+        {
+          "target": "payments.purchase_id",
+          "score": 0.462857
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.482857
+    },
+    {
+      "source": "ENTREGAS.CD_RASTREIO",
+      "candidates": [
+        {
+          "target": "accounts.state_code",
+          "score": 0.528462
+        },
+        {
+          "target": "payments.purchase_id",
+          "score": 0.5
+        },
+        {
+          "target": "purchases.currency_code",
+          "score": 0.493676
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.480577
+        },
+        {
+          "target": "deliveries.purchase_id",
+          "score": 0.477778
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.528462
+    },
+    {
+      "source": "ENTREGAS.DT_ENVIO",
+      "candidates": [
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.533077
+        },
+        {
+          "target": "deliveries.dispatched_on",
+          "score": 0.503492
+        },
+        {
+          "target": "accounts.district",
+          "score": 0.500769
+        },
+        {
+          "target": "catalog_items.long_description",
+          "score": 0.470438
+        },
+        {
+          "target": "accounts.birth_date",
+          "score": 0.46619
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.533077
+    },
+    {
+      "source": "ENTREGAS.DT_ENTREGA",
+      "candidates": [
+        {
+          "target": "accounts.district",
+          "score": 0.63
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.55022
+        },
+        {
+          "target": "accounts.birth_date",
+          "score": 0.527143
+        },
+        {
+          "target": "purchases.discount_amount",
+          "score": 0.511176
+        },
+        {
+          "target": "payments.payment_id",
+          "score": 0.5
+        }
+      ],
+      "chosen": [
+        "accounts.district"
+      ],
+      "confidence": 0.63
+    },
+    {
+      "source": "ENTREGAS.DT_PREV_ENTREGA",
+      "candidates": [
+        {
+          "target": "accounts.district",
+          "score": 0.503333
+        },
+        {
+          "target": "payments.purchase_id",
+          "score": 0.5
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.489267
+        },
+        {
+          "target": "deliveries.purchase_id",
+          "score": 0.477778
+        },
+        {
+          "target": "purchase_lines.unit_price",
+          "score": 0.473077
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.503333
+    },
+    {
+      "source": "ENTREGAS.PS_PACOTE_G",
+      "candidates": [
+        {
+          "target": "deliveries.parcel_weight_kg",
+          "score": 0.498016
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.486
+        },
+        {
+          "target": "purchase_lines.position",
+          "score": 0.477363
+        },
+        {
+          "target": "payments.purchase_id",
+          "score": 0.443429
+        },
+        {
+          "target": "accounts.loyalty_points",
+          "score": 0.438923
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.498016
+    },
+    {
+      "source": "ENTREGAS.VL_FRETE_CENT",
+      "candidates": [
+        {
+          "target": "deliveries.service_level",
+          "score": 0.450193
+        },
+        {
+          "target": "accounts.credit_limit",
+          "score": 0.428026
+        },
+        {
+          "target": "purchases.freight_amount",
+          "score": 0.397176
+        },
+        {
+          "target": "purchase_lines.unit_price",
+          "score": 0.39441
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.389077
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.450193
+    },
+    {
+      "source": "ENTREGAS.FL_ASSINATURA",
+      "candidates": [
+        {
+          "target": "payments.paid_at",
+          "score": 0.482857
+        },
+        {
+          "target": "accounts.signup_at",
+          "score": 0.465
+        },
+        {
+          "target": "payments.status",
+          "score": 0.4
+        },
+        {
+          "target": "purchases.ordered_at",
+          "score": 0.398824
+        },
+        {
+          "target": "payments.installments",
+          "score": 0.374026
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.482857
+    },
+    {
+      "source": "PAGAMENTOS.CD_PAGTO",
+      "candidates": [
+        {
+          "target": "payments.paid_at",
+          "score": 0.599206
+        },
+        {
+          "target": "payments.purchase_id",
+          "score": 0.553419
+        },
+        {
+          "target": "payments.amount_paid",
+          "score": 0.54899
+        },
+        {
+          "target": "accounts.state_code",
+          "score": 0.537778
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.526869
+        }
+      ],
+      "chosen": [
+        "payments.paid_at"
+      ],
+      "confidence": 0.599206
+    },
+    {
+      "source": "PAGAMENTOS.NR_PED",
+      "candidates": [
+        {
+          "target": "payments.amount_paid",
+          "score": 0.55754
+        },
+        {
+          "target": "payments.purchase_id",
+          "score": 0.515657
+        },
+        {
+          "target": "payments.method",
+          "score": 0.488889
+        },
+        {
+          "target": "payments.paid_at",
+          "score": 0.48254
+        },
+        {
+          "target": "payments.payment_id",
+          "score": 0.471111
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.55754
+    },
+    {
+      "source": "PAGAMENTOS.TP_PAGTO",
+      "candidates": [
+        {
+          "target": "payments.paid_at",
+          "score": 0.624206
+        },
+        {
+          "target": "payments.amount_paid",
+          "score": 0.54899
+        },
+        {
+          "target": "payments.method",
+          "score": 0.506566
+        },
+        {
+          "target": "payments.status",
+          "score": 0.506566
+        },
+        {
+          "target": "accounts.signup_at",
+          "score": 0.461706
+        }
+      ],
+      "chosen": [
+        "payments.paid_at"
+      ],
+      "confidence": 0.624206
+    },
+    {
+      "source": "PAGAMENTOS.QT_PARCELAS",
+      "candidates": [
+        {
+          "target": "payments.paid_at",
+          "score": 0.561111
+        },
+        {
+          "target": "payments.gateway_reference",
+          "score": 0.517386
+        },
+        {
+          "target": "payments.purchase_id",
+          "score": 0.498611
+        },
+        {
+          "target": "payments.amount_paid",
+          "score": 0.486111
+        },
+        {
+          "target": "payments.installments",
+          "score": 0.459683
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.561111
+    },
+    {
+      "source": "PAGAMENTOS.VL_PAGO_CENT",
+      "candidates": [
+        {
+          "target": "payments.amount_paid",
+          "score": 0.527111
+        },
+        {
+          "target": "payments.paid_at",
+          "score": 0.511111
+        },
+        {
+          "target": "payments.installments",
+          "score": 0.46379
+        },
+        {
+          "target": "payments.method",
+          "score": 0.461111
+        },
+        {
+          "target": "payments.purchase_id",
+          "score": 0.431111
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.527111
+    },
+    {
+      "source": "PAGAMENTOS.DT_PAGTO",
+      "candidates": [
+        {
+          "target": "payments.paid_at",
+          "score": 0.624206
+        },
+        {
+          "target": "payments.purchase_id",
+          "score": 0.553419
+        },
+        {
+          "target": "payments.amount_paid",
+          "score": 0.54899
+        },
+        {
+          "target": "purchase_lines.discount_ratio",
+          "score": 0.544444
+        },
+        {
+          "target": "accounts.district",
+          "score": 0.528547
+        }
+      ],
+      "chosen": [
+        "payments.paid_at"
+      ],
+      "confidence": 0.624206
+    },
+    {
+      "source": "PAGAMENTOS.HR_PAGTO",
+      "candidates": [
+        {
+          "target": "payments.paid_at",
+          "score": 0.549206
+        },
+        {
+          "target": "payments.method",
+          "score": 0.506566
+        },
+        {
+          "target": "payments.amount_paid",
+          "score": 0.49899
+        },
+        {
+          "target": "payments.gateway_reference",
+          "score": 0.465657
+        },
+        {
+          "target": "payments.status",
+          "score": 0.456566
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.549206
+    },
+    {
+      "source": "PAGAMENTOS.ST_PAGTO",
+      "candidates": [
+        {
+          "target": "payments.status",
+          "score": 0.703838
+        },
+        {
+          "target": "payments.paid_at",
+          "score": 0.624206
+        },
+        {
+          "target": "payments.amount_paid",
+          "score": 0.53649
+        },
+        {
+          "target": "purchases.state",
+          "score": 0.526316
+        },
+        {
+          "target": "catalog_items.subcategory",
+          "score": 0.524673
+        }
+      ],
+      "chosen": [
+        "payments.status"
+      ],
+      "confidence": 0.703838
+    },
+    {
+      "source": "PAGAMENTOS.NR_AUTORIZ",
+      "candidates": [
+        {
+          "target": "payments.paid_at",
+          "score": 0.605657
+        },
+        {
+          "target": "payments.amount_paid",
+          "score": 0.503856
+        },
+        {
+          "target": "accounts.signup_at",
+          "score": 0.492778
+        },
+        {
+          "target": "payments.gateway_reference",
+          "score": 0.451371
+        },
+        {
+          "target": "purchases.ordered_at",
+          "score": 0.442506
+        }
+      ],
+      "chosen": [
+        "payments.paid_at"
+      ],
+      "confidence": 0.605657
+    },
+    {
+      "source": "PAGAMENTOS.NR_CARTAO_MASC",
+      "candidates": [
+        {
+          "target": "payments.paid_at",
+          "score": 0.501111
+        },
+        {
+          "target": "payments.gateway_reference",
+          "score": 0.487335
+        },
+        {
+          "target": "payments.amount_paid",
+          "score": 0.481111
+        },
+        {
+          "target": "payments.status",
+          "score": 0.481111
+        },
+        {
+          "target": "payments.purchase_id",
+          "score": 0.449397
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.501111
+    },
+    {
+      "source": "PAGAMENTOS.CD_TRANSACAO",
+      "candidates": [
+        {
+          "target": "payments.purchase_id",
+          "score": 0.566993
+        },
+        {
+          "target": "payments.payment_id",
+          "score": 0.511111
+        },
+        {
+          "target": "accounts.state_code",
+          "score": 0.506789
+        },
+        {
+          "target": "payments.amount_paid",
+          "score": 0.491111
+        },
+        {
+          "target": "accounts.postal_code",
+          "score": 0.483932
+        }
+      ],
+      "chosen": [],
+      "confidence": 0.566993
+    }
+  ]
+}

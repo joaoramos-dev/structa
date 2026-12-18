@@ -1,0 +1,1458 @@
+{
+  "pair": "loja_a__plataforma_x",
+  "split": "dev",
+  "system": "baseline",
+  "version": "1",
+  "params": {
+    "column_weight": 0.6,
+    "table_weight": 0.4,
+    "type_weight": 0.0,
+    "threshold": 0.58,
+    "top_k": 5
+  },
+  "accept_threshold": 0.82,
+  "columns": 101,
+  "overall": {
+    "accuracy": {
+      "hits": 68,
+      "total": 101,
+      "value": 0.6733,
+      "low": 0.5769,
+      "high": 0.7569
+    },
+    "top1": {
+      "hits": 56,
+      "total": 75,
+      "value": 0.7467,
+      "low": 0.6379,
+      "high": 0.8314
+    },
+    "top3": {
+      "hits": 66,
+      "total": 75,
+      "value": 0.88,
+      "low": 0.7874,
+      "high": 0.9356
+    },
+    "link_precision": {
+      "hits": 52,
+      "total": 76,
+      "value": 0.6842,
+      "low": 0.573,
+      "high": 0.7777
+    },
+    "link_coverage": {
+      "hits": 52,
+      "total": 75,
+      "value": 0.6933,
+      "low": 0.5817,
+      "high": 0.7861
+    },
+    "no_match_precision": {
+      "hits": 16,
+      "total": 25,
+      "value": 0.64,
+      "low": 0.4452,
+      "high": 0.7975
+    },
+    "no_match_recall": {
+      "hits": 16,
+      "total": 26,
+      "value": 0.6154,
+      "low": 0.4253,
+      "high": 0.7757
+    },
+    "auto_share": {
+      "hits": 8,
+      "total": 101,
+      "value": 0.0792,
+      "low": 0.0407,
+      "high": 0.1486
+    },
+    "auto_precision": {
+      "hits": 8,
+      "total": 8,
+      "value": 1.0,
+      "low": 0.6756,
+      "high": 1.0
+    }
+  },
+  "by_category": {
+    "direct": {
+      "accuracy": {
+        "hits": 32,
+        "total": 44,
+        "value": 0.7273,
+        "low": 0.5815,
+        "high": 0.8365
+      },
+      "top1": {
+        "hits": 34,
+        "total": 44,
+        "value": 0.7727,
+        "low": 0.6301,
+        "high": 0.8716
+      },
+      "top3": {
+        "hits": 37,
+        "total": 44,
+        "value": 0.8409,
+        "low": 0.7063,
+        "high": 0.9207
+      },
+      "link_precision": {
+        "hits": 32,
+        "total": 41,
+        "value": 0.7805,
+        "low": 0.6329,
+        "high": 0.88
+      },
+      "link_coverage": {
+        "hits": 32,
+        "total": 44,
+        "value": 0.7273,
+        "low": 0.5815,
+        "high": 0.8365
+      },
+      "no_match_precision": {
+        "hits": 0,
+        "total": 3,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.5615
+      },
+      "no_match_recall": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "auto_share": {
+        "hits": 7,
+        "total": 44,
+        "value": 0.1591,
+        "low": 0.0793,
+        "high": 0.2937
+      },
+      "auto_precision": {
+        "hits": 7,
+        "total": 7,
+        "value": 1.0,
+        "low": 0.6457,
+        "high": 1.0
+      }
+    },
+    "merge": {
+      "accuracy": {
+        "hits": 2,
+        "total": 4,
+        "value": 0.5,
+        "low": 0.15,
+        "high": 0.85
+      },
+      "top1": {
+        "hits": 3,
+        "total": 4,
+        "value": 0.75,
+        "low": 0.3006,
+        "high": 0.9544
+      },
+      "top3": {
+        "hits": 3,
+        "total": 4,
+        "value": 0.75,
+        "low": 0.3006,
+        "high": 0.9544
+      },
+      "link_precision": {
+        "hits": 2,
+        "total": 3,
+        "value": 0.6667,
+        "low": 0.2077,
+        "high": 0.9385
+      },
+      "link_coverage": {
+        "hits": 2,
+        "total": 4,
+        "value": 0.5,
+        "low": 0.15,
+        "high": 0.85
+      },
+      "no_match_precision": {
+        "hits": 0,
+        "total": 1,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.7935
+      },
+      "no_match_recall": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "auto_share": {
+        "hits": 0,
+        "total": 4,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.4899
+      },
+      "auto_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      }
+    },
+    "no_match": {
+      "accuracy": {
+        "hits": 16,
+        "total": 26,
+        "value": 0.6154,
+        "low": 0.4253,
+        "high": 0.7757
+      },
+      "top1": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "top3": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "link_precision": {
+        "hits": 0,
+        "total": 10,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.2775
+      },
+      "link_coverage": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "no_match_precision": {
+        "hits": 16,
+        "total": 16,
+        "value": 1.0,
+        "low": 0.8064,
+        "high": 1.0
+      },
+      "no_match_recall": {
+        "hits": 16,
+        "total": 26,
+        "value": 0.6154,
+        "low": 0.4253,
+        "high": 0.7757
+      },
+      "auto_share": {
+        "hits": 0,
+        "total": 26,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.1287
+      },
+      "auto_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      }
+    },
+    "split": {
+      "accuracy": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      },
+      "top1": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      },
+      "top3": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      },
+      "link_precision": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      },
+      "link_coverage": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      },
+      "no_match_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "no_match_recall": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "auto_share": {
+        "hits": 0,
+        "total": 1,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.7935
+      },
+      "auto_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      }
+    },
+    "transform": {
+      "accuracy": {
+        "hits": 17,
+        "total": 26,
+        "value": 0.6538,
+        "low": 0.4622,
+        "high": 0.8059
+      },
+      "top1": {
+        "hits": 18,
+        "total": 26,
+        "value": 0.6923,
+        "low": 0.5001,
+        "high": 0.835
+      },
+      "top3": {
+        "hits": 25,
+        "total": 26,
+        "value": 0.9615,
+        "low": 0.8111,
+        "high": 0.9932
+      },
+      "link_precision": {
+        "hits": 17,
+        "total": 21,
+        "value": 0.8095,
+        "low": 0.6,
+        "high": 0.9233
+      },
+      "link_coverage": {
+        "hits": 17,
+        "total": 26,
+        "value": 0.6538,
+        "low": 0.4622,
+        "high": 0.8059
+      },
+      "no_match_precision": {
+        "hits": 0,
+        "total": 5,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.4345
+      },
+      "no_match_recall": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "auto_share": {
+        "hits": 1,
+        "total": 26,
+        "value": 0.0385,
+        "low": 0.0068,
+        "high": 0.1889
+      },
+      "auto_precision": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      }
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "accuracy": {
+        "hits": 31,
+        "total": 38,
+        "value": 0.8158,
+        "low": 0.6658,
+        "high": 0.9078
+      },
+      "top1": {
+        "hits": 20,
+        "total": 21,
+        "value": 0.9524,
+        "low": 0.7733,
+        "high": 0.9915
+      },
+      "top3": {
+        "hits": 21,
+        "total": 21,
+        "value": 1.0,
+        "low": 0.8454,
+        "high": 1.0
+      },
+      "link_precision": {
+        "hits": 20,
+        "total": 27,
+        "value": 0.7407,
+        "low": 0.5532,
+        "high": 0.8683
+      },
+      "link_coverage": {
+        "hits": 20,
+        "total": 21,
+        "value": 0.9524,
+        "low": 0.7733,
+        "high": 0.9915
+      },
+      "no_match_precision": {
+        "hits": 11,
+        "total": 11,
+        "value": 1.0,
+        "low": 0.7412,
+        "high": 1.0
+      },
+      "no_match_recall": {
+        "hits": 11,
+        "total": 17,
+        "value": 0.6471,
+        "low": 0.413,
+        "high": 0.8269
+      },
+      "auto_share": {
+        "hits": 7,
+        "total": 38,
+        "value": 0.1842,
+        "low": 0.0922,
+        "high": 0.3342
+      },
+      "auto_precision": {
+        "hits": 7,
+        "total": 7,
+        "value": 1.0,
+        "low": 0.6457,
+        "high": 1.0
+      }
+    },
+    "hard": {
+      "accuracy": {
+        "hits": 5,
+        "total": 14,
+        "value": 0.3571,
+        "low": 0.1634,
+        "high": 0.6124
+      },
+      "top1": {
+        "hits": 4,
+        "total": 11,
+        "value": 0.3636,
+        "low": 0.1517,
+        "high": 0.6462
+      },
+      "top3": {
+        "hits": 5,
+        "total": 11,
+        "value": 0.4545,
+        "low": 0.2127,
+        "high": 0.7199
+      },
+      "link_precision": {
+        "hits": 3,
+        "total": 10,
+        "value": 0.3,
+        "low": 0.1078,
+        "high": 0.6032
+      },
+      "link_coverage": {
+        "hits": 3,
+        "total": 11,
+        "value": 0.2727,
+        "low": 0.0975,
+        "high": 0.5656
+      },
+      "no_match_precision": {
+        "hits": 2,
+        "total": 4,
+        "value": 0.5,
+        "low": 0.15,
+        "high": 0.85
+      },
+      "no_match_recall": {
+        "hits": 2,
+        "total": 3,
+        "value": 0.6667,
+        "low": 0.2077,
+        "high": 0.9385
+      },
+      "auto_share": {
+        "hits": 0,
+        "total": 14,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.2153
+      },
+      "auto_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      }
+    },
+    "medium": {
+      "accuracy": {
+        "hits": 32,
+        "total": 49,
+        "value": 0.6531,
+        "low": 0.5131,
+        "high": 0.7708
+      },
+      "top1": {
+        "hits": 32,
+        "total": 43,
+        "value": 0.7442,
+        "low": 0.5976,
+        "high": 0.8507
+      },
+      "top3": {
+        "hits": 40,
+        "total": 43,
+        "value": 0.9302,
+        "low": 0.8139,
+        "high": 0.976
+      },
+      "link_precision": {
+        "hits": 29,
+        "total": 39,
+        "value": 0.7436,
+        "low": 0.5892,
+        "high": 0.8543
+      },
+      "link_coverage": {
+        "hits": 29,
+        "total": 43,
+        "value": 0.6744,
+        "low": 0.5252,
+        "high": 0.7951
+      },
+      "no_match_precision": {
+        "hits": 3,
+        "total": 10,
+        "value": 0.3,
+        "low": 0.1078,
+        "high": 0.6032
+      },
+      "no_match_recall": {
+        "hits": 3,
+        "total": 6,
+        "value": 0.5,
+        "low": 0.1876,
+        "high": 0.8124
+      },
+      "auto_share": {
+        "hits": 1,
+        "total": 49,
+        "value": 0.0204,
+        "low": 0.0036,
+        "high": 0.1069
+      },
+      "auto_precision": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      }
+    }
+  },
+  "by_tag": {
+    "abbreviation": {
+      "accuracy": {
+        "hits": 22,
+        "total": 33,
+        "value": 0.6667,
+        "low": 0.4961,
+        "high": 0.8025
+      },
+      "top1": {
+        "hits": 24,
+        "total": 33,
+        "value": 0.7273,
+        "low": 0.5578,
+        "high": 0.8493
+      },
+      "top3": {
+        "hits": 28,
+        "total": 33,
+        "value": 0.8485,
+        "low": 0.6908,
+        "high": 0.9335
+      },
+      "link_precision": {
+        "hits": 22,
+        "total": 28,
+        "value": 0.7857,
+        "low": 0.6046,
+        "high": 0.8979
+      },
+      "link_coverage": {
+        "hits": 22,
+        "total": 33,
+        "value": 0.6667,
+        "low": 0.4961,
+        "high": 0.8025
+      },
+      "no_match_precision": {
+        "hits": 0,
+        "total": 5,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.4345
+      },
+      "no_match_recall": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "auto_share": {
+        "hits": 0,
+        "total": 33,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.1043
+      },
+      "auto_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      }
+    },
+    "codes": {
+      "accuracy": {
+        "hits": 11,
+        "total": 13,
+        "value": 0.8462,
+        "low": 0.5777,
+        "high": 0.9567
+      },
+      "top1": {
+        "hits": 11,
+        "total": 13,
+        "value": 0.8462,
+        "low": 0.5777,
+        "high": 0.9567
+      },
+      "top3": {
+        "hits": 13,
+        "total": 13,
+        "value": 1.0,
+        "low": 0.7719,
+        "high": 1.0
+      },
+      "link_precision": {
+        "hits": 11,
+        "total": 12,
+        "value": 0.9167,
+        "low": 0.6461,
+        "high": 0.9851
+      },
+      "link_coverage": {
+        "hits": 11,
+        "total": 13,
+        "value": 0.8462,
+        "low": 0.5777,
+        "high": 0.9567
+      },
+      "no_match_precision": {
+        "hits": 0,
+        "total": 1,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.7935
+      },
+      "no_match_recall": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "auto_share": {
+        "hits": 1,
+        "total": 13,
+        "value": 0.0769,
+        "low": 0.0137,
+        "high": 0.3331
+      },
+      "auto_precision": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      }
+    },
+    "date_format": {
+      "accuracy": {
+        "hits": 3,
+        "total": 6,
+        "value": 0.5,
+        "low": 0.1876,
+        "high": 0.8124
+      },
+      "top1": {
+        "hits": 4,
+        "total": 6,
+        "value": 0.6667,
+        "low": 0.3,
+        "high": 0.9032
+      },
+      "top3": {
+        "hits": 5,
+        "total": 6,
+        "value": 0.8333,
+        "low": 0.4365,
+        "high": 0.9699
+      },
+      "link_precision": {
+        "hits": 3,
+        "total": 5,
+        "value": 0.6,
+        "low": 0.2307,
+        "high": 0.8824
+      },
+      "link_coverage": {
+        "hits": 3,
+        "total": 6,
+        "value": 0.5,
+        "low": 0.1876,
+        "high": 0.8124
+      },
+      "no_match_precision": {
+        "hits": 0,
+        "total": 1,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.7935
+      },
+      "no_match_recall": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "auto_share": {
+        "hits": 0,
+        "total": 6,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.3903
+      },
+      "auto_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      }
+    },
+    "decoy": {
+      "accuracy": {
+        "hits": 5,
+        "total": 9,
+        "value": 0.5556,
+        "low": 0.2667,
+        "high": 0.8112
+      },
+      "top1": {
+        "hits": 2,
+        "total": 3,
+        "value": 0.6667,
+        "low": 0.2077,
+        "high": 0.9385
+      },
+      "top3": {
+        "hits": 2,
+        "total": 3,
+        "value": 0.6667,
+        "low": 0.2077,
+        "high": 0.9385
+      },
+      "link_precision": {
+        "hits": 2,
+        "total": 6,
+        "value": 0.3333,
+        "low": 0.0968,
+        "high": 0.7
+      },
+      "link_coverage": {
+        "hits": 2,
+        "total": 3,
+        "value": 0.6667,
+        "low": 0.2077,
+        "high": 0.9385
+      },
+      "no_match_precision": {
+        "hits": 3,
+        "total": 3,
+        "value": 1.0,
+        "low": 0.4385,
+        "high": 1.0
+      },
+      "no_match_recall": {
+        "hits": 3,
+        "total": 6,
+        "value": 0.5,
+        "low": 0.1876,
+        "high": 0.8124
+      },
+      "auto_share": {
+        "hits": 0,
+        "total": 9,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.2991
+      },
+      "auto_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      }
+    },
+    "internal": {
+      "accuracy": {
+        "hits": 3,
+        "total": 5,
+        "value": 0.6,
+        "low": 0.2307,
+        "high": 0.8824
+      },
+      "top1": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "top3": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "link_precision": {
+        "hits": 0,
+        "total": 2,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.6576
+      },
+      "link_coverage": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "no_match_precision": {
+        "hits": 3,
+        "total": 3,
+        "value": 1.0,
+        "low": 0.4385,
+        "high": 1.0
+      },
+      "no_match_recall": {
+        "hits": 3,
+        "total": 5,
+        "value": 0.6,
+        "low": 0.2307,
+        "high": 0.8824
+      },
+      "auto_share": {
+        "hits": 0,
+        "total": 5,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.4345
+      },
+      "auto_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      }
+    },
+    "no_table": {
+      "accuracy": {
+        "hits": 5,
+        "total": 6,
+        "value": 0.8333,
+        "low": 0.4365,
+        "high": 0.9699
+      },
+      "top1": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "top3": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "link_precision": {
+        "hits": 0,
+        "total": 1,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.7935
+      },
+      "link_coverage": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "no_match_precision": {
+        "hits": 5,
+        "total": 5,
+        "value": 1.0,
+        "low": 0.5655,
+        "high": 1.0
+      },
+      "no_match_recall": {
+        "hits": 5,
+        "total": 6,
+        "value": 0.8333,
+        "low": 0.4365,
+        "high": 0.9699
+      },
+      "auto_share": {
+        "hits": 0,
+        "total": 6,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.3903
+      },
+      "auto_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      }
+    },
+    "packed": {
+      "accuracy": {
+        "hits": 2,
+        "total": 2,
+        "value": 1.0,
+        "low": 0.3424,
+        "high": 1.0
+      },
+      "top1": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      },
+      "top3": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      },
+      "link_precision": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      },
+      "link_coverage": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      },
+      "no_match_precision": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      },
+      "no_match_recall": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      },
+      "auto_share": {
+        "hits": 0,
+        "total": 2,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.6576
+      },
+      "auto_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      }
+    },
+    "pii": {
+      "accuracy": {
+        "hits": 1,
+        "total": 2,
+        "value": 0.5,
+        "low": 0.0945,
+        "high": 0.9055
+      },
+      "top1": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "top3": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "link_precision": {
+        "hits": 0,
+        "total": 1,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.7935
+      },
+      "link_coverage": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "no_match_precision": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      },
+      "no_match_recall": {
+        "hits": 1,
+        "total": 2,
+        "value": 0.5,
+        "low": 0.0945,
+        "high": 0.9055
+      },
+      "auto_share": {
+        "hits": 0,
+        "total": 2,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.6576
+      },
+      "auto_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      }
+    },
+    "redundant": {
+      "accuracy": {
+        "hits": 1,
+        "total": 2,
+        "value": 0.5,
+        "low": 0.0945,
+        "high": 0.9055
+      },
+      "top1": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "top3": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "link_precision": {
+        "hits": 0,
+        "total": 1,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.7935
+      },
+      "link_coverage": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "no_match_precision": {
+        "hits": 1,
+        "total": 1,
+        "value": 1.0,
+        "low": 0.2065,
+        "high": 1.0
+      },
+      "no_match_recall": {
+        "hits": 1,
+        "total": 2,
+        "value": 0.5,
+        "low": 0.0945,
+        "high": 0.9055
+      },
+      "auto_share": {
+        "hits": 0,
+        "total": 2,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.6576
+      },
+      "auto_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      }
+    },
+    "synonym": {
+      "accuracy": {
+        "hits": 1,
+        "total": 5,
+        "value": 0.2,
+        "low": 0.0362,
+        "high": 0.6245
+      },
+      "top1": {
+        "hits": 1,
+        "total": 5,
+        "value": 0.2,
+        "low": 0.0362,
+        "high": 0.6245
+      },
+      "top3": {
+        "hits": 1,
+        "total": 5,
+        "value": 0.2,
+        "low": 0.0362,
+        "high": 0.6245
+      },
+      "link_precision": {
+        "hits": 1,
+        "total": 5,
+        "value": 0.2,
+        "low": 0.0362,
+        "high": 0.6245
+      },
+      "link_coverage": {
+        "hits": 1,
+        "total": 5,
+        "value": 0.2,
+        "low": 0.0362,
+        "high": 0.6245
+      },
+      "no_match_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "no_match_recall": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "auto_share": {
+        "hits": 0,
+        "total": 5,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.4345
+      },
+      "auto_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      }
+    },
+    "units": {
+      "accuracy": {
+        "hits": 3,
+        "total": 9,
+        "value": 0.3333,
+        "low": 0.1206,
+        "high": 0.6458
+      },
+      "top1": {
+        "hits": 4,
+        "total": 9,
+        "value": 0.4444,
+        "low": 0.1888,
+        "high": 0.7333
+      },
+      "top3": {
+        "hits": 8,
+        "total": 9,
+        "value": 0.8889,
+        "low": 0.565,
+        "high": 0.9801
+      },
+      "link_precision": {
+        "hits": 3,
+        "total": 5,
+        "value": 0.6,
+        "low": 0.2307,
+        "high": 0.8824
+      },
+      "link_coverage": {
+        "hits": 3,
+        "total": 9,
+        "value": 0.3333,
+        "low": 0.1206,
+        "high": 0.6458
+      },
+      "no_match_precision": {
+        "hits": 0,
+        "total": 4,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.4899
+      },
+      "no_match_recall": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "auto_share": {
+        "hits": 0,
+        "total": 9,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.2991
+      },
+      "auto_precision": {
+        "hits": 0,
+        "total": 0,
+        "value": null,
+        "low": 0.0,
+        "high": 1.0
+      }
+    }
+  },
+  "cost": {
+    "llm_calls": 0,
+    "usd": 0.0
+  },
+  "errors": [
+    {
+      "source": "ORD_LN.LN_ID",
+      "chosen": [
+        "orders.id"
+      ],
+      "gold": [
+        "order_items.id"
+      ],
+      "confidence": 0.813333,
+      "category": "direct",
+      "tags": [
+        "abbreviation"
+      ]
+    },
+    {
+      "source": "ORD_LN.ORD_ID",
+      "chosen": [
+        "orders.id"
+      ],
+      "gold": [
+        "order_items.order_id"
+      ],
+      "confidence": 0.813333,
+      "category": "direct",
+      "tags": []
+    },
+    {
+      "source": "PROD_MSTR.PROD_DESC",
+      "chosen": [
+        "products.description"
+      ],
+      "gold": [
+        "products.name"
+      ],
+      "confidence": 0.715556,
+      "category": "direct",
+      "tags": [
+        "decoy",
+        "synonym"
+      ]
+    },
+    {
+      "source": "AUD_LOG.AUD_ID",
+      "chosen": [
+        "orders.id"
+      ],
+      "gold": [],
+      "confidence": 0.688889,
+      "category": "no_match",
+      "tags": [
+        "no_table"
+      ]
+    },
+    {
+      "source": "CUST_MSTR.BATCH_ID",
+      "chosen": [
+        "customers.id"
+      ],
+      "gold": [],
+      "confidence": 0.674872,
+      "category": "no_match",
+      "tags": [
+        "internal"
+      ]
+    },
+    {
+      "source": "CUST_MSTR.TAX_ID",
+      "chosen": [
+        "customers.id"
+      ],
+      "gold": [
+        "customers.document_number"
+      ],
+      "confidence": 0.674872,
+      "category": "direct",
+      "tags": [
+        "synonym"
+      ]
+    },
+    {
+      "source": "PROD_MSTR.UNIT_PRC_CENTS",
+      "chosen": [
+        "order_items.unit_price"
+      ],
+      "gold": [
+        "products.price"
+      ],
+      "confidence": 0.663111,
+      "category": "transform",
+      "tags": [
+        "units"
+      ]
+    },
+    {
+      "source": "PYMT.AUTH_CD",
+      "chosen": [
+        "payments.paid_at"
+      ],
+      "gold": [],
+      "confidence": 0.66,
+      "category": "no_match",
+      "tags": [
+        "decoy"
+      ]
+    },
+    {
+      "source": "ORD_HDR.ORD_SRC_IP",
+      "chosen": [
+        "orders.ship_zip"
+      ],
+      "gold": [],
+      "confidence": 0.65545,
+      "category": "no_match",
+      "tags": [
+        "pii"
+      ]
+    },
+    {
+      "source": "ORD_HDR.ORD_DT",
+      "chosen": [
+        "orders.discount_amount"
+      ],
+      "gold": [
+        "orders.placed_at"
+      ],
+      "confidence": 0.642593,
+      "category": "merge",
+      "tags": [
+        "date_format"
+      ]
+    }
+  ]
+}
