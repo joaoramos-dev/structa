@@ -3,7 +3,7 @@ name = "structa"
 version = "0.0.0"
 description = "Workspace root for Structa (not published)."
 requires-python = ">=3.13,<3.14"
-dependencies = ["structa-api", "structa-core", "structa-datagen"]
+dependencies = ["structa-api", "structa-core", "structa-datagen", "structa-evals"]
 
 [tool.uv]
 package = false
@@ -12,9 +12,10 @@ package = false
 structa-api = { workspace = true }
 structa-core = { workspace = true }
 structa-datagen = { workspace = true }
+structa-evals = { workspace = true }
 
 [tool.uv.workspace]
-members = ["apps/api", "packages/core", "packages/datagen"]
+members = ["apps/api", "evals", "packages/core", "packages/datagen"]
 
 [dependency-groups]
 dev = [
@@ -35,7 +36,7 @@ extend-exclude = ["apps/web"]
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "N", "S", "RUF", "PTH", "C4"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["structa_api", "structa_core", "structa_datagen"]
+known-first-party = ["structa_api", "structa_core", "structa_datagen", "structa_evals"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101"]
@@ -52,16 +53,18 @@ files = [
     "packages/core/tests",
     "packages/datagen/src",
     "packages/datagen/tests",
+    "evals/src",
+    "evals/tests",
 ]
 plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
-testpaths = ["apps/api/tests", "packages/core/tests", "packages/datagen/tests"]
+testpaths = ["apps/api/tests", "evals/tests", "packages/core/tests", "packages/datagen/tests"]
 addopts = ["--import-mode=importlib", "--strict-markers", "-m", "not integration"]
 markers = ["integration: needs a running PostgreSQL with pgvector (DATABASE_URL)"]
 
 [tool.importlinter]
-root_packages = ["structa_core", "structa_api", "structa_datagen"]
+root_packages = ["structa_core", "structa_api", "structa_datagen", "structa_evals"]
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
@@ -71,6 +74,7 @@ source_modules = ["structa_core"]
 forbidden_modules = [
     "structa_api",
     "structa_datagen",
+    "structa_evals",
     "fastapi",
     "starlette",
     "uvicorn",
@@ -83,4 +87,4 @@ forbidden_modules = [
 name = "The API does not depend on the dataset generator"
 type = "forbidden"
 source_modules = ["structa_api"]
-forbidden_modules = ["structa_datagen", "faker"]
+forbidden_modules = ["structa_datagen", "structa_evals", "faker"]

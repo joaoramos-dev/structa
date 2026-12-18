@@ -8,6 +8,7 @@ members = [
     "structa-api",
     "structa-core",
     "structa-datagen",
+    "structa-evals",
 ]
 
 [[package]]
@@ -578,6 +579,7 @@ dependencies = [
     { name = "structa-api" },
     { name = "structa-core" },
     { name = "structa-datagen" },
+    { name = "structa-evals" },
 ]
 
 [package.dev-dependencies]
@@ -595,6 +597,7 @@ requires-dist = [
     { name = "structa-api", editable = "apps/api" },
     { name = "structa-core", editable = "packages/core" },
     { name = "structa-datagen", editable = "packages/datagen" },
+    { name = "structa-evals", editable = "evals" },
 ]
 
 [package.metadata.requires-dev]
@@ -658,6 +661,21 @@ dependencies = [
 requires-dist = [
     { name = "faker", specifier = ">=40.83.0" },
     { name = "structa-core", editable = "packages/core" },
+]
+
+[[package]]
+name = "structa-evals"
+version = "0.0.0"
+source = { editable = "evals" }
+dependencies = [
+    { name = "structa-core" },
+    { name = "structa-datagen" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "structa-core", editable = "packages/core" },
+    { name = "structa-datagen", editable = "packages/datagen" },
 ]
 
 [[package]]
