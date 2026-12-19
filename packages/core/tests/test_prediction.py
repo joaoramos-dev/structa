@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from structa_core.prediction import Candidate, PredictionSet, SourcePrediction
+from structa_core.prediction import Candidate, PredictionSet, ProposedMapping, SourcePrediction
 from structa_core.schema import ColumnRef
 
 
@@ -89,3 +89,61 @@ def test_set_round_trips_through_json() -> None:
     again = PredictionSet.model_validate_json(original.model_dump_json())
     assert again == original
     assert again.by_source()[ref("CUST.FST_NM")] == original.predictions[0]
+
+
+def proposed(**overrides: object) -> ProposedMapping:
+    data: dict[str, object] = {
+        "target": "customers.first_name",
+        "sources": ["CUST.FST_NM"],
+        "transforms": [{"kind": "identity"}],
+        "confidence": 0.9,
+    }
+    data.update(overrides)
+    return ProposedMapping.model_validate(data)
+
+
+def test_set_carries_proposed_mappings_with_transforms() -> None:
+    original = PredictionSet(
+        pair="p",
+        split="dev",
+        system="llm",
+        version="1",
+        params={},
+        predictions=(prediction(),),
+        mappings=(proposed(),),
+    )
+    again = PredictionSet.model_validate_json(original.model_dump_json())
+    assert again.mappings == (proposed(),)
+
+
+def test_mappings_default_to_empty_for_link_only_mappers() -> None:
+    p = PredictionSet(
+        pair="p", split="dev", system="baseline", version="1", params={}, predictions=()
+    )
+    assert p.mappings == ()
+
+
+def test_a_proposed_mapping_must_agree_with_the_chosen_links() -> None:
+    with pytest.raises(ValidationError, match="not chosen"):
+        PredictionSet(
+            pair="p",
+            split="dev",
+            system="llm",
+            version="1",
+            params={},
+            predictions=(prediction(chosen=[], confidence=0.5),),
+            mappings=(proposed(),),
+        )
+
+
+def test_a_target_is_proposed_once() -> None:
+    with pytest.raises(ValidationError, match="proposed more than once"):
+        PredictionSet(
+            pair="p",
+            split="dev",
+            system="llm",
+            version="1",
+            params={},
+            predictions=(prediction(),),
+            mappings=(proposed(), proposed()),
+        )
