@@ -58,7 +58,11 @@ def test_keeps_target_schema_order_without_repeats() -> None:
     )
     for refs in sets.values():
         assert len(set(refs)) == len(refs)
-        order = [r for t in TARGET.tables for r in (ColumnRef(table=t.name, column=c.name) for c in t.columns)]
+        order = [
+            r
+            for t in TARGET.tables
+            for r in (ColumnRef(table=t.name, column=c.name) for c in t.columns)
+        ]
         assert list(refs) == [r for r in order if r in refs]
 
 
