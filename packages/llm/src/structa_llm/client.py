@@ -1,29 +1,34 @@
-"""The mapping call: cache first, then the cap, then the Claude API (ADR 0005)."""
+"""The mapping call: cache first, then the cap, then the provider (ADR 0006)."""
 
 from __future__ import annotations
 
-import time
 from dataclasses import asdict, dataclass
-from typing import TYPE_CHECKING, Any, Literal, Protocol
+from typing import Literal, Protocol
 
 from pydantic import ValidationError
 
 from structa_core.prompt import TableAnswer
 from structa_llm.budget import Budget
 from structa_llm.cache import ResponseCache
-from structa_llm.pricing import TokenUsage, cost_usd, price_of
+from structa_llm.pricing import Provider, TokenUsage, cost_usd, price_of
 
-if TYPE_CHECKING:
-    import anthropic
+# The stop reason of a complete answer, whatever the provider calls it.
+COMPLETE = "stop"
 
-FALLBACK_BETA = "server-side-fallback-2026-07-01"
+Thinking = Literal["off", "minimal", "low", "medium", "high", "xhigh"]
+
+
+class ProviderError(RuntimeError):
+    """The provider did not answer. Nothing was cached, so running again resumes here."""
 
 
 @dataclass(frozen=True)
 class CallSettings:
-    model: str = "claude-opus-5-5"
-    effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
-    max_tokens: int = 32_000
+    provider: Provider = "gemini"
+    model: str = "gemini-helium"
+    thinking: Thinking = "medium"
+    max_tokens: int = 32_000  # answer and reasoning together
+    repeat: int = 1  # the same request again, to measure how much answers vary
 
 
 @dataclass(frozen=True)
@@ -31,7 +36,7 @@ class RawResult:
     text: str | None
     stop_reason: str
     served_by: str
-    usage: tuple[TokenUsage, ...]
+    usage: TokenUsage
     latency_s: float
 
 
@@ -41,7 +46,7 @@ class Completion:
     problem: str | None
     stop_reason: str
     served_by: str
-    usage: tuple[TokenUsage, ...]
+    usage: TokenUsage
     cost_usd: float
     latency_s: float
     cached: bool
@@ -53,13 +58,12 @@ class Sender(Protocol):
 
 def worst_case_usd(system: str, user: str, settings: CallSettings) -> float:
     # Two characters per token overestimates the input; every output token is assumed used.
-    price = price_of(settings.model)
-    input_tokens = (len(system) + len(user)) / 2
-    return (input_tokens * price.input + settings.max_tokens * price.output) / 1_000_000
+    usage = TokenUsage((len(system) + len(user)) // 2, settings.max_tokens)
+    return cost_usd(price_of(settings.provider, settings.model), usage)
 
 
 def _parse(text: str | None, stop_reason: str) -> tuple[TableAnswer | None, str | None]:
-    if stop_reason != "end_turn":
+    if stop_reason != COMPLETE:
         return None, f"stopped with {stop_reason}"
     if text is None:
         return None, "no text in the response"
@@ -88,10 +92,7 @@ class MappingClient:
     def _key(self, system: str, user: str) -> str:
         return self.cache.key(
             {
-                "model": self.settings.model,
-                "effort": self.settings.effort,
-                "max_tokens": self.settings.max_tokens,
-                "fallbacks": "default",
+                **asdict(self.settings),
                 "prompt_version": self.prompt_version,
                 "schema": TableAnswer.model_json_schema(),
                 "system": system,
@@ -106,16 +107,15 @@ class MappingClient:
         if record is None:
             self.budget.check(worst_case_usd(system, user, self.settings))
             raw = self.sender(system=system, user=user, settings=self.settings)
-            cost = cost_usd(raw.usage)
+            cost = cost_usd(price_of(self.settings.provider, self.settings.model), raw.usage)
             self.budget.charge(cost, label)
             record = {
-                "model": self.settings.model,
-                "effort": self.settings.effort,
+                **asdict(self.settings),
                 "prompt_version": self.prompt_version,
                 "text": raw.text,
                 "stop_reason": raw.stop_reason,
                 "served_by": raw.served_by,
-                "usage": [asdict(u) for u in raw.usage],
+                "usage": asdict(raw.usage),
                 "cost_usd": cost,
                 "latency_s": round(raw.latency_s, 3),
             }
@@ -126,61 +126,8 @@ class MappingClient:
             problem=problem,
             stop_reason=record["stop_reason"],
             served_by=record["served_by"],
-            usage=tuple(TokenUsage(**u) for u in record["usage"]),
+            usage=TokenUsage(**record["usage"]),
             cost_usd=float(record["cost_usd"]),
             latency_s=float(record["latency_s"]),
             cached=cached,
         )
-
-
-def _usage(message: Any) -> tuple[TokenUsage, ...]:
-    usage = message.usage
-    attempts = usage.iterations or [usage]
-    return tuple(
-        TokenUsage(
-            model=getattr(entry, "model", None) or message.model,
-            input_tokens=entry.input_tokens or 0,
-            output_tokens=entry.output_tokens or 0,
-            cache_creation_input_tokens=entry.cache_creation_input_tokens or 0,
-            cache_read_input_tokens=entry.cache_read_input_tokens or 0,
-        )
-        for entry in attempts
-    )
-
-
-def anthropic_sender(client: anthropic.Anthropic | None = None) -> Sender:
-    """Real calls. Credentials come from `ant auth login` or ANTHROPIC_API_KEY."""
-    import anthropic
-    from anthropic.types.beta import BetaJSONOutputFormatParam, BetaOutputConfigParam
-
-    clients: list[anthropic.Anthropic] = [client] if client is not None else []
-    answer_format: BetaJSONOutputFormatParam = {
-        "type": "json_schema",
-        "schema": TableAnswer.model_json_schema(),
-    }
-
-    def send(*, system: str, user: str, settings: CallSettings) -> RawResult:
-        if not clients:  # created on first use, so cached runs need no credentials
-            clients.append(anthropic.Anthropic(max_retries=4))
-        config: BetaOutputConfigParam = {"effort": settings.effort, "format": answer_format}
-        started = time.perf_counter()
-        with clients[0].beta.messages.stream(
-            model=settings.model,
-            max_tokens=settings.max_tokens,
-            system=system,
-            messages=[{"role": "user", "content": user}],
-            output_config=config,
-            betas=[FALLBACK_BETA],
-            fallbacks="default",
-        ) as stream:
-            message = stream.get_final_message()
-        texts = [block.text for block in message.content if block.type == "text"]
-        return RawResult(
-            text="".join(texts) if texts else None,
-            stop_reason=str(message.stop_reason),
-            served_by=message.model,
-            usage=_usage(message),
-            latency_s=time.perf_counter() - started,
-        )
-
-    return send

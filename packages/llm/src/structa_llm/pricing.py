@@ -1,54 +1,48 @@
-"""What a call costs, from the token counts the API reports (ADR 0005)."""
+"""What a call costs, from the token counts the provider reports (ADR 0006)."""
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Literal
+
+Provider = Literal["gemini", "ollama"]
 
 
 @dataclass(frozen=True)
 class Price:
-    """US dollars per million tokens."""
+    """US dollars per million tokens. Output includes reasoning tokens."""
 
     input: float
     output: float
-    cache_write: float
-    cache_read: float
+    cached_input: float
 
 
-# Anthropic list prices, checked 2026-12-19. Cache writes are 1.25x input (5-minute TTL).
-PRICES: dict[str, Price] = {
-    "claude-opus-5-5": Price(4.0, 20.0, 5.0, 0.20),
-    "claude-sonnet-5-5": Price(2.0, 10.0, 2.5, 0.10),
-    "claude-haiku-5-5": Price(0.10, 0.50, 0.125, 0.01),
-    "claude-opus-5": Price(5.0, 25.0, 6.25, 0.50),
-    "claude-opus-4-8": Price(5.0, 25.0, 6.25, 0.50),
+# Google's paid prices, checked 2026-12-21. Calls on the free tier are not charged, but the
+# API does not say which tier answered, so every call counts at the paid price.
+GEMINI_PRICES: dict[str, Price] = {
+    "gemini-helium": Price(1.50, 7.50, 0.075),
 }
-# A model we cannot price (a fallback we did not expect) counts at the top tier.
-UNKNOWN = Price(10.0, 50.0, 12.5, 1.0)
+# A Gemini model without a price here counts above the most expensive one listed by Google.
+UNKNOWN = Price(5.0, 25.0, 5.0)
+LOCAL = Price(0.0, 0.0, 0.0)
 
 
 @dataclass(frozen=True)
 class TokenUsage:
-    model: str
     input_tokens: int
     output_tokens: int
-    cache_creation_input_tokens: int
-    cache_read_input_tokens: int
+    cached_input_tokens: int = 0  # part of input_tokens
 
 
-def price_of(model: str) -> Price:
-    return PRICES.get(model, UNKNOWN)
+def price_of(provider: Provider, model: str) -> Price:
+    return LOCAL if provider == "ollama" else GEMINI_PRICES.get(model, UNKNOWN)
 
 
-def cost_usd(attempts: Sequence[TokenUsage]) -> float:
-    total = 0.0
-    for usage in attempts:
-        price = price_of(usage.model)
-        total += (
-            usage.input_tokens * price.input
-            + usage.output_tokens * price.output
-            + usage.cache_creation_input_tokens * price.cache_write
-            + usage.cache_read_input_tokens * price.cache_read
-        ) / 1_000_000
-    return round(total, 6)
+def cost_usd(price: Price, usage: TokenUsage) -> float:
+    fresh = usage.input_tokens - usage.cached_input_tokens
+    total = (
+        fresh * price.input
+        + usage.cached_input_tokens * price.cached_input
+        + usage.output_tokens * price.output
+    )
+    return round(total / 1_000_000, 6)

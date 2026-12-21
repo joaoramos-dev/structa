@@ -1,4 +1,4 @@
-"""Spend caps enforced in code: per run and for the whole phase (ADR 0005).
+"""Spend caps enforced in code: per run and for the whole phase (ADR 0006).
 
 Every paid call is appended to a ledger (JSON lines). The phase cap counts the ledger, so
 it holds across runs and machines that share the repository.

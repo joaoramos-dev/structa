@@ -1,4 +1,4 @@
-"""Response cache on disk, keyed by everything that determines the answer (ADR 0005).
+"""Response cache on disk, keyed by everything that determines the answer (ADR 0006).
 
 Committed to the repository, so reports regenerate without calling the API and CI never
 needs a key. A different model, effort, prompt version or input is a different key.

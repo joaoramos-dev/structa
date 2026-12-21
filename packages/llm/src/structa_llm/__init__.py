@@ -1,1 +1,1 @@
-"""Claude API access for Structa: client, cache and spend cap (ADR 0005)."""
+"""Access to language models: providers, response cache and spend cap (ADR 0006)."""

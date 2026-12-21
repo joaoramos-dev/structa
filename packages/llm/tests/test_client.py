@@ -1,3 +1,4 @@
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -5,7 +6,7 @@ import pytest
 from structa_core.prompt import TableAnswer
 from structa_llm.budget import Budget, BudgetExceededError
 from structa_llm.cache import ResponseCache
-from structa_llm.client import CallSettings, MappingClient, RawResult
+from structa_llm.client import CallSettings, MappingClient, ProviderError, RawResult
 from structa_llm.pricing import TokenUsage
 
 ANSWER = '{"mappings": [], "unmatched": []}'
@@ -21,12 +22,12 @@ class FakeSender:
         return self.result
 
 
-def ok(text: str | None = ANSWER, stop: str = "end_turn") -> RawResult:
+def ok(text: str | None = ANSWER, stop: str = "stop") -> RawResult:
     return RawResult(
         text=text,
         stop_reason=stop,
-        served_by="claude-opus-5-5",
-        usage=(TokenUsage("claude-opus-5-5", 1000, 500, 0, 0),),
+        served_by="gemini-helium",
+        usage=TokenUsage(1000, 500),
         latency_s=1.5,
     )
 
@@ -53,11 +54,20 @@ def test_first_call_is_paid_and_cached_second_is_free(tmp_path: Path) -> None:
     assert client.budget.run_spent_usd == pytest.approx(first.cost_usd)
 
 
-def test_a_refusal_has_no_answer_but_still_costs(tmp_path: Path) -> None:
-    client = make(tmp_path, FakeSender(ok(text=None, stop="refusal")))
+def test_a_repeat_is_a_new_call(tmp_path: Path) -> None:
+    sender = FakeSender(ok())
+    client = make(tmp_path, sender)
+    client.complete("system", "user")
+    client.settings = replace(client.settings, repeat=2)
+    assert not client.complete("system", "user").cached
+    assert sender.calls == 2
+
+
+def test_a_blocked_answer_has_no_mapping_but_still_costs(tmp_path: Path) -> None:
+    client = make(tmp_path, FakeSender(ok(text=None, stop="safety")))
     completion = client.complete("system", "user")
     assert completion.answer is None
-    assert completion.stop_reason == "refusal"
+    assert completion.stop_reason == "safety"
     assert completion.cost_usd > 0
 
 
@@ -73,3 +83,15 @@ def test_the_cap_stops_the_call_before_it_is_sent(tmp_path: Path) -> None:
     with pytest.raises(BudgetExceededError):
         client.complete("system", "user")
     assert sender.calls == 0
+
+
+def test_a_provider_error_is_not_cached(tmp_path: Path) -> None:
+    class Down(FakeSender):
+        def __call__(self, *, system: str, user: str, settings: CallSettings) -> RawResult:
+            raise ProviderError("down")
+
+    client = make(tmp_path, Down(ok()))
+    with pytest.raises(ProviderError):
+        client.complete("system", "user")
+    client.sender = FakeSender(ok())
+    assert not client.complete("system", "user").cached
