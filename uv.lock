@@ -736,12 +736,14 @@ source = { editable = "evals" }
 dependencies = [
     { name = "structa-core" },
     { name = "structa-datagen" },
+    { name = "structa-llm" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "structa-core", editable = "packages/core" },
     { name = "structa-datagen", editable = "packages/datagen" },
+    { name = "structa-llm", editable = "packages/llm" },
 ]
 
 [[package]]
