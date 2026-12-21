@@ -1,4 +1,4 @@
-"""Metrics of the mapping specification: transforms and candidate coverage (ADR 0005).
+"""Metrics of the mapping specification: transforms and candidate coverage (ADR 0006).
 
 A transform is right when it produces the same values as the gold transform on every
 source sample row, compared after normalizing to the target type. Equivalent pipelines

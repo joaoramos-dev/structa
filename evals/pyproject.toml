@@ -3,7 +3,13 @@ name = "structa-evals"
 version = "0.0.0"
 description = "Structa evaluation: metrics against the gold standard, calibration and reports."
 requires-python = ">=3.13,<3.14"
-dependencies = ["structa-core", "structa-datagen", "structa-llm"]
+dependencies = [
+    "psycopg[binary]>=3.3.10",
+    "structa-core",
+    "structa-datagen",
+    "structa-llm",
+    "structa-migrate",
+]
 
 [project.scripts]
 structa-eval = "structa_evals.cli:main"
@@ -12,6 +18,7 @@ structa-eval = "structa_evals.cli:main"
 structa-core = { workspace = true }
 structa-datagen = { workspace = true }
 structa-llm = { workspace = true }
+structa-migrate = { workspace = true }
 
 [build-system]
 requires = ["uv_build>=0.13.17,<0.14"]

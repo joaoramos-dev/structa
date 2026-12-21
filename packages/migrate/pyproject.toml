@@ -1,0 +1,16 @@
+[project]
+name = "structa-migrate"
+version = "0.0.0"
+description = "Runs a Structa migration on PostgreSQL: load, simulation, reconciliation and report."
+requires-python = ">=3.13,<3.14"
+dependencies = ["psycopg[binary]>=3.3.10", "structa-core"]
+
+[project.scripts]
+structa-migrate = "structa_migrate.cli:main"
+
+[tool.uv.sources]
+structa-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14"]
+build-backend = "uv_build"

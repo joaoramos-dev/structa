@@ -19,10 +19,11 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 COPY pyproject.toml uv.lock ./
 COPY packages/core packages/core
 # Workspace member metadata only: uv reads every member to use uv.lock.
-# structa-datagen, structa-evals and structa-llm are not installed in this image.
+# structa-datagen, structa-evals, structa-llm and structa-migrate are not installed in this image.
 COPY packages/datagen/pyproject.toml packages/datagen/pyproject.toml
-COPY evals/pyproject.toml evals/pyproject.toml
 COPY packages/llm/pyproject.toml packages/llm/pyproject.toml
+COPY packages/migrate/pyproject.toml packages/migrate/pyproject.toml
+COPY evals/pyproject.toml evals/pyproject.toml
 COPY apps/api apps/api
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev --no-editable --package structa-api

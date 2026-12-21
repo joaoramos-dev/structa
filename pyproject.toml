@@ -3,7 +3,14 @@ name = "structa"
 version = "0.0.0"
 description = "Workspace root for Structa (not published)."
 requires-python = ">=3.13,<3.14"
-dependencies = ["structa-api", "structa-core", "structa-datagen", "structa-evals", "structa-llm"]
+dependencies = [
+    "structa-api",
+    "structa-core",
+    "structa-datagen",
+    "structa-evals",
+    "structa-llm",
+    "structa-migrate",
+]
 
 [tool.uv]
 package = false
@@ -14,9 +21,17 @@ structa-core = { workspace = true }
 structa-datagen = { workspace = true }
 structa-evals = { workspace = true }
 structa-llm = { workspace = true }
+structa-migrate = { workspace = true }
 
 [tool.uv.workspace]
-members = ["apps/api", "evals", "packages/core", "packages/datagen", "packages/llm"]
+members = [
+    "apps/api",
+    "evals",
+    "packages/core",
+    "packages/datagen",
+    "packages/llm",
+    "packages/migrate",
+]
 
 [dependency-groups]
 dev = [
@@ -37,12 +52,22 @@ extend-exclude = ["apps/web"]
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "N", "S", "RUF", "PTH", "C4"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["structa_api", "structa_core", "structa_datagen", "structa_evals", "structa_llm"]
+known-first-party = [
+    "structa_api",
+    "structa_core",
+    "structa_datagen",
+    "structa_evals",
+    "structa_llm",
+    "structa_migrate",
+]
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101"]
 # Seeded, reproducible synthetic data: not cryptography.
 "packages/datagen/**" = ["S311"]
+# Generating SQL is its job: names and texts are quoted there, and tests attack it (ADR 0005).
+"packages/core/src/structa_core/etl_sql.py" = ["S608"]
+"packages/migrate/tests/**" = ["S101", "S608"]
 
 [tool.mypy]
 python_version = "3.13"
@@ -56,6 +81,8 @@ files = [
     "packages/datagen/tests",
     "packages/llm/src",
     "packages/llm/tests",
+    "packages/migrate/src",
+    "packages/migrate/tests",
     "evals/src",
     "evals/tests",
 ]
@@ -68,15 +95,23 @@ testpaths = [
     "packages/core/tests",
     "packages/datagen/tests",
     "packages/llm/tests",
+    "packages/migrate/tests",
 ]
-addopts = ["--import-mode=importlib", "--strict-markers", "-m", "not integration and not llm"]
+addopts = ["--import-mode=importlib", "--strict-markers", "-m", "not integration and not ollama"]
 markers = [
     "integration: needs a running PostgreSQL with pgvector (DATABASE_URL)",
-    "llm: calls the paid Claude API; never in CI",
+    "ollama: needs an Ollama server with a model (OLLAMA_MODEL)",
 ]
 
 [tool.importlinter]
-root_packages = ["structa_core", "structa_api", "structa_datagen", "structa_evals", "structa_llm"]
+root_packages = [
+    "structa_core",
+    "structa_api",
+    "structa_datagen",
+    "structa_evals",
+    "structa_llm",
+    "structa_migrate",
+]
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
@@ -88,7 +123,9 @@ forbidden_modules = [
     "structa_datagen",
     "structa_evals",
     "structa_llm",
-    "anthropic",
+    "structa_migrate",
+    "google",
+    "ollama",
     "fastapi",
     "starlette",
     "uvicorn",
@@ -102,3 +139,28 @@ name = "The API does not depend on the dataset generator"
 type = "forbidden"
 source_modules = ["structa_api"]
 forbidden_modules = ["structa_datagen", "structa_evals", "faker"]
+
+[[tool.importlinter.contracts]]
+name = "The migration runner needs no dataset generator, evaluation or API"
+type = "forbidden"
+source_modules = ["structa_migrate"]
+forbidden_modules = [
+    "structa_api",
+    "structa_datagen",
+    "structa_evals",
+    "structa_llm",
+    "faker",
+    "fastapi",
+]
+
+[[tool.importlinter.contracts]]
+name = "Model providers know nothing about datasets, evaluation or databases"
+type = "forbidden"
+source_modules = ["structa_llm"]
+forbidden_modules = [
+    "structa_api",
+    "structa_datagen",
+    "structa_evals",
+    "structa_migrate",
+    "psycopg",
+]

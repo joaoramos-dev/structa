@@ -1,4 +1,4 @@
-"""Candidate search: which target columns the model may choose from (ADR 0005).
+"""Candidate search: which target columns the model may choose from (ADR 0006).
 
 For each source table: every column of the target tables that best match it, plus the
 best baseline candidates of each of its columns from any other table. The model can

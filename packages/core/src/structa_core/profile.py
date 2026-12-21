@@ -1,4 +1,4 @@
-"""Column profiles with masked samples: what a model may see of the data (ADR 0005).
+"""Column profiles with masked samples: what a model may see of the data (ADR 0006).
 
 Raw values never leave this module unmasked, except short codes of low-cardinality
 columns (Y/N, R/W/V), which carry no personal data and which a mapping needs to see.

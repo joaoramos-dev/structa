@@ -1,4 +1,4 @@
-"""From the model's answer to a validated mapping specification (ADR 0005).
+"""From the model's answer to a validated mapping specification (ADR 0006).
 
 Nothing the model says is trusted: ids must exist, transforms must parse in the closed
 vocabulary, and every proposal runs on the source samples before it can be approved.

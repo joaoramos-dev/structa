@@ -1,0 +1,12 @@
+# Errors planted on purpose in the development pair, one per source row.
+# Rows count from 1, after the header. `code` is the reason each one must be rejected for.
+# They are applied in memory: the files in datasets/ never change.
+- {table: CUST_MSTR, row: 3, column: BRTH_DT, value: "31/02/1990", target: customers.birth_date, code: date_format}
+- {table: CUST_MSTR, row: 7, column: BRTH_DT, value: "1990-05-20", target: customers.birth_date, code: date_format}
+- {table: CUST_MSTR, row: 12, column: ACTV_FLG, value: "X", target: customers.is_active, code: unmapped_code}
+- {table: CUST_MSTR, row: 18, column: CR_LMT_AMT, value: "mil reais", target: customers.credit_limit, code: not_a_number}
+- {table: CUST_MSTR, row: 21, column: LYLTY_PTS, value: "10.5", target: customers.loyalty_points, code: not_an_integer}
+- {table: CUST_MSTR, row: 25, column: LYLTY_PTS, value: "99999999999999999999", target: customers.loyalty_points, code: out_of_range}
+- {table: CUST_MSTR, row: 30, column: ACTV_FLG, value: null, target: customers.is_active, code: required_missing}
+- {table: PROD_MSTR, row: 5, column: PROD_ID, value: "4", target: products.id, code: duplicate_key}
+- {table: ORD_HDR, row: 10, column: CUST_ID, value: "999", target: orders.customer_id, code: parent_missing}

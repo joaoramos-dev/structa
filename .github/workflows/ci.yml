@@ -115,6 +115,20 @@ jobs:
           uv sync --locked
           uv run pytest -m integration
 
+      - name: Generated migration scripts run on psql, and refuse to run twice
+        run: |
+          for pair in dev/loja_a__plataforma_x test/loja_b__plataforma_y; do
+            out="$PWD/migration-output/$pair"
+            uv run structa-migrate spec "datasets/$pair" --out "$out"
+            uv run structa-migrate generate "datasets/$pair" --spec "$out/spec.yaml" --out "$out"
+            (
+              cd "datasets/$pair/source"
+              psql "$DATABASE_URL" -f "$out/migration.sql"
+              if psql "$DATABASE_URL" -f "$out/migration.sql"; then exit 1; fi
+            )
+          done
+          test "$(psql "$DATABASE_URL" -Atc 'SELECT count(*) FROM structa.rejects')" = "0"
+
       - name: API health is 503 when the database is down
         run: |
           docker compose stop db
