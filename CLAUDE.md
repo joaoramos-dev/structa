@@ -16,9 +16,10 @@ Ordem de execução das fases: 0, 1, 2, 5, 3, 4, 6 a 10. Os números não mudam.
 
 - `apps/api/`: FastAPI (`structa_api`)
 - `apps/web/`: Next.js
-- `packages/core/`: domínio puro (`structa_core`): esquemas, transformações, gabarito, consistência, formato de previsão, linha de base, especificação da migração e geração do SQL. Não importa `structa_api`, `structa_datagen`, `structa_evals`, `structa_migrate`, FastAPI, Faker nem drivers de banco; o `import-linter` verifica.
+- `packages/core/`: domínio puro (`structa_core`): esquemas, transformações, gabarito, consistência, formato de previsão, linha de base, prompt e validação da resposta do modelo, especificação da migração e geração do SQL. Não importa `structa_api`, `structa_datagen`, `structa_evals`, `structa_llm`, `structa_migrate`, FastAPI, Faker, clientes de modelo nem drivers de banco; o `import-linter` verifica.
 - `packages/datagen/`: gerador de dados sintéticos (`structa_datagen`, CLI `structa-datagen`). Ferramenta de desenvolvimento.
 - `packages/migrate/`: executa a migração no PostgreSQL, concilia e gera o relatório (`structa_migrate`, CLI `structa-migrate`). Ver ADR 0005.
+- `packages/llm/`: provedores de modelo (Gemini, Ollama), cache de respostas e limite de gasto (`structa_llm`). Ver ADR 0006.
 - `datasets/`: pares `dev/` e `test/`, gabaritos e `test.lock`. Ver `datasets/README.md`.
 - `docs/adr/`: decisões de arquitetura
 - `evals/`: métricas, calibração e relatórios (`structa_evals`, CLI `structa-eval`). Configuração calibrada em `evals/configs/`, relatórios em `evals/reports/`. Ver ADR 0004.
@@ -40,6 +41,11 @@ uv run structa-datagen verify         # gabaritos, consistência, mínimos, test
 uv run structa-datagen generate       # regenera dados (determinístico)
 uv run structa-eval calibrate         # calibra a linha de base, só no dev
 uv run structa-eval baseline          # relatório da linha de base (dev e teste)
+
+# Modelo: responde do cache em evals/llm/; sem --offline, chama o provedor (exige GEMINI_API_KEY e autorização)
+uv run structa-eval llm --system pipeline --split dev --offline
+uv run structa-eval delivery          # linhas certas no destino, por mapeador (exige DATABASE_URL)
+uv run pytest -m ollama               # exige servidor Ollama e OLLAMA_MODEL
 
 # Migração: PASTA tem source.schema.json, target.schema.json e source/*.csv. Saída em migration-output/
 uv run structa-migrate spec PASTA                                       # especificação a partir do gabarito

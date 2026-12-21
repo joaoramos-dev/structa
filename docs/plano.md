@@ -78,7 +78,7 @@ A pessoa instala o Structa na própria máquina, com Docker, e escolhe como usar
 | Sem IA | Nada | Base do produto: mapeamento manual, com sugestões por nome e tipo |
 | Gemini | Chave própria | Primeira release |
 | Ollama | Modelo baixado na máquina da pessoa | Primeira release, marcado como "experimental, não medido" até haver medição |
-| Claude | Chave própria, paga | Depois; o cliente já existe na branch `phase-3-llm` |
+| Claude | Chave própria, paga | Depois; o cliente escrito antes está no histórico do Git |
 
 - A chave fica só na máquina da pessoa, no `.env`. Nunca vai para log, banco, relatório ou tela.
 - O Structa mostra o acerto medido de cada modelo testado e avisa quando o escolhido não foi medido.
