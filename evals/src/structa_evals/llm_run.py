@@ -1,4 +1,4 @@
-"""LLM mappers: the per-table pipeline and the single-prompt comparison (ADR 0005).
+"""LLM mappers: the per-table pipeline and the single-prompt comparison (ADR 0006).
 
 pipeline  profile -> mask -> candidate search -> one call per source table -> validate
 single    one call with every source table and every target column (comparison only)
@@ -21,7 +21,7 @@ from structa_llm.client import Completion, MappingClient
 
 System = Literal["pipeline", "single"]
 
-# Chosen on dev: the smallest offer with every gold target of dev covered (ADR 0005).
+# Chosen on dev: the smallest offer with every gold target of dev covered (ADR 0006).
 DEV_OFFER = CandidateParams(tables=2, columns=3)
 
 
@@ -39,11 +39,8 @@ class CallLog:
         self.calls += 1
         self.cached += int(completion.cached)
         self.usd = round(self.usd + completion.cost_usd, 6)
-        self.input_tokens += sum(
-            u.input_tokens + u.cache_creation_input_tokens + u.cache_read_input_tokens
-            for u in completion.usage
-        )
-        self.output_tokens += sum(u.output_tokens for u in completion.usage)
+        self.input_tokens += completion.usage.input_tokens
+        self.output_tokens += completion.usage.output_tokens
         self.latency_s = round(self.latency_s + completion.latency_s, 3)
 
     def to_dict(self) -> dict[str, object]:
@@ -132,8 +129,9 @@ def run_llm(
     unmatched = {s: c for s, c in unmatched.items() if s not in linked}
     settings = client.settings
     params: dict[str, float | int | str | bool] = {
+        "provider": settings.provider,
         "model": settings.model,
-        "effort": settings.effort,
+        "thinking": settings.thinking,
         "prompt_version": PROMPT_VERSION,
     }
     if system == "pipeline":

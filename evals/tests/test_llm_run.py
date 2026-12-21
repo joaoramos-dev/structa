@@ -54,9 +54,9 @@ class FirstColumnSender:
         }
         return RawResult(
             text=json.dumps(answer),
-            stop_reason="end_turn",
+            stop_reason="stop",
             served_by=settings.model,
-            usage=(TokenUsage(settings.model, 2000, 500, 0, 0),),
+            usage=TokenUsage(2000, 500),
             latency_s=0.5,
         )
 

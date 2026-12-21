@@ -137,7 +137,8 @@ def _cost_lines(reports: Sequence[Report]) -> list[str]:
         "## Custo e tempo",
         "",
         "Custo e latência da primeira execução de cada chamada, gravados no cache de "
-        "respostas; reexecutar a partir do cache não gasta nada.",
+        "respostas; reexecutar a partir do cache não gasta nada. O custo usa o preço pago do "
+        "provedor, mesmo quando o nível gratuito respondeu.",
         "",
         "| Item | " + " | ".join(r["split"] for r in reports) + " |",
         "|---|" + "---|" * len(reports),
@@ -163,6 +164,27 @@ def _spec_lines(reports: Sequence[Report]) -> list[str]:
         lines.append(f"| {label} | " + " | ".join(cells) + " |")
     issues = [str(r.get("specification", {}).get("issues", 0)) for r in reports]
     lines.append("| Problemas de validação registrados | " + " | ".join(issues) + " |")
+    return lines
+
+
+def _repeat_lines(reports: Sequence[Report]) -> list[str]:
+    lines: list[str] = []
+    for report in reports:
+        repeats = report.get("repeats", [])
+        if len(repeats) < 2:
+            continue
+        lines += [
+            "",
+            f"## Variação entre execuções ({report['split']})",
+            "",
+            "As mesmas perguntas, feitas de novo ao modelo. O resto do relatório usa a execução 1.",
+            "",
+            "| Execução | Acerto da decisão | Especificação certa |",
+            "|---|---|---|",
+        ]
+        for number, item in enumerate(repeats, start=1):
+            cells = f"{_cell(item['accuracy'])} | {_cell(item['spec_accuracy'])}"
+            lines.append(f"| {number} | {cells} |")
     return lines
 
 
@@ -195,6 +217,7 @@ def render_markdown(
         lines.append(f"| {label} | " + " | ".join(_cell(r["overall"][key]) for r in reports) + " |")
     lines.append("| Colunas de origem | " + " | ".join(str(r["columns"]) for r in reports) + " |")
     lines += _spec_lines(reports)
+    lines += _repeat_lines(reports)
     lines += _breakdown_table(reports, "by_category", "categoria")
     lines += _breakdown_table(reports, "by_difficulty", "dificuldade")
     lines += _breakdown_table(reports, "by_tag", "etiqueta")

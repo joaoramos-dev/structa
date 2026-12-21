@@ -1,0 +1,19 @@
+# Comparação dos mapeadores e entrega no destino
+
+Gerado por `structa-eval delivery`; não editar à mão. Método e leitura dos números: `docs/adr/0006-mapeamento-com-llm.md`.
+
+Cada mapeamento migra os dados de verdade no PostgreSQL, e o resultado é comparado com o destino esperado. Linha certa tem todas as células certas. As constantes definidas por uma pessoa são dadas a todos e não contam como célula. Linhas e células não têm intervalo de confiança porque as de uma mesma tabela dependem do mesmo mapeamento.
+
+## dev
+
+| Mapeador | Acerto da decisão | Tabelas carregadas | Linhas certas | Células certas | Linhas rejeitadas | Custo (US$) | Latência somada (s) |
+|---|---|---|---|---|---|---|---|
+| Linha de base | 67,3% [57,7-75,7] 68/101 | 1/6 | 0,0% (0/838) | 0,0% (0/8744) | 30 | 0,0000 | 0,0 |
+| Gabarito (limite superior) | — | 6/6 | 100,0% (838/838) | 100,0% (8744/8744) | 0 | — | — |
+
+## test
+
+| Mapeador | Acerto da decisão | Tabelas carregadas | Linhas certas | Células certas | Linhas rejeitadas | Custo (US$) | Latência somada (s) |
+|---|---|---|---|---|---|---|---|
+| Linha de base | 22,3% [15,1-31,8] 21/94 | 1/6 | 0,0% (0/692) | 0,3% (25/7169) | 0 | 0,0000 | 0,0 |
+| Gabarito (limite superior) | — | 6/6 | 100,0% (692/692) | 100,0% (7169/7169) | 0 | — | — |

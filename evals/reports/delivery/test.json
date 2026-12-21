@@ -1,0 +1,47 @@
+{
+  "pair": "loja_b__plataforma_y",
+  "split": "test",
+  "systems": {
+    "baseline": {
+      "accuracy": {
+        "hits": 21,
+        "total": 94,
+        "value": 0.2234,
+        "low": 0.151,
+        "high": 0.3175
+      },
+      "usd": 0.0,
+      "latency_s": 0.0,
+      "rows": {
+        "hits": 0,
+        "total": 692
+      },
+      "cells": {
+        "hits": 25,
+        "total": 7169
+      },
+      "tables": {
+        "hits": 1,
+        "total": 6
+      },
+      "rejected_rows": 0,
+      "failure": null
+    },
+    "gold": {
+      "rows": {
+        "hits": 692,
+        "total": 692
+      },
+      "cells": {
+        "hits": 7169,
+        "total": 7169
+      },
+      "tables": {
+        "hits": 6,
+        "total": 6
+      },
+      "rejected_rows": 0,
+      "failure": null
+    }
+  }
+}
