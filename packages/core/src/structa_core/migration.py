@@ -182,6 +182,11 @@ def validate_spec(spec: MigrationSpec, source: Schema, target: Schema) -> list[s
                 errors.append(f"{name}: must reference the primary key of {fk.ref_table}")
             elif fk.column in filled and fk.ref_table not in migrated:
                 errors.append(f"{name}: references {fk.ref_table}, which is not migrated")
+            elif (
+                target_table.column(fk.column).type
+                is not target.table(fk.ref_table).column(fk.ref_column).type
+            ):
+                errors.append(f"{name}: type differs from {fk.ref_table}.{fk.ref_column}")
     if not errors:
         try:
             load_order(spec, target)
