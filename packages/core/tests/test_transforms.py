@@ -144,3 +144,66 @@ def test_transforms_parse_from_plain_dicts_by_kind() -> None:
 def test_unknown_kind_is_rejected() -> None:
     with pytest.raises(ValueError, match="kind"):
         TypeAdapter(list[Transform]).validate_python([{"kind": "sql", "query": "DROP TABLE x"}])
+
+
+class TestStrictInput:
+    """What Python accepts must be exactly what the generated SQL accepts (ADR 0005)."""
+
+    @pytest.mark.parametrize(
+        ("type_", "raw"),
+        [
+            (ColumnType.DECIMAL, "1_000"),
+            (ColumnType.DECIMAL, "NaN"),
+            (ColumnType.DECIMAL, "\u0661"),
+            (ColumnType.DECIMAL, "1e999"),
+            (ColumnType.INTEGER, "9223372036854775808"),
+            (ColumnType.DATE, "20240105"),
+            (ColumnType.DATE, "2024-W01-1"),
+            (ColumnType.TIMESTAMP, "2024-01-05T14:30:00+03:00"),
+            (ColumnType.TIMESTAMP, "2024-01-05T24:00:00"),
+        ],
+    )
+    def test_loose_spellings_are_rejected(self, type_: ColumnType, raw: str) -> None:
+        with pytest.raises(TransformError):
+            normalize(raw, type_)
+
+    def test_long_numbers_do_not_lose_digits(self) -> None:
+        raw = "1234567890123456789012345678901.123456"
+        assert normalize(raw, ColumnType.DECIMAL) == raw
+        assert apply_pipeline([Scale(factor=Decimal(10), ndigits=5)], [raw]) == (
+            "12345678901234567890123456789011.23456"
+        )
+
+    def test_scale_never_returns_negative_zero(self) -> None:
+        assert apply_pipeline([Scale(factor=Decimal("0.01"))], ["-0.1"]) == "0.00"
+
+    @pytest.mark.parametrize("fmt", ["%d/%b/%Y", "%d/%m/%y", "%d/%m", "%Y%Y%m%d", "%Y-%m-%d %", ""])
+    def test_date_formats_outside_the_vocabulary_are_rejected(self, fmt: str) -> None:
+        with pytest.raises(ValueError, match="format"):
+            ParseDate(format=fmt)
+
+    @pytest.mark.parametrize(
+        ("fmt", "raw", "expected"),
+        [
+            ("%d/%m/%Y", "5/1/2024", "2024-01-05"),
+            ("%d/%m/%Y", " 05/01/2024 ", "2024-01-05"),
+            ("%Y%m%d", "2024115", None),
+            ("%d/%m/%Y", "31/02/2024", None),
+            ("%d/%m/%Y", "05/01/24", None),
+            ("%d.%m.%Y", "05/01/2024", None),
+            ("%Y%m%d %H%M", "20240105 2460", None),
+        ],
+    )
+    def test_date_parsing(self, fmt: str, raw: str, expected: str | None) -> None:
+        if expected is None:
+            with pytest.raises(TransformError):
+                apply_pipeline([ParseDate(format=fmt)], [raw])
+        else:
+            assert apply_pipeline([ParseDate(format=fmt)], [raw]) == expected
+
+    def test_an_empty_split_part_is_null(self) -> None:
+        assert apply_pipeline([Split(separator="|", index=1)], ["a| |b"]) is None
+
+    def test_map_values_needs_at_least_one_code(self) -> None:
+        with pytest.raises(ValueError, match="at least 1"):
+            MapValues(mapping={})
