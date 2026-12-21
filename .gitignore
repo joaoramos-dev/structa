@@ -29,3 +29,6 @@ next-env.d.ts
 .idea/
 .DS_Store
 Thumbs.db
+
+# Output of structa-migrate
+migration-output/
