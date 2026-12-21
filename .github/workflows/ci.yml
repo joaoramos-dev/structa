@@ -129,6 +129,12 @@ jobs:
           done
           test "$(psql "$DATABASE_URL" -Atc 'SELECT count(*) FROM structa.rejects')" = "0"
 
+      - name: Rows that arrive right with each mapper match the committed report
+        run: |
+          uv run structa-eval delivery
+          git diff --exit-code -- evals
+          test -z "$(git status --porcelain -- evals)"
+
       - name: API health is 503 when the database is down
         run: |
           docker compose stop db
