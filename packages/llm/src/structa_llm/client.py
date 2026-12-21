@@ -153,16 +153,18 @@ def anthropic_sender(client: anthropic.Anthropic | None = None) -> Sender:
     import anthropic
     from anthropic.types.beta import BetaJSONOutputFormatParam, BetaOutputConfigParam
 
-    api = client or anthropic.Anthropic(max_retries=4)
+    clients: list[anthropic.Anthropic] = [client] if client is not None else []
     answer_format: BetaJSONOutputFormatParam = {
         "type": "json_schema",
         "schema": TableAnswer.model_json_schema(),
     }
 
     def send(*, system: str, user: str, settings: CallSettings) -> RawResult:
+        if not clients:  # created on first use, so cached runs need no credentials
+            clients.append(anthropic.Anthropic(max_retries=4))
         config: BetaOutputConfigParam = {"effort": settings.effort, "format": answer_format}
         started = time.perf_counter()
-        with api.beta.messages.stream(
+        with clients[0].beta.messages.stream(
             model=settings.model,
             max_tokens=settings.max_tokens,
             system=system,
