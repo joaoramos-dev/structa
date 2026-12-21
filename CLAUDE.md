@@ -2,6 +2,7 @@
 
 Copiloto de migração de dados com IA. Plano completo em `docs/plano.md`.
 Trabalho por fases, uma por vez: apresentar o plano da fase, esperar aprovação do autor, mostrar a evidência do critério de aceite e parar.
+Ordem de execução das fases: 0, 1, 2, 5, 3, 4, 6 a 10. Os números não mudam.
 
 ## Stack
 
@@ -15,8 +16,9 @@ Trabalho por fases, uma por vez: apresentar o plano da fase, esperar aprovação
 
 - `apps/api/`: FastAPI (`structa_api`)
 - `apps/web/`: Next.js
-- `packages/core/`: domínio puro (`structa_core`): esquemas, transformações, gabarito, consistência, formato de previsão e linha de base. Não importa `structa_api`, `structa_datagen`, `structa_evals`, FastAPI, Faker nem drivers de banco; o `import-linter` verifica.
+- `packages/core/`: domínio puro (`structa_core`): esquemas, transformações, gabarito, consistência, formato de previsão, linha de base, especificação da migração e geração do SQL. Não importa `structa_api`, `structa_datagen`, `structa_evals`, `structa_migrate`, FastAPI, Faker nem drivers de banco; o `import-linter` verifica.
 - `packages/datagen/`: gerador de dados sintéticos (`structa_datagen`, CLI `structa-datagen`). Ferramenta de desenvolvimento.
+- `packages/migrate/`: executa a migração no PostgreSQL, concilia e gera o relatório (`structa_migrate`, CLI `structa-migrate`). Ver ADR 0005.
 - `datasets/`: pares `dev/` e `test/`, gabaritos e `test.lock`. Ver `datasets/README.md`.
 - `docs/adr/`: decisões de arquitetura
 - `evals/`: métricas, calibração e relatórios (`structa_evals`, CLI `structa-eval`). Configuração calibrada em `evals/configs/`, relatórios em `evals/reports/`. Ver ADR 0004.
@@ -39,6 +41,12 @@ uv run structa-datagen generate       # regenera dados (determinístico)
 uv run structa-eval calibrate         # calibra a linha de base, só no dev
 uv run structa-eval baseline          # relatório da linha de base (dev e teste)
 
+# Migração: PASTA tem source.schema.json, target.schema.json e source/*.csv. Saída em migration-output/
+uv run structa-migrate spec PASTA                                       # especificação a partir do gabarito
+uv run structa-migrate generate PASTA --spec migration-output/spec.yaml # script SQL para o psql
+uv run structa-migrate simulate PASTA --spec migration-output/spec.yaml # executa e desfaz (exige DATABASE_URL)
+uv run structa-migrate run PASTA --spec migration-output/spec.yaml      # carrega de verdade (exige DATABASE_URL)
+
 cd apps/web
 pnpm install
 pnpm lint && pnpm typecheck && pnpm test && pnpm build
@@ -52,6 +60,7 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 - Versões fixadas em `uv.lock` e `apps/web/pnpm-lock.yaml`. Consultar a documentação atual antes de usar uma biblioteca nova.
 - Toda decisão de IA (modelo, prompt, limiar, métrica) ganha uma ADR em português, escrita para ser defendida em entrevista.
 - Erros de infraestrutura não vazam detalhes na resposta HTTP; vão para o log.
+- Transformação nova exige versão em Python, versão em SQL e entrada no teste de igualdade (`packages/migrate/tests`).
 
 ## Regras inegociáveis
 

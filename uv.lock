@@ -9,6 +9,7 @@ members = [
     "structa-core",
     "structa-datagen",
     "structa-evals",
+    "structa-migrate",
 ]
 
 [[package]]
@@ -580,6 +581,7 @@ dependencies = [
     { name = "structa-core" },
     { name = "structa-datagen" },
     { name = "structa-evals" },
+    { name = "structa-migrate" },
 ]
 
 [package.dev-dependencies]
@@ -598,6 +600,7 @@ requires-dist = [
     { name = "structa-core", editable = "packages/core" },
     { name = "structa-datagen", editable = "packages/datagen" },
     { name = "structa-evals", editable = "evals" },
+    { name = "structa-migrate", editable = "packages/migrate" },
 ]
 
 [package.metadata.requires-dev]
@@ -676,6 +679,21 @@ dependencies = [
 requires-dist = [
     { name = "structa-core", editable = "packages/core" },
     { name = "structa-datagen", editable = "packages/datagen" },
+]
+
+[[package]]
+name = "structa-migrate"
+version = "0.0.0"
+source = { editable = "packages/migrate" }
+dependencies = [
+    { name = "psycopg", extra = ["binary"] },
+    { name = "structa-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.3.10" },
+    { name = "structa-core", editable = "packages/core" },
 ]
 
 [[package]]

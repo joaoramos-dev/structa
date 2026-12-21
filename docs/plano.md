@@ -26,6 +26,8 @@ Demonstrar engenharia de IA para vagas internacionais: agentes, RAG, MCP, avalia
 
 **Uso:** a pessoa envia o esquema de origem e o de destino, com amostras. O sistema sugere os vínculos com confiança e justificativa. A pessoa aprova ou corrige, simula a carga e baixa o script e o relatório.
 
+**Divisão de papéis:** a IA propõe, o código executa, a pessoa aprova, e a medição mostra o quanto a IA ajuda. A migração funciona sem IA, com o mapeamento feito à mão.
+
 **Fora do escopo na v1:** conexão a bancos de terceiros, login e multiusuário, fine-tuning, Kubernetes, múltiplos agentes conversando entre si.
 
 ## Stack
@@ -35,7 +37,7 @@ Demonstrar engenharia de IA para vagas internacionais: agentes, RAG, MCP, avalia
 | Backend | Python, FastAPI, Pydantic |
 | Orquestração | LangGraph, com pausa para revisão humana |
 | Dados e busca | PostgreSQL com pgvector |
-| Modelos | Interface própria, com provedor configurável (API paga ou Ollama local) |
+| Modelos | Interface própria, com provedor configurável: Gemini (chave da pessoa) e Ollama (local) na primeira release; Claude depois |
 | Observabilidade | Langfuse |
 | Avaliação | pytest e DeepEval, executados no GitHub Actions |
 | Integração | Servidor MCP |
@@ -67,23 +69,42 @@ evals/           métricas, experimentos, relatórios
 docs/adr/        decisões de arquitetura
 ```
 
+## Modelo de uso da release
+
+A pessoa instala o Structa na própria máquina, com Docker, e escolhe como usar a IA:
+
+| Modo | Precisa de | Situação |
+|---|---|---|
+| Sem IA | Nada | Base do produto: mapeamento manual, com sugestões por nome e tipo |
+| Gemini | Chave própria | Primeira release |
+| Ollama | Modelo baixado na máquina da pessoa | Primeira release, marcado como "experimental, não medido" até haver medição |
+| Claude | Chave própria, paga | Depois; o cliente já existe na branch `phase-3-llm` |
+
+- A chave fica só na máquina da pessoa, no `.env`. Nunca vai para log, banco, relatório ou tela.
+- O Structa mostra o acerto medido de cada modelo testado e avisa quando o escolhido não foi medido.
+- O limiar de confiança é calibrado por modelo. Sem calibração, nada é sugerido para aprovação automática.
+- No nível gratuito do Gemini, o Google pode usar o conteúdo enviado para melhorar produtos, com revisão humana. O Structa avisa isso antes do uso, e dados reais sensíveis não devem passar por ele.
+- O Structa entrega o script SQL e o relatório, e a pessoa os executa no próprio banco. Ele não pede acesso a bancos de terceiros.
+
 ## Fases
+
+Os números são fixos, porque ADRs e código os citam. A **ordem de execução** foi revista em 2026-12-21: 0, 1, 2, **5, 3, 4**, 6, 7, 8, 9, 10. A migração vem antes da IA porque o gabarito já fornece um mapeamento correto, e sem ela o projeto só sugeriria colunas.
 
 | Fase | Entrega | Critério de aceite |
 |---|---|---|
 | 0. Fundação | Repositório, Docker Compose, lint, testes, CI | Um comando sobe o ambiente e o CI passa |
 | 1. Dados e gabarito | Dois sistemas de loja fictícios, com nomes abreviados, unidades diferentes, colunas divididas ou unidas e colunas sem par | Pelo menos 150 colunas anotadas, separadas em desenvolvimento e teste, com revisão do autor |
 | 2. Linha de base sem IA | Vínculo por nome e tipo, mais script de métricas | Relatório reproduzível com os números da base |
-| 3. Mapeamento com LLM | Busca de candidatos, saída estruturada, comparação com a base e com o prompt único | Tabela de acerto, custo e latência das três versões |
-| 4. Agente e revisão humana | Grafo com pausa, retomada e memória de correções | Interromper e retomar funciona; efeito da memória medido sem usar o conjunto de teste |
-| 5. ETL e conciliação | Geração de SQL a partir da especificação, simulação de carga | Contagens e somas conferem; rejeitados aparecem com motivo |
+| 3. Mapeamento com LLM | Busca de candidatos, saída estruturada, provedores Gemini e Ollama, comparação com a base e com o prompt único | Tabela de acerto, custo e latência das três versões, mais linhas que chegam certas ao destino com o mapeamento de cada uma |
+| 4. Agente e revisão humana | Grafo com pausa, retomada, memória de correções e correção a partir dos rejeitados da simulação | Interromper e retomar funciona; efeito da memória e da correção medido sem usar o conjunto de teste; nenhuma correção é aplicada sem aprovação |
+| 5. Migração sem IA | Geração de SQL a partir da especificação, simulação, carga real no PostgreSQL e conciliação | Contagens e somas conferem; rejeitados aparecem com motivo |
 | 6. Observabilidade e portões | Langfuse, evals no CI, limite de custo por execução | Uma piora proposital de prompt reprova o CI |
 | 7. Segurança | Testes de injeção, limites de upload, mascaramento, ADR de ameaças | Casos de ataque automatizados passam |
 | 8. Interface | Upload, revisão de vínculos, painel de métricas | Fluxo completo com teste ponta a ponta e navegação por teclado |
 | 9. MCP | Ferramentas para perfilar, sugerir e explicar vínculos | Funciona a partir de um cliente MCP; nenhuma ferramenta altera dados |
 | 10. Publicação | Demo online, README em inglês, diagrama, vídeo curto | Alguém de fora testa a demo com os dados de exemplo sem instalar nada |
 
-Se o tempo apertar, a versão mínima publicável são as fases 0 a 3, 6 e uma interface simples.
+Se o tempo apertar, a versão mínima publicável são as fases 0 a 3, 5, 6 e uma interface simples.
 
 ## Métricas
 
@@ -92,6 +113,7 @@ Se o tempo apertar, a versão mínima publicável são as fases 0 a 3, 6 e uma i
 - Parcela aprovável sem correção e precisão dentro dela
 - Reconhecimento correto de colunas sem par
 - Custo e tempo por migração
+- Linhas que chegam certas ao destino, com o mapeamento da IA e com o do gabarito
 
 As metas são definidas **depois** da linha de base, sem números inventados. Os resultados valem para os dados sintéticos, e o README deve dizer isso.
 
@@ -101,7 +123,7 @@ Rodar somente com os conjuntos de exemplo, com limite de requisições, teto de 
 
 ## Decisões em aberto (perguntar ao autor)
 
-- Qual provedor de modelo e qual teto mensal de gasto
+- Teto mensal de gasto, se algum provedor pago for usado (provedores decididos em 2026-12-21)
 - Onde hospedar a demo
 - Licença (nome decidido: Structa)
 
@@ -113,6 +135,6 @@ Riscos apontados antes da Fase 0. Cada um é decidido no plano da fase que afeta
 2. **Amostra pequena (Fase 1).** Com cerca de 50 colunas de teste e 80% de acerto, a margem é de cerca de ±11 pontos. Proposta: publicar intervalo de confiança.
 3. **Proteções tarde demais.** A Fase 3 já gasta com API e envia amostras, mas o teto de custo chega na Fase 6 e o mascaramento na 7. Proposta: antecipar ambos para a Fase 3.
 4. **Evals no CI contra custo (Fase 6).** Mudar o prompt invalida o cache, então detectar a piora exige chamadas reais. Proposta: cache nos PRs comuns e chamadas reais, com teto, só quando prompt ou modelo mudar.
-5. **Versão mínima sem ETL.** Proposta: incluir uma Fase 5 reduzida.
+5. **Versão mínima sem ETL.** Resolvido em 2026-12-21: a Fase 5 entra na versão mínima e é a próxima.
 6. **Confiança não é probabilidade.** O limiar de aprovação precisa ser calibrado no conjunto de desenvolvimento.
 7. **Langfuse local pesado.** Os mínimos oficiais somam 25,5 GiB de memória. Fica fora do Compose inicial; decidir na Fase 6 entre Langfuse Cloud e instalação local reduzida.
