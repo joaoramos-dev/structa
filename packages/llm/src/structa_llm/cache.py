@@ -19,7 +19,8 @@ class ResponseCache:
     @staticmethod
     def key(request: dict[str, Any]) -> str:
         canonical = json.dumps(request, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
-        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        # 128 bits: no collision in practice, and short enough for Windows path limits.
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:32]
 
     def get(self, key: str) -> dict[str, Any] | None:
         path = self.directory / f"{key}.json"
