@@ -1,0 +1,18 @@
+{
+ "cost_usd": 0.012734,
+ "latency_s": 33.008,
+ "max_tokens": 32000,
+ "model": "gemini-helium",
+ "prompt_version": "2",
+ "provider": "gemini",
+ "repeat": 1,
+ "served_by": "gemini-helium",
+ "stop_reason": "stop",
+ "text": "{\"mappings\":[],\"unmatched\":[{\"source\":\"s1\",\"confidence\":0.99,\"evidence\":\"AUD_LOG.AUD_ID is an audit log primary key; target has no audit log table.\"},{\"source\":\"s2\",\"confidence\":0.98,\"evidence\":\"AUD_LOG.TBL_NM holds audited table name ORD_HDR; no target column models audited table names.\"},{\"source\":\"s3\",\"confidence\":0.9,\"evidence\":\"AUD_LOG.REC_ID is an audit log record reference; target has no audit log table.\"},{\"source\":\"s4\",\"confidence\":0.99,\"evidence\":\"AUD_LOG.ACTN_CD holds audit action code I; no target column models audit actions.\"},{\"source\":\"s5\",\"confidence\":0.95,\"evidence\":\"AUD_LOG.CHG_TS is an audit change timestamp; no target audit timestamp column exists.\"},{\"source\":\"s6\",\"confidence\":0.98,\"evidence\":\"AUD_LOG.USR_ID holds audit operator ID pattern X999; target has no audit user column.\"}]}",
+ "thinking": "medium",
+ "usage": {
+  "cached_input_tokens": 0,
+  "input_tokens": 4284,
+  "output_tokens": 841
+ }
+}

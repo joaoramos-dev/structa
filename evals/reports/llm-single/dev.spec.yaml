@@ -1,0 +1,510 @@
+source_system: loja_a
+target_system: plataforma_x
+tables:
+- target: customers
+  source: CUST_MSTR
+  columns:
+  - target: id
+    sources:
+    - CUST_ID
+    transforms:
+    - kind: identity
+  - target: full_name
+    sources:
+    - CUST_FST_NM
+    - CUST_LST_NM
+    transforms:
+    - kind: concat
+      separator: ' '
+  - target: email
+    sources:
+    - CUST_EMAIL_ADDR
+    transforms:
+    - kind: identity
+  - target: phone
+    sources:
+    - PHN_NBR
+    transforms:
+    - kind: identity
+  - target: birth_date
+    sources:
+    - BRTH_DT
+    transforms:
+    - kind: parse_date
+      format: '%d/%m/%Y'
+      output: date
+  - target: document_number
+    sources:
+    - TAX_ID
+    transforms:
+    - kind: identity
+  - target: created_at
+    sources:
+    - CRT_TS
+    transforms:
+    - kind: parse_date
+      format: '%Y%m%d%H%M%S'
+      output: timestamp
+  - target: address_street
+    sources:
+    - ADDR_LN1
+    transforms:
+    - kind: identity
+  - target: address_complement
+    sources:
+    - ADDR_LN2
+    transforms:
+    - kind: identity
+  - target: address_district
+    sources:
+    - NBRHD_NM
+    transforms:
+    - kind: identity
+  - target: address_city
+    sources:
+    - ADDR_CITY
+    transforms:
+    - kind: identity
+  - target: address_state
+    sources:
+    - ADDR_ST
+    transforms:
+    - kind: identity
+  - target: address_zip
+    sources:
+    - ADDR_ZIP_CD
+    transforms:
+    - kind: identity
+  - target: is_active
+    sources:
+    - ACTV_FLG
+    transforms:
+    - kind: map_values
+      mapping:
+        N: 'false'
+        Y: 'true'
+    - kind: cast
+      to: boolean
+  - target: marketing_opt_in
+    sources:
+    - MKT_OPT_IN
+    transforms:
+    - kind: map_values
+      mapping:
+        N: 'false'
+        Y: 'true'
+    - kind: cast
+      to: boolean
+  - target: segment
+    sources:
+    - CUST_SEG_CD
+    transforms:
+    - kind: map_values
+      mapping:
+        R: retail
+        V: vip
+        W: wholesale
+  - target: credit_limit
+    sources:
+    - CR_LMT_AMT
+    transforms:
+    - kind: identity
+  - target: preferred_language
+    sources:
+    - PREF_LANG_CD
+    transforms:
+    - kind: map_values
+      mapping:
+        EN: en-US
+        PT: pt-BR
+  - target: loyalty_points
+    sources:
+    - LYLTY_PTS
+    transforms:
+    - kind: identity
+  - target: country_code
+    transforms:
+    - kind: default
+      value: BR
+- target: products
+  source: PROD_MSTR
+  columns:
+  - target: id
+    sources:
+    - PROD_ID
+    transforms:
+    - kind: identity
+  - target: sku
+    sources:
+    - SKU_CD
+    transforms:
+    - kind: identity
+  - target: name
+    sources:
+    - PROD_DESC
+    transforms:
+    - kind: identity
+  - target: description
+    sources:
+    - PROD_LONG_DESC
+    transforms:
+    - kind: identity
+  - target: brand
+    sources:
+    - BRND_NM
+    transforms:
+    - kind: identity
+  - target: category
+    sources:
+    - CAT_CD
+    transforms:
+    - kind: map_values
+      mapping:
+        BOK: books
+        BTY: beauty
+        ELE: electronics
+        HOM: home
+        SPT: sports
+        TOY: toys
+  - target: price
+    sources:
+    - UNIT_PRC_CENTS
+    transforms:
+    - kind: scale
+      factor: '0.01'
+      ndigits: 2
+  - target: cost
+    sources:
+    - UNIT_CST_CENTS
+    transforms:
+    - kind: scale
+      factor: '0.01'
+      ndigits: 2
+  - target: weight_kg
+    sources:
+    - WT_LB
+    transforms:
+    - kind: scale
+      factor: '0.453592'
+      ndigits: 3
+  - target: height_cm
+    sources:
+    - PROD_HT_IN
+    transforms:
+    - kind: scale
+      factor: '2.54'
+      ndigits: 2
+  - target: width_cm
+    sources:
+    - PROD_WD_IN
+    transforms:
+    - kind: scale
+      factor: '2.54'
+      ndigits: 2
+  - target: depth_cm
+    sources:
+    - PROD_DP_IN
+    transforms:
+    - kind: scale
+      factor: '2.54'
+      ndigits: 2
+  - target: is_active
+    sources:
+    - ACTV_IND
+    transforms:
+    - kind: map_values
+      mapping:
+        N: 'false'
+        Y: 'true'
+    - kind: cast
+      to: boolean
+  - target: stock_quantity
+    sources:
+    - STK_QTY
+    transforms:
+    - kind: identity
+  - target: created_on
+    sources:
+    - CRT_DT
+    transforms:
+    - kind: identity
+- target: orders
+  source: ORD_HDR
+  columns:
+  - target: id
+    sources:
+    - ORD_ID
+    transforms:
+    - kind: identity
+  - target: customer_id
+    sources:
+    - CUST_ID
+    transforms:
+    - kind: identity
+  - target: placed_at
+    sources:
+    - ORD_DT
+    - ORD_TM
+    transforms:
+    - kind: concat
+      separator: ''
+    - kind: parse_date
+      format: '%Y%m%d%H%M'
+      output: timestamp
+  - target: status
+    sources:
+    - ORD_STS_CD
+    transforms:
+    - kind: map_values
+      mapping:
+        A: paid
+        C: cancelled
+        D: delivered
+        P: pending
+        S: shipped
+  - target: channel
+    sources:
+    - CHNL_CD
+    transforms:
+    - kind: map_values
+      mapping:
+        M: app
+        S: store
+        W: web
+  - target: currency
+    sources:
+    - CRNCY_CD
+    transforms:
+    - kind: identity
+  - target: subtotal
+    sources:
+    - SUB_TOT_AMT
+    transforms:
+    - kind: identity
+  - target: shipping_fee
+    sources:
+    - SHP_FEE_AMT
+    transforms:
+    - kind: identity
+  - target: discount_amount
+    sources:
+    - DSCNT_AMT
+    transforms:
+    - kind: identity
+  - target: total
+    sources:
+    - ORD_TOT_AMT
+    transforms:
+    - kind: identity
+  - target: ship_street
+    sources:
+    - SHP_ADDR_TXT
+    transforms:
+    - kind: split
+      separator: '|'
+      index: 0
+  - target: ship_city
+    sources:
+    - SHP_ADDR_TXT
+    transforms:
+    - kind: split
+      separator: '|'
+      index: 1
+  - target: ship_state
+    sources:
+    - SHP_ADDR_TXT
+    transforms:
+    - kind: split
+      separator: '|'
+      index: 2
+  - target: ship_zip
+    sources:
+    - SHP_ADDR_TXT
+    transforms:
+    - kind: split
+      separator: '|'
+      index: 3
+  - target: coupon_code
+    sources:
+    - CPN_CD
+    transforms:
+    - kind: identity
+  - target: notes
+    sources:
+    - ORD_NOTE_TXT
+    transforms:
+    - kind: identity
+  - target: is_gift
+    sources:
+    - GIFT_WRP_FLG
+    transforms:
+    - kind: map_values
+      mapping:
+        N: 'false'
+        Y: 'true'
+    - kind: cast
+      to: boolean
+  - target: source_system
+    transforms:
+    - kind: default
+      value: loja_a
+- target: order_items
+  source: ORD_LN
+  columns:
+  - target: id
+    sources:
+    - LN_ID
+    transforms:
+    - kind: identity
+  - target: order_id
+    sources:
+    - ORD_ID
+    transforms:
+    - kind: identity
+  - target: line_number
+    sources:
+    - LN_NBR
+    transforms:
+    - kind: identity
+  - target: product_id
+    sources:
+    - PROD_ID
+    transforms:
+    - kind: identity
+  - target: quantity
+    sources:
+    - QTY
+    transforms:
+    - kind: identity
+  - target: unit_price
+    sources:
+    - UNIT_PRC_AMT
+    transforms:
+    - kind: identity
+  - target: discount_rate
+    sources:
+    - LN_DSCNT_PCT
+    transforms:
+    - kind: scale
+      factor: '0.01'
+      ndigits: 2
+  - target: line_total
+    sources:
+    - LN_TOT_AMT
+    transforms:
+    - kind: identity
+- target: shipments
+  source: SHPMT
+  columns:
+  - target: id
+    sources:
+    - SHPMT_ID
+    transforms:
+    - kind: identity
+  - target: order_id
+    sources:
+    - ORD_ID
+    transforms:
+    - kind: identity
+  - target: carrier
+    sources:
+    - CARR_CD
+    transforms:
+    - kind: map_values
+      mapping:
+        AZUL: azul_cargo
+        CORR: correios
+        JADL: jadlog
+        LOGG: loggi
+  - target: service_level
+    sources:
+    - SVC_LVL_CD
+    transforms:
+    - kind: map_values
+      mapping:
+        EXP: express
+        STD: standard
+  - target: tracking_code
+    sources:
+    - TRK_NBR
+    transforms:
+    - kind: identity
+  - target: shipped_on
+    sources:
+    - SHP_DT
+    transforms:
+    - kind: parse_date
+      format: '%m/%d/%Y'
+      output: date
+  - target: delivered_on
+    sources:
+    - DLVR_DT
+    transforms:
+    - kind: parse_date
+      format: '%m/%d/%Y'
+      output: date
+  - target: package_weight_kg
+    sources:
+    - PKG_WT_OZ
+    transforms:
+    - kind: scale
+      factor: '0.0283495'
+      ndigits: 3
+  - target: freight_cost
+    sources:
+    - FRT_CST_CENTS
+    transforms:
+    - kind: scale
+      factor: '0.01'
+      ndigits: 2
+- target: payments
+  source: PYMT
+  columns:
+  - target: id
+    sources:
+    - PYMT_ID
+    transforms:
+    - kind: identity
+  - target: order_id
+    sources:
+    - ORD_ID
+    transforms:
+    - kind: identity
+  - target: method
+    sources:
+    - PYMT_MTHD_CD
+    transforms:
+    - kind: map_values
+      mapping:
+        BL: boleto
+        CC: credit_card
+        DC: debit_card
+        PX: pix
+  - target: installments
+    sources:
+    - INSTLMT_CNT
+    transforms:
+    - kind: identity
+  - target: amount
+    sources:
+    - PYMT_AMT
+    transforms:
+    - kind: identity
+  - target: paid_at
+    sources:
+    - PYMT_TS
+    transforms:
+    - kind: identity
+  - target: status
+    sources:
+    - PYMT_STS_CD
+    transforms:
+    - kind: map_values
+      mapping:
+        APR: approved
+        RFD: refunded
+  - target: transaction_reference
+    sources:
+    - GTWY_TXN_ID
+    transforms:
+    - kind: identity

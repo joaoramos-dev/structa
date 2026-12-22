@@ -1,0 +1,14 @@
+{
+  "system": "single",
+  "prompt_version": "2",
+  "provider": "gemini",
+  "model": "gemini-helium",
+  "thinking": "medium",
+  "max_tokens": 32000,
+  "candidate_tables": 2,
+  "candidate_columns": 3,
+  "accept_threshold": 0.5,
+  "pairs": [
+    "loja_a__plataforma_x"
+  ]
+}

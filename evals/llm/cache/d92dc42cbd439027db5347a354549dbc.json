@@ -1,0 +1,18 @@
+{
+ "cost_usd": 0.023124,
+ "latency_s": 17.508,
+ "max_tokens": 32000,
+ "model": "gemini-helium",
+ "prompt_version": "1",
+ "provider": "gemini",
+ "repeat": 1,
+ "served_by": "gemini-helium",
+ "stop_reason": "stop",
+ "text": "{\"mappings\":[{\"target\":\"t22\",\"sources\":[\"s1\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"ORD_LN.LN_ID matches order_items.id; both integer PKs with pattern 999.\"},{\"target\":\"t23\",\"sources\":[\"s2\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"ORD_LN.ORD_ID matches order_items.order_id; both integer FKs with identical samples.\"},{\"target\":\"t24\",\"sources\":[\"s3\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"ORD_LN.LN_NBR matches order_items.line_number; both categorical integers 1 to 4.\"},{\"target\":\"t25\",\"sources\":[\"s4\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"ORD_LN.PROD_ID matches order_items.product_id; both integer FKs with pattern 99.\"},{\"target\":\"t26\",\"sources\":[\"s5\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"ORD_LN.QTY matches order_items.quantity; both categorical integers 1 to 5.\"},{\"target\":\"t27\",\"sources\":[\"s6\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"ORD_LN.UNIT_PRC_AMT matches order_items.unit_price; both decimals with identical samples.\"},{\"target\":\"t28\",\"sources\":[\"s7\"],\"steps\":[{\"kind\":\"scale\",\"to\":\"\",\"factor\":\"0.01\",\"ndigits\":2,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.98,\"evidence\":\"LN_DSCNT_PCT integer percent (0,5,10,15,20) scales by 0.01 to discount_rate (0.00-0.20).\"},{\"target\":\"t29\",\"sources\":[\"s8\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"ORD_LN.LN_TOT_AMT matches order_items.line_total; both decimals with identical samples.\"}],\"unmatched\":[{\"source\":\"s9\",\"confidence\":0.97,\"evidence\":\"BKORD_FLG backorder flag (Y/N) has no corresponding column in target order_items.\"},{\"source\":\"s10\",\"confidence\":0.97,\"evidence\":\"WHSE_CD warehouse code (PE03, RJ02, SP01) is not modeled in target schema.\"}]}",
+ "thinking": "medium",
+ "usage": {
+  "cached_input_tokens": 0,
+  "input_tokens": 3881,
+  "output_tokens": 2307
+ }
+}

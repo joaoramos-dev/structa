@@ -9,6 +9,8 @@ Cada mapeamento migra os dados de verdade no PostgreSQL, e o resultado é compar
 | Mapeador | Acerto da decisão | Tabelas carregadas | Linhas certas | Células certas | Linhas rejeitadas | Custo (US$) | Latência somada (s) |
 |---|---|---|---|---|---|---|---|
 | Linha de base | 67,3% [57,7-75,7] 68/101 | 1/6 | 0,0% (0/838) | 0,0% (0/8744) | 30 | 0,0000 | 0,0 |
+| Modelo, chamada única | 100,0% [96,3-100,0] 101/101 | 6/6 | 96,9% (812/838) | 99,5% (8696/8744) | 0 | 0,1316 | 60,0 |
+| Modelo, por tabela | 100,0% [96,3-100,0] 101/101 | 6/6 | 100,0% (838/838) | 100,0% (8744/8744) | 0 | 0,1910 | 206,7 |
 | Gabarito (limite superior) | — | 6/6 | 100,0% (838/838) | 100,0% (8744/8744) | 0 | — | — |
 
 ## test

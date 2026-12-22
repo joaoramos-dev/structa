@@ -27,6 +27,56 @@
       "rejected_rows": 30,
       "failure": null
     },
+    "llm-single": {
+      "accuracy": {
+        "hits": 101,
+        "total": 101,
+        "value": 1.0,
+        "low": 0.9634,
+        "high": 1.0
+      },
+      "usd": 0.131551,
+      "latency_s": 60.013,
+      "rows": {
+        "hits": 812,
+        "total": 838
+      },
+      "cells": {
+        "hits": 8696,
+        "total": 8744
+      },
+      "tables": {
+        "hits": 6,
+        "total": 6
+      },
+      "rejected_rows": 0,
+      "failure": null
+    },
+    "llm-pipeline": {
+      "accuracy": {
+        "hits": 101,
+        "total": 101,
+        "value": 1.0,
+        "low": 0.9634,
+        "high": 1.0
+      },
+      "usd": 0.191026,
+      "latency_s": 206.724,
+      "rows": {
+        "hits": 838,
+        "total": 838
+      },
+      "cells": {
+        "hits": 8744,
+        "total": 8744
+      },
+      "tables": {
+        "hits": 6,
+        "total": 6
+      },
+      "rejected_rows": 0,
+      "failure": null
+    },
     "gold": {
       "rows": {
         "hits": 838,
