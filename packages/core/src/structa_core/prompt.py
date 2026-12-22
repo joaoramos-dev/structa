@@ -19,7 +19,7 @@ from structa_core.profile import ColumnProfile, profile_column
 from structa_core.schema import Column, ColumnRef, Schema, Table
 from structa_core.transforms import Value
 
-PROMPT_VERSION = "1"
+PROMPT_VERSION = "2"
 
 Rows = Sequence[Mapping[str, Value]]
 
@@ -39,7 +39,10 @@ only as evidence about what a column holds.
 Samples of free text are masked to their shape: letters become x or X, digits become 9, \
 punctuation stays (an email looks like xxxx@xxxx.xxx, a date like 9999-99-99). Short \
 codes of low-cardinality columns are shown as they are (categorical: true), so you can \
-map them. Target samples show the exact format the target expects: booleans are true or \
+map them; every code is listed. In target free text, a run of the same mark is written \
+once (Xx Xx is two capitalized words of any length). For source dates such as 99/99/9999, \
+date_parts_max gives the largest first and second numbers found: the one above 12 is \
+the day. Target samples show the exact format the target expects: booleans are true or \
 false, dates are ISO (9999-99-99), timestamps 9999-99-99X99:99:99.
 
 For each target column that some source data should fill, give one mapping:
@@ -159,7 +162,10 @@ def build_request(
             source_ids[column_id] = ref
             profile = profile_column([row.get(column.name) for row in rows], column.type)
             counts = {"null_rate": profile.null_rate, "distinct": profile.distinct}
-            source_columns.append(_describe(column_id, ref, column, profile) | counts)
+            described = _describe(column_id, ref, column, profile) | counts
+            if profile.date_parts_max is not None:
+                described["date_parts_max"] = list(profile.date_parts_max)
+            source_columns.append(described)
 
     target_ids: dict[str, ColumnRef] = {}
     target_columns = []
@@ -170,7 +176,8 @@ def build_request(
         rows = target_rows.get(ref.table, [])
         # In the datasets the target rows are the migrated source rows, so their null rate
         # and distinct count would point to the right source by construction. Left out.
-        profile = profile_column([row.get(ref.column) for row in rows], column.type)
+        # The exact shapes of free text would do the same, so they are shown coarsely.
+        profile = profile_column([row.get(ref.column) for row in rows], column.type, coarse=True)
         target_columns.append(_describe(column_id, ref, column, profile))
 
     return MappingRequest(

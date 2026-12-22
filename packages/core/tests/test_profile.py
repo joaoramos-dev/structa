@@ -59,3 +59,42 @@ def test_samples_are_deterministic_and_independent_of_row_order() -> None:
     assert profile_column(values, ColumnType.TEXT) == profile_column(
         list(reversed(values)), ColumnType.TEXT
     )
+
+
+def test_every_code_is_shown_because_the_mapping_must_list_them_all() -> None:
+    codes = [f"C{n}" for n in range(8)]
+    assert profile_column(codes * 3, ColumnType.TEXT).samples == tuple(codes)
+
+
+@pytest.mark.parametrize(
+    ("values", "expected"),
+    [
+        (["03/18/2022", "11/02/2021"], (11, 18)),
+        (["18/03/2022", "2/11/2021", None], (18, 11)),
+        (["2022-03-18"], None),
+        (["18/03/2022", "unknown"], None),
+        (["12345678901"], None),
+        ([None], None),
+    ],
+)
+def test_date_parts_show_whether_day_or_month_comes_first(
+    values: list[str | None], expected: tuple[int, int] | None
+) -> None:
+    assert profile_column(values, ColumnType.TEXT).date_parts_max == expected
+
+
+def test_coarse_profiles_of_different_rows_look_the_same() -> None:
+    some = ["Ana Lima", "Roberto Dias", "Eva Reis", "Caio Prado"]
+    others = ["Beatriz Rocha", "Rui Melo", "Marina Souza", "Leo Paz"]
+
+    profile = profile_column(some, ColumnType.TEXT, coarse=True)
+
+    assert profile.samples == ("Xx Xx",)
+    assert profile == profile_column(others, ColumnType.TEXT, coarse=True)
+
+
+def test_coarse_profiles_keep_fixed_formats_and_codes() -> None:
+    dates = profile_column(["2024-01-15", "2023-12-01"], ColumnType.DATE, coarse=True)
+    assert dates.samples == ("9999-99-99",)
+    codes = profile_column(["true", "false"] * 5, ColumnType.BOOLEAN, coarse=True)
+    assert codes.samples == ("false", "true")
