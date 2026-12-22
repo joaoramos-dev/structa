@@ -28,6 +28,16 @@ GEMINI_NOTICE = (
 )
 
 
+def _limit_hint(error: errors.APIError) -> str:
+    """Say which limit was hit: Google names it only inside the details of the error."""
+    if "PerDay" in str(error.details):
+        return (
+            " Structa: this is the limit per day; it resets at midnight Pacific time."
+            " Answers so far are cached, so running again resumes."
+        )
+    return " Structa: wait a minute and run again; answers so far are cached."
+
+
 def gemini_sender(api_key: str, client: genai.Client | None = None) -> Sender:
     """Calls to the Gemini API with the user's own key."""
     api = client or genai.Client(
@@ -58,7 +68,7 @@ def gemini_sender(api_key: str, client: genai.Client | None = None) -> Sender:
                 ),
             )
         except errors.APIError as exc:
-            hint = "; the limit may be per day, try again later" if exc.code == 429 else ""
+            hint = _limit_hint(exc) if exc.code == 429 else ""
             detail = str(exc.message).replace(api_key, "[key]") if api_key else str(exc.message)
             raise ProviderError(f"Gemini API error {exc.code}: {detail}{hint}") from None
         except httpx.HTTPError as exc:

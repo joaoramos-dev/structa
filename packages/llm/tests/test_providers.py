@@ -111,10 +111,21 @@ def test_gemini_errors_never_show_the_key(api: FakeApi) -> None:
     api.status = 429
     api.reply = {"error": {"code": 429, "message": f"quota for {KEY}", "status": "EXHAUSTED"}}
 
-    with pytest.raises(ProviderError, match=r"429.*per day") as caught:
+    with pytest.raises(ProviderError, match=r"429.*wait a minute") as caught:
         gemini_sender(KEY, _gemini(api))(system="s", user="u", settings=CallSettings())
 
     assert KEY not in str(caught.value)
+
+
+def test_gemini_names_the_limit_per_day(api: FakeApi) -> None:
+    violation = {"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier", "quotaValue": "20"}
+    api.status = 429
+    api.reply = {
+        "error": {"code": 429, "message": "quota", "details": [{"violations": [violation]}]}
+    }
+
+    with pytest.raises(ProviderError, match="limit per day"):
+        gemini_sender(KEY, _gemini(api))(system="s", user="u", settings=CallSettings())
 
 
 def test_ollama_sends_the_schema_and_a_context_that_fits(api: FakeApi) -> None:
