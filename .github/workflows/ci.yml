@@ -135,6 +135,10 @@ jobs:
               psql "$DATABASE_URL" -f "$out/migration.sql"
               if psql "$DATABASE_URL" -f "$out/migration.sql"; then exit 1; fi
             )
+            # Both agent stores load the same target, and a target with rows is refused.
+            if [ "$pair" = agent/loja_c__plataforma_z ]; then
+              psql "$DATABASE_URL" -c 'DROP SCHEMA plataforma_z CASCADE'
+            fi
           done
           test "$(psql "$DATABASE_URL" -Atc 'SELECT count(*) FROM structa.rejects')" = "0"
 
