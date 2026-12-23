@@ -34,8 +34,8 @@ from structa_evals.report import Report, build_report, render_markdown
 from structa_evals.specs import candidate_coverage, spec_metrics
 from structa_llm.budget import Budget, BudgetExceededError
 from structa_llm.cache import ResponseCache
-from structa_llm.client import CallSettings, MappingClient, ProviderError, RawResult, Sender
-from structa_llm.providers import GEMINI_NOTICE, gemini_sender, ollama_sender
+from structa_llm.client import CallSettings, MappingClient, ProviderError
+from structa_llm.options import add_call_options, add_model_options, sender_for
 
 # The agent pairs answer other questions and have reports of their own.
 MAPPER_PAIRS = tuple(spec for spec in PAIRS if spec.split in {"dev", "test"})
@@ -45,34 +45,6 @@ LLM_ROOT = Path("evals/llm")
 def _write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(text.encode("utf-8"))
-
-
-def _api_key(env_file: Path) -> str:
-    """GEMINI_API_KEY from the environment or from a local, gitignored .env."""
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key and env_file.exists():
-        for line in env_file.read_text(encoding="utf-8").splitlines():
-            name, sep, value = line.strip().partition("=")
-            if sep and name.strip() == "GEMINI_API_KEY":
-                key = value.strip().strip("\"'")
-    if not key:
-        raise SystemExit("GEMINI_API_KEY is not set (see .env.example)")
-    return key
-
-
-def _offline(*, system: str, user: str, settings: CallSettings) -> RawResult:
-    raise SystemExit("cache miss with --offline: this run needs calls to the model")
-
-
-def _sender(args: argparse.Namespace) -> Sender:
-    if args.offline:
-        return _offline
-    if args.provider == "ollama":
-        return ollama_sender()
-    if not args.accept_data_use:
-        raise SystemExit(f"{GEMINI_NOTICE}\nTo go on, run again with --accept-data-use.")
-    print(GEMINI_NOTICE, file=sys.stderr)
-    return gemini_sender(_api_key(Path(".env")))
 
 
 def _frozen_threshold(config: Path, frozen: dict[str, object]) -> float:
@@ -147,7 +119,9 @@ def _llm(args: argparse.Namespace, calibration: Calibration) -> int:
         raise SystemExit(f"expected one pair in split {split}, found {len(pairs)}")
     loaded = load_pair(args.datasets, pairs[0])
     client = MappingClient(
-        sender=_sender(args),
+        sender=sender_for(
+            args.provider, offline=args.offline, accept_data_use=args.accept_data_use
+        ),
         cache=ResponseCache(args.llm_root / "cache"),
         budget=Budget(
             run_limit_usd=args.run_cap,
@@ -235,21 +209,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=Path("evals/reports/baseline"))
     parser.add_argument("--system", choices=["pipeline", "single"], default="single")
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
-    parser.add_argument("--provider", choices=["gemini", "ollama"], default="gemini")
-    parser.add_argument("--model", default="gemini-helium")
-    parser.add_argument(
-        "--thinking",
-        choices=["off", "minimal", "low", "medium", "high", "xhigh"],
-        default="medium",
-    )
+    add_model_options(parser)
     parser.add_argument("--repeat", type=int, choices=range(1, 6), default=1, help="dev only")
-    parser.add_argument("--run-cap", type=float, default=2.0, help="US$ per run")
-    parser.add_argument("--phase-cap", type=float, default=5.0, help="US$ for the phase")
-    parser.add_argument(
-        "--accept-data-use", action="store_true", help="you read what the Gemini free tier keeps"
-    )
+    add_call_options(parser, phase_cap=5.0)
     parser.add_argument("--reports", type=Path, default=Path("evals/reports"))
-    parser.add_argument("--offline", action="store_true", help="answer only from the cache")
     parser.add_argument("--llm-root", type=Path, default=LLM_ROOT)
     args = parser.parse_args(argv)
     root: Path = args.datasets

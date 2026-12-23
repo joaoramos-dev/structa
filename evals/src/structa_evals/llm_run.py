@@ -12,12 +12,13 @@ from typing import Literal
 
 from structa_core.baseline import BaselineParams, score_pairs
 from structa_core.candidates import CandidateParams, candidate_targets
-from structa_core.interpret import check_against_samples, interpret, to_predictions
+from structa_core.interpret import check_against_samples, to_predictions
 from structa_core.prediction import PredictionSet, ProposedMapping
-from structa_core.prompt import PROMPT_VERSION, SYSTEM_PROMPT, build_request, render_user_message
+from structa_core.prompt import PROMPT_VERSION, build_request
 from structa_core.schema import ColumnRef, Table
 from structa_datagen.dataset import LoadedPair
 from structa_llm.client import Completion, MappingClient
+from structa_llm.mapper import ask_mapping
 
 System = Literal["pipeline", "single"]
 
@@ -74,14 +75,10 @@ def _call(
         loaded.target,
         loaded.target_rows,
     )
-    completion = client.complete(SYSTEM_PROMPT, render_user_message(request), label=label)
-    log.record(completion)
-    if completion.answer is None:
-        log.issues.append(f"{label}: no usable answer ({completion.problem}); all no match")
-        return [], dict.fromkeys(request.source_ids.values(), 0.0)
-    result = interpret(completion.answer, request)
-    log.issues.extend(f"{label}: {issue}" for issue in result.issues)
-    return list(result.mappings), result.unmatched
+    answer = ask_mapping(client, request, label)
+    log.record(answer.completion)
+    log.issues.extend(f"{label}: {issue}" for issue in answer.issues)
+    return list(answer.mappings), answer.unmatched
 
 
 def run_llm(
