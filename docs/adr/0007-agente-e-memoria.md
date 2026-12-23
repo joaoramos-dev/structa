@@ -81,7 +81,7 @@ Modelo, prompt, busca, limites, repetições e erros plantados foram gravados em
 
 ## Resultados
 
-**Pendentes.** Em 23/12/2026 a cota diária gratuita do Gemini acabou depois da primeira das 13 a 19 chamadas (o mapeamento da `loja_c`). As respostas já recebidas ficam em `evals/llm-agent/`, e a medição continua de onde parou com `structa-eval agent`. Enquanto esta seção estiver assim, nada aqui autoriza dizer que a memória ajuda.
+**Pendentes.** Em 23/12/2026 a cota diária gratuita do Gemini acabou depois da primeira das 10 a 13 chamadas (o mapeamento da `loja_c`). As respostas já recebidas ficam em `evals/llm-agent/`, e a medição continua de onde parou com `structa-eval agent`. Enquanto esta seção estiver assim, nada aqui autoriza dizer que a memória ajuda.
 
 ## Alternativas consideradas
 
