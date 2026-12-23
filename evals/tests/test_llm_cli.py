@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from structa_evals import cli
+from structa_llm import options
 from structa_llm.client import CallSettings, RawResult, Sender
 from structa_llm.pricing import TokenUsage
 
@@ -62,7 +63,7 @@ def test_offline_never_calls(run: Run) -> None:
 def test_dev_freezes_the_settings_that_test_must_use(
     run: Run, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(cli, "gemini_sender", _fake_sender)
+    monkeypatch.setattr(options, "gemini_sender", _fake_sender)
     (tmp_path / ".env").write_text(f"GEMINI_API_KEY={KEY}\n", encoding="utf-8")
     with pytest.raises(SystemExit, match="run the dev split first"):
         run("--accept-data-use", "--split", "test")

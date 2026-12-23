@@ -51,26 +51,47 @@ def _same_values(
     return True
 
 
+def _linked(
+    mappings: Sequence[ProposedMapping], gold: GoldStandard
+) -> list[tuple[ColumnMapping, ProposedMapping]]:
+    proposed = {m.target: m for m in mappings}
+    return [
+        (mapping, candidate)
+        for mapping in gold.mappings
+        if (candidate := proposed.get(mapping.target)) is not None
+        and set(candidate.sources) == set(mapping.sources)
+    ]
+
+
+def right_targets(
+    mappings: Sequence[ProposedMapping],
+    gold: GoldStandard,
+    source_rows: Mapping[str, Rows],
+    target_schema: Schema,
+) -> frozenset[ColumnRef]:
+    """Targets with the right sources and the right values."""
+    return frozenset(
+        mapping.target
+        for mapping, candidate in _linked(mappings, gold)
+        if _same_values(
+            mapping,
+            candidate,
+            source_rows.get(mapping.sources[0].table, []),
+            target_schema.column(mapping.target).type,
+        )
+    )
+
+
 def spec_metrics(
     predictions: PredictionSet,
     gold: GoldStandard,
     source_rows: Mapping[str, Rows],
     target_schema: Schema,
 ) -> SpecMetrics:
-    proposed = {m.target: m for m in predictions.mappings}
-    linked = right = 0
-    for mapping in gold.mappings:
-        candidate = proposed.get(mapping.target)
-        if candidate is None or set(candidate.sources) != set(mapping.sources):
-            continue
-        linked += 1
-        rows = source_rows.get(mapping.sources[0].table, [])
-        target_type = target_schema.column(mapping.target).type
-        if _same_values(mapping, candidate, rows, target_type):
-            right += 1
+    right = len(right_targets(predictions.mappings, gold, source_rows, target_schema))
     return SpecMetrics(
         spec_accuracy=Proportion(right, len(gold.mappings)),
-        transform_accuracy=Proportion(right, linked),
+        transform_accuracy=Proportion(right, len(_linked(predictions.mappings, gold))),
     )
 
 

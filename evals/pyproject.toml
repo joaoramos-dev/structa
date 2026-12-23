@@ -5,6 +5,7 @@ description = "Structa evaluation: metrics against the gold standard, calibratio
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "psycopg[binary]>=3.3.10",
+    "structa-agent",
     "structa-core",
     "structa-datagen",
     "structa-llm",
@@ -15,6 +16,7 @@ dependencies = [
 structa-eval = "structa_evals.cli:main"
 
 [tool.uv.sources]
+structa-agent = { workspace = true }
 structa-core = { workspace = true }
 structa-datagen = { workspace = true }
 structa-llm = { workspace = true }

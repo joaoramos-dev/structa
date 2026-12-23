@@ -1,4 +1,4 @@
-"""Command line: structa-eval {calibrate,baseline,llm,delivery}.
+"""Command line: structa-eval {calibrate,baseline,llm,delivery,agent}.
 
 calibrate  choose the baseline's weights and thresholds on dev; write the config
 baseline   run the calibrated baseline on every split; write the reports
@@ -7,6 +7,8 @@ llm        run an LLM mapper on one split (dev calibrates, test reuses); write t
            never calls.
 delivery   migrate with each mapper's specification, on the database in DATABASE_URL, and
            count the rows and cells that arrive right. Everything is undone at the end.
+agent      measure the correction memory and the review loop on the agent pairs, with the
+           settings frozen in evals/configs/agent.json
 """
 
 from __future__ import annotations
@@ -22,10 +24,20 @@ from pathlib import Path
 
 import psycopg
 
+from structa_agent.cli import make_client
 from structa_core.baseline import predict, score_pairs
 from structa_core.prompt import PROMPT_VERSION
 from structa_datagen.dataset import LoadedPair, load_pair
 from structa_datagen.pairs import PAIRS
+from structa_evals.agent_run import (
+    Run,
+    agent_settings,
+    compare,
+    map_once,
+    render_agent,
+    repair,
+    teach,
+)
 from structa_evals.calibrate import Calibration, calibrate, choose_accept_threshold
 from structa_evals.delivery import assemble_for, delivery_report, render_delivery
 from structa_evals.llm_run import DEV_OFFER, LlmResult, System, run_llm
@@ -201,9 +213,66 @@ def _delivery(args: argparse.Namespace) -> int:
     return 0
 
 
+def _agent(args: argparse.Namespace) -> int:
+    """Settings come from the frozen file only: no option can change them."""
+    frozen = json.loads(args.agent_config.read_text(encoding="utf-8"))
+    actual = agent_settings()
+    changed = sorted(k for k, v in actual.items() if frozen.get(k) != v)
+    if changed:
+        raise SystemExit(f"the code differs from {args.agent_config} in {changed}")
+    settings = CallSettings(frozen["provider"], frozen["model"], frozen["thinking"])
+    client = make_client(
+        sender_for(settings.provider, offline=args.offline, accept_data_use=args.accept_data_use),
+        settings,
+        args.agent_root,
+        run_cap=args.run_cap,
+        phase_cap=args.phase_cap,
+    )
+    pairs = {s.name: load_pair(args.datasets, s) for s in PAIRS if s.split == "agent"}
+    school, exam = pairs[frozen["teach"]], pairs[frozen["measure"]]
+    repeats = range(1, frozen["repeats"] + 1)
+
+    first = map_once(client, school, (), "teach")
+    memory = teach(school, first)
+    modes: dict[str, list[Run]] = {"without": [], "with": []}
+    planted = []
+    for number in repeats:
+        client.settings = replace(settings, repeat=number)
+        # Alternated, so a change on the provider's side reaches both modes alike.
+        modes["without"].append(map_once(client, exam, (), "without-memory"))
+        modes["with"].append(map_once(client, exam, memory, "with-memory"))
+    for number in repeats:
+        client.settings = replace(settings, repeat=number)
+        planted.append(repair(client, school))
+
+    report = {
+        "settings": frozen,
+        "mappings": len(exam.gold.mappings),
+        "teach": first.entry
+        | {"remembered": len(memory), "corrected": sum(e.corrected for e in memory)},
+        "recall": {
+            "runs": {mode: [run.entry for run in runs] for mode, runs in modes.items()},
+            "comparison": compare(modes["without"], modes["with"]),
+        },
+        "planted": planted,
+    }
+    out: Path = args.reports / "agent"
+    for mode, runs in modes.items():
+        for number, run in enumerate(runs, start=1):
+            text = run.predictions.model_dump_json(indent=2) + "\n"
+            _write(out / f"{mode}-memory-{number}.predictions.json", text)
+    _write(out / "report.json", json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    _write(out / "README.md", render_agent(report))
+    print(
+        f"wrote reports to {out}; spent now US$ {client.budget.run_spent_usd:.4f}, "
+        f"phase US$ {client.budget.phase_spent_usd:.4f}"
+    )
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="structa-eval")
-    parser.add_argument("command", choices=["calibrate", "baseline", "llm", "delivery"])
+    parser.add_argument("command", choices=["calibrate", "baseline", "llm", "delivery", "agent"])
     parser.add_argument("--datasets", type=Path, default=Path("datasets"))
     parser.add_argument("--config", type=Path, default=Path("evals/configs/baseline.json"))
     parser.add_argument("--out", type=Path, default=Path("evals/reports/baseline"))
@@ -214,12 +283,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     add_call_options(parser, phase_cap=5.0)
     parser.add_argument("--reports", type=Path, default=Path("evals/reports"))
     parser.add_argument("--llm-root", type=Path, default=LLM_ROOT)
+    parser.add_argument("--agent-root", type=Path, default=Path("evals/llm-agent"))
+    parser.add_argument("--agent-config", type=Path, default=Path("evals/configs/agent.json"))
     args = parser.parse_args(argv)
     root: Path = args.datasets
     config: Path = args.config
 
     if args.command == "delivery":
         return _delivery(args)
+    if args.command == "agent":
+        try:
+            return _agent(args)
+        except (ProviderError, BudgetExceededError) as exc:
+            raise SystemExit(f"stopped: {exc}") from None
 
     if args.command == "calibrate":
         dev = []
