@@ -1367,6 +1367,22 @@
         "low": 0.9519,
         "high": 1.0
       }
+    },
+    {
+      "accuracy": {
+        "hits": 101,
+        "total": 101,
+        "value": 1.0,
+        "low": 0.9634,
+        "high": 1.0
+      },
+      "spec_accuracy": {
+        "hits": 73,
+        "total": 76,
+        "value": 0.9605,
+        "low": 0.8903,
+        "high": 0.9865
+      }
     }
   ]
 }

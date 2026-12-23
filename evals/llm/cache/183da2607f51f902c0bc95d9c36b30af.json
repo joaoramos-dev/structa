@@ -1,0 +1,18 @@
+{
+ "cost_usd": 0.017615,
+ "latency_s": 65.308,
+ "max_tokens": 32000,
+ "model": "gemini-helium",
+ "prompt_version": "2",
+ "provider": "gemini",
+ "repeat": 2,
+ "served_by": "gemini-helium",
+ "stop_reason": "stop",
+ "text": "{\"mappings\":[{\"target\":\"t11\",\"sources\":[\"s1\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"PYMT.PYMT_ID maps to payments.id, both non-null integer primary keys.\"},{\"target\":\"t12\",\"sources\":[\"s2\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"PYMT.ORD_ID maps to payments.order_id, both integer order foreign keys.\"},{\"target\":\"t13\",\"sources\":[\"s3\"],\"steps\":[{\"kind\":\"map_values\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[{\"source_code\":\"BL\",\"target_value\":\"boleto\"},{\"source_code\":\"CC\",\"target_value\":\"credit_card\"},{\"source_code\":\"DC\",\"target_value\":\"debit_card\"},{\"source_code\":\"PX\",\"target_value\":\"pix\"}],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"PYMT_MTHD_CD codes BL/CC/DC/PX map directly to payments.method values.\"},{\"target\":\"t14\",\"sources\":[\"s4\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"INSTLMT_CNT and payments.installments share identical integer values 1 to 10.\"},{\"target\":\"t15\",\"sources\":[\"s5\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.98,\"evidence\":\"PYMT_AMT maps to payments.amount, both decimal currency amounts.\"},{\"target\":\"t16\",\"sources\":[\"s6\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.98,\"evidence\":\"PYMT_TS maps to payments.paid_at, both ISO timestamp columns.\"},{\"target\":\"t17\",\"sources\":[\"s7\"],\"steps\":[{\"kind\":\"map_values\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[{\"source_code\":\"APR\",\"target_value\":\"approved\"},{\"source_code\":\"RFD\",\"target_value\":\"refunded\"}],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"PYMT_STS_CD codes APR/RFD map directly to payments.status approved/refunded.\"},{\"target\":\"t18\",\"sources\":[\"s10\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.98,\"evidence\":\"GTWY_TXN_ID and transaction_reference share exact pattern xx_999999999999.\"}],\"unmatched\":[{\"source\":\"s8\",\"confidence\":0.98,\"evidence\":\"No target column models card last four digits (CARD_LST4).\"},{\"source\":\"s9\",\"confidence\":0.97,\"evidence\":\"No target column models payment authorization code (AUTH_CD).\"}]}",
+ "thinking": "medium",
+ "usage": {
+  "cached_input_tokens": 0,
+  "input_tokens": 3298,
+  "output_tokens": 1689
+ }
+}

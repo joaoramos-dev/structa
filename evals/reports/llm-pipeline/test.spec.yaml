@@ -1,0 +1,366 @@
+source_system: loja_b
+target_system: plataforma_y
+tables:
+- target: accounts
+  source: CLIENTES
+  columns:
+  - target: account_id
+    sources:
+    - CD_CLI
+    transforms:
+    - kind: identity
+  - target: first_name
+    sources:
+    - NM_CLI
+    transforms:
+    - kind: split
+      separator: ','
+      index: 1
+  - target: last_name
+    sources:
+    - NM_CLI
+    transforms:
+    - kind: split
+      separator: ','
+      index: 0
+  - target: email
+    sources:
+    - DS_EMAIL
+    transforms:
+    - kind: identity
+  - target: phone
+    sources:
+    - NR_TEL_DDD
+    - NR_TEL
+    transforms:
+    - kind: concat
+      separator: ''
+  - target: birth_date
+    sources:
+    - DT_NASC
+    transforms:
+    - kind: parse_date
+      format: '%d/%m/%Y'
+      output: date
+  - target: tax_id
+    sources:
+    - NR_CPF
+    transforms:
+    - kind: identity
+  - target: signup_at
+    sources:
+    - DT_CAD
+    transforms:
+    - kind: parse_date
+      format: '%d/%m/%Y %H:%M:%S'
+      output: timestamp
+  - target: street_address
+    sources:
+    - DS_LOGRADOURO
+    - NR_ENDERECO
+    transforms:
+    - kind: concat
+      separator: ', '
+  - target: address_line2
+    sources:
+    - DS_COMPLEMENTO
+    transforms:
+    - kind: identity
+  - target: district
+    sources:
+    - DS_BAIRRO
+    transforms:
+    - kind: identity
+  - target: city
+    sources:
+    - NM_CIDADE
+    transforms:
+    - kind: identity
+  - target: state_code
+    sources:
+    - SG_UF
+    transforms:
+    - kind: identity
+  - target: postal_code
+    sources:
+    - NR_CEP
+    transforms:
+    - kind: identity
+  - target: active
+    sources:
+    - FL_ATIVO
+    transforms:
+    - kind: map_values
+      mapping:
+        N: 'false'
+        S: 'true'
+    - kind: cast
+      to: boolean
+  - target: email_opt_in
+    sources:
+    - FL_ACEITA_EMAIL
+    transforms:
+    - kind: map_values
+      mapping:
+        N: 'false'
+        S: 'true'
+    - kind: cast
+      to: boolean
+  - target: tier
+    sources:
+    - TP_CLIENTE
+    transforms:
+    - kind: map_values
+      mapping:
+        A: wholesale
+        P: retail
+        V: vip
+  - target: credit_limit
+    sources:
+    - VL_LIMITE_CENT
+    transforms:
+    - kind: scale
+      factor: '0.01'
+      ndigits: 2
+  - target: loyalty_points
+    sources:
+    - QT_PONTOS
+    transforms:
+    - kind: identity
+  - target: locale
+    sources:
+    - CD_IDIOMA
+    transforms:
+    - kind: map_values
+      mapping:
+        ING: en-US
+        POR: pt-BR
+  - target: country
+    transforms:
+    - kind: default
+      value: BR
+- target: purchases
+  source: PEDIDOS
+  columns:
+  - target: purchase_id
+    sources:
+    - NR_PED
+    transforms:
+    - kind: identity
+  - target: account_id
+    sources:
+    - CD_CLI
+    transforms:
+    - kind: identity
+  - target: ordered_at
+    sources:
+    - DT_PED
+    transforms:
+    - kind: parse_date
+      format: '%d/%m/%Y %H:%M'
+      output: timestamp
+  - target: state
+    sources:
+    - ST_PED
+    transforms:
+    - kind: map_values
+      mapping:
+        AB: pending
+        CA: cancelled
+        EN: shipped
+        ET: delivered
+        PG: paid
+  - target: sales_channel
+    sources:
+    - CD_CANAL
+    transforms:
+    - kind: map_values
+      mapping:
+        APP: app
+        LOJA: store
+        SITE: web
+  - target: items_total
+    sources:
+    - VL_MERC
+    transforms:
+    - kind: identity
+  - target: freight_amount
+    sources:
+    - VL_FRETE
+    transforms:
+    - kind: identity
+  - target: discount_amount
+    sources:
+    - VL_DESC
+    transforms:
+    - kind: identity
+  - target: grand_total
+    sources:
+    - VL_TOTAL
+    transforms:
+    - kind: identity
+  - target: currency_code
+    transforms:
+    - kind: default
+      value: BRL
+  - target: delivery_line1
+    sources:
+    - DS_END_ENTREGA
+    transforms:
+    - kind: split
+      separator: ;
+      index: 0
+  - target: delivery_city
+    sources:
+    - DS_END_ENTREGA
+    transforms:
+    - kind: split
+      separator: ;
+      index: 1
+  - target: delivery_state
+    sources:
+    - DS_END_ENTREGA
+    transforms:
+    - kind: split
+      separator: ;
+      index: 2
+  - target: delivery_postcode
+    sources:
+    - DS_END_ENTREGA
+    transforms:
+    - kind: split
+      separator: ;
+      index: 3
+  - target: promo_code
+    sources:
+    - CD_CUPOM
+    transforms:
+    - kind: identity
+  - target: customer_note
+    sources:
+    - DS_OBS_PED
+    transforms:
+    - kind: identity
+  - target: gift
+    sources:
+    - FL_PRESENTE
+    transforms:
+    - kind: map_values
+      mapping:
+        N: 'false'
+        S: 'true'
+    - kind: cast
+      to: boolean
+  - target: cancellation_reason
+    sources:
+    - DS_MOTIVO_CANC
+    transforms:
+    - kind: map_values
+      mapping:
+        CLIENTE: customer
+        ESTOQUE: stock
+        FRAUDE: fraud
+  - target: origin
+    transforms:
+    - kind: default
+      value: loja_b
+- target: purchase_lines
+  source: ITENS_PEDIDO
+  columns:
+  - target: line_id
+    sources:
+    - ID_ITEM
+    transforms:
+    - kind: identity
+  - target: purchase_id
+    sources:
+    - NR_PED
+    transforms:
+    - kind: identity
+  - target: position
+    sources:
+    - NR_ITEM
+    transforms:
+    - kind: identity
+  - target: qty
+    sources:
+    - QT_ITEM
+    transforms:
+    - kind: identity
+  - target: unit_price
+    sources:
+    - VL_UNIT_CENT
+    transforms:
+    - kind: scale
+      factor: '0.01'
+      ndigits: 2
+  - target: discount_ratio
+    sources:
+    - PC_DESC
+    transforms:
+    - kind: scale
+      factor: '0.01'
+      ndigits: 2
+  - target: amount
+    sources:
+    - VL_TOT_ITEM
+    transforms:
+    - kind: identity
+- target: payments
+  source: PAGAMENTOS
+  columns:
+  - target: payment_id
+    sources:
+    - CD_PAGTO
+    transforms:
+    - kind: identity
+  - target: purchase_id
+    sources:
+    - NR_PED
+    transforms:
+    - kind: identity
+  - target: method
+    sources:
+    - TP_PAGTO
+    transforms:
+    - kind: map_values
+      mapping:
+        BOL: boleto
+        CRED: credit_card
+        DEB: debit_card
+        PIX: pix
+  - target: installments
+    sources:
+    - QT_PARCELAS
+    transforms:
+    - kind: identity
+  - target: amount_paid
+    sources:
+    - VL_PAGO_CENT
+    transforms:
+    - kind: scale
+      factor: '0.01'
+      ndigits: 2
+  - target: paid_at
+    sources:
+    - DT_PAGTO
+    - HR_PAGTO
+    transforms:
+    - kind: concat
+      separator: ''
+    - kind: parse_date
+      format: '%Y%m%d%H%M%S'
+      output: timestamp
+  - target: status
+    sources:
+    - ST_PAGTO
+    transforms:
+    - kind: map_values
+      mapping:
+        APROV: approved
+        ESTOR: refunded
+  - target: gateway_reference
+    sources:
+    - CD_TRANSACAO
+    transforms:
+    - kind: identity
