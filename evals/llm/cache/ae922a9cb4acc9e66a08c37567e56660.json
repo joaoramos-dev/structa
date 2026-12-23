@@ -1,0 +1,18 @@
+{
+ "cost_usd": 0.021372,
+ "latency_s": 14.451,
+ "max_tokens": 32000,
+ "model": "gemini-helium",
+ "prompt_version": "2",
+ "provider": "gemini",
+ "repeat": 1,
+ "served_by": "gemini-helium",
+ "stop_reason": "stop",
+ "text": "{\"mappings\":[{\"target\":\"t22\",\"sources\":[\"s1\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"CD_PAGTO and payment_id are both non-null integer primary keys in payments.\"},{\"target\":\"t23\",\"sources\":[\"s2\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.96,\"evidence\":\"NR_PED (order/purchase number) maps to integer purchase_id foreign key.\"},{\"target\":\"t24\",\"sources\":[\"s3\"],\"steps\":[{\"kind\":\"map_values\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[{\"source_code\":\"BOL\",\"target_value\":\"boleto\"},{\"source_code\":\"CRED\",\"target_value\":\"credit_card\"},{\"source_code\":\"DEB\",\"target_value\":\"debit_card\"},{\"source_code\":\"PIX\",\"target_value\":\"pix\"}],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"TP_PAGTO codes BOL/CRED/DEB/PIX map one-to-one to payment method values.\"},{\"target\":\"t25\",\"sources\":[\"s4\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"QT_PARCELAS and installments share identical integer categorical values 1 through 10.\"},{\"target\":\"t26\",\"sources\":[\"s5\"],\"steps\":[{\"kind\":\"scale\",\"to\":\"\",\"factor\":\"0.01\",\"ndigits\":2,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.98,\"evidence\":\"VL_PAGO_CENT stores integer cents; scale by 0.01 to decimal amount_paid.\"},{\"target\":\"t27\",\"sources\":[\"s6\",\"s7\"],\"steps\":[{\"kind\":\"concat\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0},{\"kind\":\"parse_date\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"%Y%m%d%H%M%S\",\"output\":\"timestamp\",\"separator\":\"\",\"index\":0}],\"confidence\":0.92,\"evidence\":\"DT_PAGTO (99999999) and HR_PAGTO (999999) combine into paid_at timestamp.\"},{\"target\":\"t28\",\"sources\":[\"s8\"],\"steps\":[{\"kind\":\"map_values\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[{\"source_code\":\"APROV\",\"target_value\":\"approved\"},{\"source_code\":\"ESTOR\",\"target_value\":\"refunded\"}],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"ST_PAGTO codes APROV/ESTOR map directly to approved/refunded status.\"},{\"target\":\"t29\",\"sources\":[\"s11\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.98,\"evidence\":\"CD_TRANSACAO and gateway_reference share exact xx_999999999999 pattern.\"}],\"unmatched\":[{\"source\":\"s9\",\"confidence\":0.9,\"evidence\":\"NR_AUTORIZ is a 6-digit authorization code with no target column in payments.\"},{\"source\":\"s10\",\"confidence\":0.98,\"evidence\":\"NR_CARTAO_MASC is a masked card number with no corresponding target column.\"}]}",
+ "thinking": "medium",
+ "usage": {
+  "cached_input_tokens": 0,
+  "input_tokens": 3888,
+  "output_tokens": 2072
+ }
+}

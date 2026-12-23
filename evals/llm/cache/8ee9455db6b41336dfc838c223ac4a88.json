@@ -1,0 +1,18 @@
+{
+ "cost_usd": 0.015748,
+ "latency_s": 20.507,
+ "max_tokens": 32000,
+ "model": "gemini-helium",
+ "prompt_version": "2",
+ "provider": "gemini",
+ "repeat": 2,
+ "served_by": "gemini-helium",
+ "stop_reason": "stop",
+ "text": "{\n  \"mappings\": [],\n  \"unmatched\": [\n    {\n      \"source\": \"s1\",\n      \"confidence\": 0.98,\n      \"evidence\": \"AUD_LOG.AUD_ID is an audit log primary key; target schema has no audit table.\"\n    },\n    {\n      \"source\": \"s2\",\n      \"confidence\": 0.98,\n      \"evidence\": \"AUD_LOG.TBL_NM holds audited table name ORD_HDR; target schema has no audit table.\"\n    },\n    {\n      \"source\": \"s3\",\n      \"confidence\": 0.95,\n      \"evidence\": \"AUD_LOG.REC_ID is the audited record id; target schema has no audit table.\"\n    },\n    {\n      \"source\": \"s4\",\n      \"confidence\": 0.98,\n      \"evidence\": \"AUD_LOG.ACTN_CD holds audit action code I; target schema has no audit table.\"\n    },\n    {\n      \"source\": \"s5\",\n      \"confidence\": 0.95,\n      \"evidence\": \"AUD_LOG.CHG_TS is an audit change timestamp; target schema has no audit table.\"\n    },\n    {\n      \"source\": \"s6\",\n      \"confidence\": 0.98,\n      \"evidence\": \"AUD_LOG.USR_ID holds audit user id X999; target schema has no audit or user column.\"\n    }\n  ]\n}",
+ "thinking": "medium",
+ "usage": {
+  "cached_input_tokens": 0,
+  "input_tokens": 4284,
+  "output_tokens": 1243
+ }
+}

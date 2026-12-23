@@ -1,0 +1,18 @@
+{
+ "cost_usd": 0.021426,
+ "latency_s": 18.557,
+ "max_tokens": 32000,
+ "model": "gemini-helium",
+ "prompt_version": "2",
+ "provider": "gemini",
+ "repeat": 1,
+ "served_by": "gemini-helium",
+ "stop_reason": "stop",
+ "text": "{\"mappings\":[{\"target\":\"t21\",\"sources\":[\"s1\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.97,\"evidence\":\"ITENS_PEDIDO.ID_ITEM primary key integer maps to purchase_lines.line_id\"},{\"target\":\"t22\",\"sources\":[\"s2\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.97,\"evidence\":\"ITENS_PEDIDO.NR_PED foreign key integer maps to purchase_lines.purchase_id\"},{\"target\":\"t23\",\"sources\":[\"s3\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.98,\"evidence\":\"NR_ITEM values 1,2,3,4 match purchase_lines.position exactly\"},{\"target\":\"t24\",\"sources\":[\"s4\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.96,\"evidence\":\"CD_PROD integer pattern 99 matches purchase_lines.item_id\"},{\"target\":\"t25\",\"sources\":[\"s5\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.99,\"evidence\":\"QT_ITEM values 1..5 match purchase_lines.qty exactly\"},{\"target\":\"t26\",\"sources\":[\"s6\"],\"steps\":[{\"kind\":\"scale\",\"to\":\"\",\"factor\":\"0.01\",\"ndigits\":2,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.96,\"evidence\":\"VL_UNIT_CENT is unit price in cents; scale by 0.01 to unit_price\"},{\"target\":\"t27\",\"sources\":[\"s7\"],\"steps\":[{\"kind\":\"scale\",\"to\":\"\",\"factor\":\"0.01\",\"ndigits\":2,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.98,\"evidence\":\"PC_DESC 0,5,10,15,20 scaled by 0.01 matches discount_ratio 0.00..0.20\"},{\"target\":\"t28\",\"sources\":[\"s8\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.95,\"evidence\":\"VL_TOT_ITEM decimal line total maps to purchase_lines.amount\"}],\"unmatched\":[{\"source\":\"s9\",\"confidence\":0.95,\"evidence\":\"CD_DEPOSITO warehouse codes PE03,RJ02,SP01 have no target column\"},{\"source\":\"s10\",\"confidence\":0.94,\"evidence\":\"FL_ENCOMENDA backorder flag N/S has no target column in purchase_lines\"}]}",
+ "thinking": "medium",
+ "usage": {
+  "cached_input_tokens": 0,
+  "input_tokens": 3909,
+  "output_tokens": 2075
+ }
+}

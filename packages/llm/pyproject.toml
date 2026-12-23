@@ -1,0 +1,17 @@
+[project]
+name = "structa-llm"
+version = "0.0.0"
+description = "Structa's access to language models: providers, response cache and spend cap."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "google-genai>=3.12.0",
+    "ollama>=0.6.5",
+    "structa-core",
+]
+
+[tool.uv.sources]
+structa-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14"]
+build-backend = "uv_build"

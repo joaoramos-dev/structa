@@ -1,7 +1,7 @@
 """Migration specification: what to load into each target table, and how.
 
 It is the contract between whoever decides the mapping (a person, the gold
-standard or, later, an LLM) and the deterministic code that generates the SQL.
+standard or a model, through ``assemble``) and the deterministic code that generates the SQL.
 """
 
 from __future__ import annotations

@@ -1,0 +1,18 @@
+{
+ "cost_usd": 0.029846,
+ "latency_s": 154.593,
+ "max_tokens": 32000,
+ "model": "gemini-helium",
+ "prompt_version": "2",
+ "provider": "gemini",
+ "repeat": 1,
+ "served_by": "gemini-helium",
+ "stop_reason": "stop",
+ "text": "{\n  \"mappings\": [\n    {\n      \"target\": \"t27\",\n      \"sources\": [\"s3\"],\n      \"steps\": [\n        {\n          \"kind\": \"split\",\n          \"to\": \"\",\n          \"factor\": \"\",\n          \"ndigits\": 0,\n          \"mapping\": [],\n          \"format\": \"\",\n          \"output\": \"\",\n          \"separator\": \"|\",\n          \"index\": 1\n        }\n      ],\n      \"confidence\": 0.7,\n      \"evidence\": \"DS_TRANSP_SERV holds carrier|service delimited by pipe; index 1 maps to deliveries.service_level.\"\n    },\n    {\n      \"target\": \"t28\",\n      \"sources\": [\"s4\"],\n      \"steps\": [\n        {\n          \"kind\": \"identity\",\n          \"to\": \"\",\n          \"factor\": \"\",\n          \"ndigits\": 0,\n          \"mapping\": [],\n          \"format\": \"\",\n          \"output\": \"\",\n          \"separator\": \"\",\n          \"index\": 0\n        }\n      ],\n      \"confidence\": 0.99,\n      \"evidence\": \"CD_RASTREIO and tracking_number share exact XX999999999X pattern in deliveries table.\"\n    },\n    {\n      \"target\": \"t29\",\n      \"sources\": [\"s5\"],\n      \"steps\": [\n        {\n          \"kind\": \"parse_date\",\n          \"to\": \"\",\n          \"factor\": \"\",\n          \"ndigits\": 0,\n          \"mapping\": [],\n          \"format\": \"%d/%m/%Y\",\n          \"output\": \"date\",\n          \"separator\": \"\",\n          \"index\": 0\n        }\n      ],\n      \"confidence\": 0.98,\n      \"evidence\": \"DT_ENVIO is dispatch date in DD/MM/YYYY (max parts 31,12), target dispatched_on is ISO date.\"\n    },\n    {\n      \"target\": \"t30\",\n      \"sources\": [\"s8\"],\n      \"steps\": [\n        {\n          \"kind\": \"scale\",\n          \"to\": \"\",\n          \"factor\": \"0.001\",\n          \"ndigits\": 3,\n          \"mapping\": [],\n          \"format\": \"\",\n          \"output\": \"\",\n          \"separator\": \"\",\n          \"index\": 0\n        }\n      ],\n      \"confidence\": 0.98,\n      \"evidence\": \"PS_PACOTE_G is integer grams (999-99999); parcel_weight_kg is decimal kg with 3 fractional digits.\"\n    }\n  ],\n  \"unmatched\": [\n    {\n      \"source\": \"s1\",\n      \"confidence\": 0.98,\n      \"evidence\": \"CD_ENTREGA is delivery primary key; no delivery_id column exists in candidate target deliveries.\"\n    },\n    {\n      \"source\": \"s2\",\n      \"confidence\": 0.9,\n      \"evidence\": \"NR_PED is order foreign key; deliveries table has no candidate purchase_id target column.\"\n    },\n    {\n      \"source\": \"s6\",\n      \"confidence\": 0.98,\n      \"evidence\": \"DT_ENTREGA is actual delivery date; no delivered_on column exists in target deliveries.\"\n    },\n    {\n      \"source\": \"s7\",\n      \"confidence\": 0.98,\n      \"evidence\": \"DT_PREV_ENTREGA is expected delivery date; no matching target column exists in deliveries.\"\n    },\n    {\n      \"source\": \"s9\",\n      \"confidence\": 0.85,\n      \"evidence\": \"VL_FRETE_CENT has 79 distinct values up to 99999; purchases.freight_amount is categorical with 5 fixed values.\"\n    },\n    {\n      \"source\": \"s10\",\n      \"confidence\": 0.99,\n      \"evidence\": \"FL_ASSINATURA is signature flag (S/N); no boolean signature column exists in deliveries.\"\n    }\n  ]\n}",
+ "thinking": "medium",
+ "usage": {
+  "cached_input_tokens": 0,
+  "input_tokens": 4372,
+  "output_tokens": 3105
+ }
+}

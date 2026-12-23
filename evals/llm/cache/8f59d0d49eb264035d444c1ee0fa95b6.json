@@ -1,0 +1,18 @@
+{
+ "cost_usd": 0.025015,
+ "latency_s": 13.541,
+ "max_tokens": 32000,
+ "model": "gemini-helium",
+ "prompt_version": "2",
+ "provider": "gemini",
+ "repeat": 1,
+ "served_by": "gemini-helium",
+ "stop_reason": "stop",
+ "text": "{\"mappings\":[{\"target\":\"t22\",\"sources\":[\"s6\"],\"steps\":[{\"kind\":\"split\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\".\",\"index\":1},{\"kind\":\"cast\",\"to\":\"integer\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.9,\"evidence\":\"CD_CATEG_SUB 99.9 splits on dot into catalog_items.subcategory integer 1-5.\"},{\"target\":\"t23\",\"sources\":[\"s7\"],\"steps\":[{\"kind\":\"identity\",\"to\":\"\",\"factor\":\"\",\"ndigits\":0,\"mapping\":[],\"format\":\"\",\"output\":\"\",\"separator\":\"\",\"index\":0}],\"confidence\":0.95,\"evidence\":\"PRODUTOS.VL_VENDA decimal selling price maps directly to catalog_items.list_price.\"}],\"unmatched\":[{\"source\":\"s1\",\"confidence\":0.95,\"evidence\":\"Product ID CD_PROD has no catalog_items primary key target.\"},{\"source\":\"s2\",\"confidence\":0.95,\"evidence\":\"SKU reference CD_REF has no matching catalog_items column.\"},{\"source\":\"s3\",\"confidence\":0.95,\"evidence\":\"Product name DS_PROD has no matching catalog_items column.\"},{\"source\":\"s4\",\"confidence\":0.95,\"evidence\":\"Detailed description DS_DETALHADA has no matching target column.\"},{\"source\":\"s5\",\"confidence\":0.95,\"evidence\":\"Brand name NM_MARCA has no matching target column.\"},{\"source\":\"s8\",\"confidence\":0.95,\"evidence\":\"Cost price VL_CUSTO has no matching target column.\"},{\"source\":\"s9\",\"confidence\":0.95,\"evidence\":\"Gross weight PS_BRUTO_G has no matching target column.\"},{\"source\":\"s10\",\"confidence\":0.95,\"evidence\":\"Dimensions DS_DIMENSOES has no matching target column.\"},{\"source\":\"s11\",\"confidence\":0.95,\"evidence\":\"Product active flag FL_ATIVO; candidate active is on accounts.\"},{\"source\":\"s12\",\"confidence\":0.95,\"evidence\":\"Stock quantity QT_ESTOQUE has no matching catalog_items column.\"},{\"source\":\"s13\",\"confidence\":0.95,\"evidence\":\"Minimum stock QT_EST_MIN has no matching target column.\"},{\"source\":\"s14\",\"confidence\":0.95,\"evidence\":\"Product registration date DT_CAD_PROD has no target column.\"},{\"source\":\"s15\",\"confidence\":0.95,\"evidence\":\"Supplier code CD_FORNEC has no matching target column.\"},{\"source\":\"s16\",\"confidence\":0.95,\"evidence\":\"Fiscal code CD_NCM has no matching target column.\"},{\"source\":\"s17\",\"confidence\":0.95,\"evidence\":\"ICMS tax rate PC_ICMS has no matching target column.\"}]}",
+ "thinking": "medium",
+ "usage": {
+  "cached_input_tokens": 0,
+  "input_tokens": 5452,
+  "output_tokens": 2245
+ }
+}

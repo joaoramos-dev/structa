@@ -1,0 +1,38 @@
+# Manual only: downloads a small model and checks that the Ollama integration works.
+# It does not measure how well the model maps (ADR 0006).
+name: Ollama integration
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Model from the Ollama library
+        default: qwen3:1.7b
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  ollama:
+    name: A real local model answers in the expected format
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OLLAMA_MODEL: ${{ inputs.model }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.17"
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Start Ollama and download the model
+        run: |
+          docker run -d --name ollama -p 11434:11434 ollama/ollama:0.40.25
+          curl -fsS --retry 30 --retry-delay 1 --retry-all-errors http://localhost:11434/api/version
+          docker exec ollama ollama pull "$OLLAMA_MODEL"
+      - run: uv run pytest -m ollama
+      - name: Logs on failure
+        if: failure()
+        run: docker logs ollama

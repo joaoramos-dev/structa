@@ -2,6 +2,8 @@
 
 The unit is the source column, as in the gold standard. Each prediction ranks candidate
 target columns and states a decision: the targets it proposes (empty means "no match").
+Mappers that also propose how to fill each target (the LLM, from Phase 3 on) add
+``mappings``: a target-centric specification in the closed transform vocabulary.
 """
 
 from __future__ import annotations
@@ -13,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from structa_core.gold import DatasetSplit, Ref
 from structa_core.schema import ColumnRef, Identifier
+from structa_core.transforms import Transform
 
 
 class _Frozen(BaseModel):
@@ -50,6 +53,15 @@ class SourcePrediction(_Frozen):
         return not self.chosen
 
 
+class ProposedMapping(_Frozen):
+    """How a mapper proposes to fill one target column."""
+
+    target: Ref
+    sources: tuple[Ref, ...] = Field(min_length=1)
+    transforms: tuple[Transform, ...] = ()
+    confidence: float = Field(ge=0.0, le=1.0)
+
+
 ParamValue = float | int | str | bool
 
 
@@ -60,6 +72,7 @@ class PredictionSet(_Frozen):
     version: str
     params: dict[str, ParamValue]
     predictions: tuple[SourcePrediction, ...]
+    mappings: tuple[ProposedMapping, ...] = ()
 
     @model_validator(mode="after")
     def _check(self) -> Self:
@@ -67,6 +80,15 @@ class PredictionSet(_Frozen):
         repeated = sorted({str(s) for s in sources if sources.count(s) > 1})
         if repeated:
             raise ValueError(f"sources predicted more than once: {repeated}")
+        targets = [m.target for m in self.mappings]
+        repeated = sorted({str(t) for t in targets if targets.count(t) > 1})
+        if repeated:
+            raise ValueError(f"targets proposed more than once: {repeated}")
+        chosen = {p.source: set(p.chosen) for p in self.predictions}
+        for mapping in self.mappings:
+            for source in mapping.sources:
+                if mapping.target not in chosen.get(source, set()):
+                    raise ValueError(f"{mapping.target} proposed from {source}, link not chosen")
         return self
 
     def by_source(self) -> dict[ColumnRef, SourcePrediction]:
