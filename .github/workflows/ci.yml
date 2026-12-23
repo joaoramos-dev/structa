@@ -49,7 +49,7 @@ jobs:
         run: uv run structa-datagen verify
 
   baseline:
-    name: Baseline (calibration and report reproducible)
+    name: Evaluation (calibration and reports reproducible)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -62,6 +62,14 @@ jobs:
         run: |
           uv run structa-eval calibrate
           uv run structa-eval baseline
+          git diff --exit-code -- evals
+          test -z "$(git status --porcelain -- evals)"
+      - name: Model reports rebuild from the cached answers, without a key
+        run: |
+          uv run structa-eval llm --system single --split dev --repeat 3 --offline
+          uv run structa-eval llm --system single --split test --offline
+          uv run structa-eval llm --system pipeline --split dev --repeat 2 --offline
+          uv run structa-eval llm --system pipeline --split test --offline
           git diff --exit-code -- evals
           test -z "$(git status --porcelain -- evals)"
 
