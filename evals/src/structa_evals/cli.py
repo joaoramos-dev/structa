@@ -231,7 +231,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--datasets", type=Path, default=Path("datasets"))
     parser.add_argument("--config", type=Path, default=Path("evals/configs/baseline.json"))
     parser.add_argument("--out", type=Path, default=Path("evals/reports/baseline"))
-    parser.add_argument("--system", choices=["pipeline", "single"], default="pipeline")
+    parser.add_argument("--system", choices=["pipeline", "single"], default="single")
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--provider", choices=["gemini", "ollama"], default="gemini")
     parser.add_argument("--model", default="gemini-helium")

@@ -43,7 +43,7 @@ uv run structa-eval calibrate         # calibra a linha de base, só no dev
 uv run structa-eval baseline          # relatório da linha de base (dev e teste)
 
 # Modelo: responde do cache em evals/llm/; sem --offline, chama o provedor (exige GEMINI_API_KEY e autorização)
-uv run structa-eval llm --system pipeline --split dev --offline
+uv run structa-eval llm --split dev --repeat 3 --offline   # chamada única; --system pipeline para o modo por tabela
 uv run structa-eval delivery          # linhas certas no destino, por mapeador (exige DATABASE_URL)
 uv run pytest -m ollama               # exige servidor Ollama e OLLAMA_MODEL
 

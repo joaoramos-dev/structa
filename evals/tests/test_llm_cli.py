@@ -70,7 +70,7 @@ def test_dev_freezes_the_settings_that_test_must_use(
         run("--accept-data-use", "--split", "test", "--repeat", "2")
 
     assert run("--accept-data-use", "--repeat", "3") == 0
-    report = json.loads((tmp_path / "reports/llm-pipeline/dev.json").read_text(encoding="utf-8"))
+    report = json.loads((tmp_path / "reports/llm-single/dev.json").read_text(encoding="utf-8"))
     assert len(report["repeats"]) == 3
     with pytest.raises(SystemExit, match=r"differ from the frozen dev run in .*thinking"):
         run("--accept-data-use", "--split", "test", "--thinking", "low")
