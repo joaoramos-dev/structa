@@ -19,10 +19,18 @@ class Col:
     type: ColumnType
     get: Getter
     nullable: bool = True
+    description: str | None = None
 
 
-def col(name: str, type_: ColumnType, get: Getter, *, nullable: bool = True) -> Col:
-    return Col(name, type_, get, nullable)
+def col(
+    name: str,
+    type_: ColumnType,
+    get: Getter,
+    *,
+    nullable: bool = True,
+    description: str | None = None,
+) -> Col:
+    return Col(name, type_, get, nullable, description)
 
 
 @dataclass(frozen=True)
@@ -37,7 +45,8 @@ class TableSpec:
         return Table(
             name=self.name,
             columns=tuple(
-                Column(name=c.name, type=c.type, nullable=c.nullable) for c in self.columns
+                Column(name=c.name, type=c.type, nullable=c.nullable, description=c.description)
+                for c in self.columns
             ),
             primary_key=self.primary_key,
             foreign_keys=self.foreign_keys,

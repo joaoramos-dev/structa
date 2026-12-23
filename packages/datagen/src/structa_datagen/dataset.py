@@ -10,7 +10,7 @@ from pathlib import Path
 from structa_core.consistency import check_consistency, parse_csv, to_csv
 from structa_core.gold import Category, GoldStandard, check_minimums, load_gold, validate_against
 from structa_core.schema import Schema
-from structa_core.transforms import Value
+from structa_core.transforms import MapValues, Transform, Value
 from structa_datagen.spec import PairSpec
 from structa_datagen.world import generate_world
 
@@ -134,6 +134,14 @@ def _cell(text: object) -> str:
     return str(text).replace("|", "\\|").replace("\n", " ")
 
 
+def _step(transform: Transform, split: str) -> str:
+    # The agent pairs hinge on what each code means, so the reviewer must see it.
+    if split == "agent" and isinstance(transform, MapValues):
+        codes = ", ".join(f"{code}={value}" for code, value in transform.mapping.items())
+        return f"{transform.kind}: {codes}"
+    return transform.kind
+
+
 def review_sheet(pair: PairSpec, loaded: LoadedPair) -> str:
     gold = loaded.gold
     categories = gold.source_categories()
@@ -141,7 +149,7 @@ def review_sheet(pair: PairSpec, loaded: LoadedPair) -> str:
     tags = gold.source_tags()
     by_source: dict[str, list[str]] = {}
     for mapping in gold.mappings:
-        steps = ", ".join(t.kind for t in mapping.transforms) or "identity"
+        steps = ", ".join(_step(t, pair.split) for t in mapping.transforms) or "identity"
         for source in mapping.sources:
             by_source.setdefault(str(source), []).append(f"`{mapping.target}` ({steps})")
     notes = {str(m.target): m.note for m in gold.mappings if m.note}
@@ -172,10 +180,11 @@ def review_sheet(pair: PairSpec, loaded: LoadedPair) -> str:
         target_notes = [
             notes[t.split("`")[1]] for t in targets if "`" in t and t.split("`")[1] in notes
         ]
+        document = loaded.source.table(ref.table).column(ref.column).description
         note = notes.get(str(ref)) or " ".join(target_notes)
         cells = [
             str(number),
-            f"`{ref}`",
+            f"`{ref}`" + (f"<br>{document}" if document else ""),
             " · ".join(f"`{s}`" for s in samples) or "(vazio)",
             "<br>".join(targets),
             categories[ref].value,

@@ -1,0 +1,61 @@
+PES_COD,PES_NOM,PES_MAIL,PES_DOC,PES_DT1,PES_DT2,PES_CID,PES_UF,PES_SIT,PES_CLS,PES_IDI,PES_LIM,PES_OBS,PES_USU
+1,Ayla Martins,mcasa-grande1@example.com,448.557.252-85,09/03/1996,18/05/2021,Albuquerque da Serra,RJ,1,2,2,70000,,U01
+2,Letícia Alves,amarques2@example.com,776.650.263-11,19/10/1989,25/04/2021,Dias de Siqueira,SE,1,2,1,830000,,U02
+3,Bernardo Santos,isales3@example.com,065.056.669-66,27/01/1997,20/03/2022,Pimenta Paulista,PA,1,2,1,880000,,U03
+4,Cauã Moreira,abreunoah4@example.com,794.966.075-94,16/06/1976,30/12/2021,da Mata do Norte,AP,1,2,1,520000,,U04
+5,João Felipe da Luz,beatrizmoura5@example.com,506.386.202-01,04/11/1998,25/01/2022,Lopes da Praia,RN,1,2,1,120000,,U00
+6,Ana Beatriz Borges,cardosomelissa6@example.com,360.629.182-52,14/09/1967,15/01/2023,Rios,PE,1,3,1,340000,,U01
+7,Eloá Rodrigues,afreitas7@example.com,481.165.781-03,20/02/1990,11/06/2021,Martins,AM,1,2,1,820000,,U02
+8,Fernanda Rocha,joao-vitor868@example.com,586.277.708-32,11/04/1981,07/05/2022,Cassiano dos Dourados,BA,1,2,1,630000,,U03
+9,Enzo Campos,costaravi9@example.com,883.881.714-61,04/11/1962,07/10/2020,Barros,PE,1,2,1,660000,Cliente antigo,U04
+10,Davi Luiz Alves,rporto10@example.com,432.871.753-78,18/06/1990,04/04/2021,Santos das Flores,DF,1,2,1,750000,,U00
+11,Sophia da Paz,bryannunes11@example.com,795.089.873-91,11/04/1985,20/12/2020,Oliveira,RN,1,3,1,960000,,U01
+12,Miguel Novaes,ayla0612@example.com,480.256.277-21,12/07/1968,18/02/2021,Castro de Aparecida,SE,1,3,1,900000,,U02
+13,Caleb Leão,pietramelo13@example.com,113.441.952-02,21/08/1973,10/05/2022,Gomes,PB,1,1,1,470000,,U03
+14,Pietra Melo,borgesdavi-lucas14@example.com,503.179.480-16,04/01/1955,01/02/2021,Araújo da Praia,MA,1,2,1,620000,,U04
+15,Valentina Machado,ana-clara7915@example.com,105.481.270-50,15/08/2004,28/04/2023,Porto de Rodrigues,GO,2,2,1,370000,,U00
+16,Ísis Jesus,mda-conceicao16@example.com,586.390.533-67,16/01/1958,24/12/2020,Leão,SE,1,2,1,750000,,U01
+17,Davi Luiz Camargo,nogueirajoao-lucas17@example.com,186.117.787-90,13/10/1968,27/12/2023,Araújo do Galho,AM,1,2,1,830000,,U02
+18,Noah Silveira,domleao18@example.com,584.081.523-35,05/12/1982,19/10/2022,Vieira,RO,1,2,1,60000,Cliente antigo,U03
+19,Leonardo Costela,novaesemanuelly19@example.com,152.788.412-06,08/10/1988,07/01/2021,Sousa,AM,2,2,1,250000,,U04
+20,Theo Borges,eloah4920@example.com,706.674.074-21,25/03/1961,09/10/2022,Moreira,AL,1,2,1,390000,,U00
+21,Vitor Hugo Jesus,pachecothomas21@example.com,967.617.873-00,24/11/1960,29/06/2022,Carvalho,PA,1,3,1,510000,,U01
+22,Caroline Machado,olivia1422@example.com,851.145.835-22,03/05/2001,25/01/2020,Cirino,RJ,2,2,1,720000,,U02
+23,Luiz Fernando Câmara,andrevargas23@example.com,219.698.975-46,11/07/1996,08/04/2021,Leão da Prata,AP,2,2,1,200000,,U03
+24,João Miguel Pacheco,peixotozoe24@example.com,407.222.970-92,21/09/1955,11/05/2023,Novaes,TO,2,2,1,420000,,U04
+25,Anthony Albuquerque,mda-costa25@example.com,562.914.240-29,16/03/1964,13/11/2021,Azevedo Paulista,PB,1,1,2,850000,,U00
+26,Francisco Novais,olivia0726@example.com,834.115.646-60,02/06/1960,02/01/2020,Pimenta,GO,1,1,1,750000,,U01
+27,Mateus Sá,lorena4727@example.com,482.669.218-81,07/04/1956,27/05/2021,Moraes,TO,1,2,1,300000,Cliente antigo,U02
+28,Apollo das Neves,da-costacarlos-eduardo28@example.com,371.315.423-69,04/04/1989,22/09/2022,das Neves,CE,1,2,1,260000,,U03
+29,Bryan Ferreira,ravi-lucca0029@example.com,644.270.828-40,16/09/1972,27/11/2021,Cardoso,AC,1,3,1,970000,,U04
+30,Luana Ramos,rodrigocosta30@example.com,165.786.083-38,21/08/1975,12/10/2023,Ribeiro do Campo,RJ,1,2,1,960000,,U00
+31,João Miguel Macedo,bcirino31@example.com,860.167.139-02,10/02/1987,07/03/2020,Garcia,BA,1,2,1,740000,,U01
+32,Camila Rodrigues,casa-grandeluiz-fernando32@example.com,214.529.349-32,02/03/1966,14/10/2023,Melo,MG,1,2,1,300000,,U02
+33,Laura Ribeiro,camiladuarte33@example.com,679.997.592-95,18/04/1980,15/01/2023,da Luz de Moraes,PR,1,2,1,960000,,U03
+34,Ayla das Neves,ylopes34@example.com,554.117.716-25,20/04/1982,14/07/2020,Dias de Casa Grande,RJ,1,2,1,990000,,U04
+35,Breno Cavalcante,pietrajesus35@example.com,961.566.709-98,02/07/1980,05/01/2020,Teixeira,RN,1,2,1,520000,,U00
+36,Joaquim Novaes,alveslevi36@example.com,053.088.616-25,25/08/1984,30/07/2023,Moraes das Pedras,ES,1,2,1,810000,Cliente antigo,U01
+37,Mariane Marques,teixeiramaria-sophia37@example.com,682.836.544-54,07/03/1998,19/06/2021,Costela,AP,1,2,1,420000,,U02
+38,Anna Liz da Paz,fogacadavi-lucca38@example.com,143.185.454-90,05/02/1990,16/04/2020,Abreu de Pastor,SP,1,2,1,80000,,U03
+39,Emanuella Souza,otto6639@example.com,545.144.785-39,25/07/1982,18/08/2020,Silveira,RO,1,2,1,890000,,U04
+40,Joaquim Fernandes,ana-lauracostela40@example.com,018.584.943-11,10/04/1953,05/10/2020,Aragão do Campo,PR,1,2,1,300000,,U00
+41,Maria Luísa da Luz,mmoreira41@example.com,352.173.178-25,08/04/1980,26/04/2021,Novaes,GO,1,2,1,280000,,U01
+42,Maria Julia Ramos,luiza1042@example.com,688.914.889-41,10/01/1961,30/09/2020,Siqueira,RS,1,2,1,270000,,U02
+43,João Gabriel Vasconcelos,rioslunna43@example.com,329.575.083-11,06/12/1951,21/06/2022,Nogueira,MT,2,2,1,570000,,U03
+44,Anthony Gabriel Jesus,aragaothiago44@example.com,236.335.157-63,07/12/1959,08/02/2022,Câmara Grande,SP,1,2,1,700000,,U04
+45,Enzo Alves,ribeirovitoria45@example.com,889.947.448-60,23/07/1981,24/07/2020,Campos do Sul,BA,2,1,2,940000,Cliente antigo,U00
+46,Amanda Vargas,vpeixoto46@example.com,753.768.848-64,18/05/2002,22/10/2020,Silva de Goiás,MG,1,2,1,630000,,U01
+47,Bryan Cunha,ian7647@example.com,701.789.697-10,07/02/1989,23/04/2020,Rocha,RN,2,2,1,280000,,U02
+48,Maria Júlia Monteiro,pintocaua48@example.com,403.535.084-20,10/01/1968,17/04/2021,da Rosa da Serra,MG,1,2,2,890000,,U03
+49,Gabriela Cavalcanti,giovannapimenta49@example.com,125.898.405-94,14/03/2000,22/08/2022,Costa,PB,1,2,1,760000,,U04
+50,Lívia Silva,renan4650@example.com,253.623.520-32,31/05/1969,13/01/2023,Casa Grande de Minas,PA,1,2,1,560000,,U00
+51,Ravi Silva,antonioaraujo51@example.com,146.771.649-91,08/01/1960,09/04/2021,Barros de Fonseca,ES,1,3,1,170000,,U01
+52,Lorenzo Souza,fernanda9552@example.com,837.389.034-37,19/09/1963,23/08/2020,Guerra da Prata,SC,1,3,2,390000,,U02
+53,Maria Luiza Costa,andregarcia53@example.com,162.624.232-14,27/11/1959,08/04/2023,Cavalcanti,RJ,1,2,1,720000,,U03
+54,Lucas Machado,anthony-gabriel8154@example.com,647.555.577-04,30/03/1973,26/06/2022,Costela da Serra,PE,1,2,1,480000,Cliente antigo,U04
+55,Luiz Felipe Gomes,lopestheo55@example.com,442.457.265-04,08/07/2000,27/12/2023,Rocha de Minas,MG,1,2,1,730000,,U00
+56,Rhavi Pacheco,da-motaaylla56@example.com,664.903.608-02,14/03/1960,27/09/2022,Cavalcante Verde,RR,1,3,1,190000,,U01
+57,Lunna Porto,luanfonseca57@example.com,538.989.436-74,20/09/1973,23/02/2022,Araújo das Pedras,PE,1,2,1,690000,,U02
+58,Allana Freitas,maite2858@example.com,456.430.808-42,19/08/1981,17/10/2022,Lima do Galho,AP,2,2,1,430000,,U03
+59,Raul da Cruz,piresclarice59@example.com,818.496.054-91,12/03/1964,11/03/2022,da Mata de Câmara,AM,1,2,1,970000,,U04
+60,Henrique Moreira,pireskevin60@example.com,383.887.526-50,28/03/1974,20/12/2021,Cavalcanti Paulista,AL,1,3,1,320000,,U00

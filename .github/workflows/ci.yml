@@ -125,7 +125,8 @@ jobs:
 
       - name: Generated migration scripts run on psql, and refuse to run twice
         run: |
-          for pair in dev/loja_a__plataforma_x test/loja_b__plataforma_y; do
+          for pair in dev/loja_a__plataforma_x test/loja_b__plataforma_y \
+                      agent/loja_c__plataforma_z agent/loja_d__plataforma_z; do
             out="$PWD/migration-output/$pair"
             uv run structa-migrate spec "datasets/$pair" --out "$out"
             uv run structa-migrate generate "datasets/$pair" --spec "$out/spec.yaml" --out "$out"

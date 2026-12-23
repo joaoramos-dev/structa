@@ -1,0 +1,61 @@
+member_id,full_name,email,tax_number,born_on,joined_on,city,region,active,tier,language,credit_limit
+1,João Pedro Mendes,tferreira1@example.com,250.102.832-55,1991-06-13,2020-08-10,Siqueira,PI,true,retail,pt,9600.00
+2,Ana Lívia Lopes,heitor162@example.com,117.394.195-96,1985-01-15,2021-08-24,Rezende,PR,true,retail,en,9500.00
+3,Evelyn Mendes,caleb343@example.com,570.813.791-68,1958-11-27,2023-11-26,Guerra do Amparo,MG,true,retail,pt,8100.00
+4,Carlos Eduardo Jesus,bda-cruz4@example.com,161.692.453-52,1954-09-10,2023-08-20,Pimenta das Flores,AC,true,retail,pt,5000.00
+5,Diogo Mendonça,dante165@example.com,548.523.874-27,1974-11-02,2023-04-05,Mendes de Azevedo,SP,true,retail,pt,8000.00
+6,João Guilherme Borges,melokevin6@example.com,303.195.789-09,1975-10-21,2022-01-05,Lima de Vargas,PR,true,retail,pt,5100.00
+7,Rael da Mota,theoguerra7@example.com,904.945.535-29,1999-05-29,2023-11-01,Porto,MG,true,retail,pt,6100.00
+8,Valentim Campos,barbosamaysa8@example.com,738.658.831-33,2001-04-02,2020-03-05,Azevedo,SC,true,retail,pt,5200.00
+9,Alícia das Neves,beniciocarvalho9@example.com,413.795.321-08,1963-01-03,2021-12-31,Gonçalves do Norte,SP,true,retail,pt,3800.00
+10,Eloá Pastor,rcamargo10@example.com,735.641.753-77,1961-11-10,2022-12-13,Brito,RO,true,retail,en,8000.00
+11,Clara Lopes,stephanyporto11@example.com,305.460.180-33,1982-08-04,2023-05-03,Dias,PE,true,retail,pt,800.00
+12,Liam Oliveira,yasminda-cruz12@example.com,162.661.240-41,1980-07-01,2020-12-06,Freitas,PR,true,retail,pt,3800.00
+13,João Gabriel Melo,alicecasa-grande13@example.com,450.191.133-60,1983-01-02,2022-05-11,Novais Alegre,SP,true,retail,pt,5000.00
+14,Bryan Vieira,zpires14@example.com,347.093.597-17,1978-02-09,2023-06-06,Porto,PE,true,retail,pt,2500.00
+15,João da Mota,mariane3815@example.com,050.903.258-39,1961-03-27,2021-01-28,Albuquerque,PE,true,vip,pt,5500.00
+16,José Miguel Pastor,yfernandes16@example.com,735.225.352-19,1954-05-28,2020-09-29,Moreira,AM,true,retail,pt,8400.00
+17,Eduarda da Rosa,camilamoura17@example.com,790.051.147-46,1986-07-29,2022-12-06,Montenegro,SP,true,retail,pt,7600.00
+18,Asafe Monteiro,ana-liviamontenegro18@example.com,054.823.038-29,1993-06-21,2020-03-04,Novaes,AL,true,wholesale,pt,5300.00
+19,Julia da Rocha,esther6319@example.com,993.551.814-00,1979-02-12,2022-11-15,Moraes,PI,true,retail,pt,6400.00
+20,Anthony Dias,joao-guilhermecastro20@example.com,036.503.787-79,1982-12-11,2023-03-16,Pimenta,AL,true,retail,en,5200.00
+21,Otávio Freitas,enricocaldeira21@example.com,664.757.766-10,1969-05-04,2023-03-05,da Cunha,PE,true,retail,pt,5300.00
+22,Laura Castro,rebeca4222@example.com,365.704.929-00,1988-06-14,2023-01-23,da Mata,RN,true,vip,pt,5400.00
+23,Caleb Ferreira,maria-fernanda7423@example.com,616.530.093-65,1959-05-26,2020-06-10,Moreira,AC,true,retail,pt,6700.00
+24,Caio Ramos,oaragao24@example.com,255.461.634-53,1980-01-01,2023-09-07,Pinto,BA,true,retail,pt,3600.00
+25,Lunna Sales,ada-paz25@example.com,190.287.449-83,1975-03-05,2023-04-12,Sousa da Praia,GO,false,retail,pt,4100.00
+26,Francisco Camargo,levicamargo26@example.com,272.117.046-59,2003-05-06,2021-08-21,Vasconcelos,AM,false,retail,pt,6700.00
+27,Apollo Novais,odas-neves27@example.com,285.083.177-86,2001-04-08,2020-06-29,Pires da Serra,SC,true,retail,pt,8200.00
+28,Marcela da Rocha,qporto28@example.com,056.403.161-52,1974-03-27,2022-10-17,Macedo de Cardoso,CE,false,retail,pt,5700.00
+29,Igor Caldeira,ana-luizapastor29@example.com,678.148.643-80,1997-04-11,2022-10-13,Peixoto da Prata,SE,false,retail,pt,3200.00
+30,Gustavo Cirino,emilly7430@example.com,309.624.787-09,1994-05-05,2023-08-27,Correia do Amparo,PA,true,retail,pt,4600.00
+31,Yan Rodrigues,sabenicio31@example.com,235.408.931-72,1975-04-14,2020-07-30,Vargas,AL,true,vip,pt,9700.00
+32,Fernanda Campos,da-cunhajose32@example.com,470.931.426-80,1955-07-24,2021-09-10,Silveira da Praia,MS,true,retail,pt,3700.00
+33,Vitória Mendes,mathiasrocha33@example.com,659.572.148-17,1979-09-30,2020-07-17,Nogueira,AM,true,retail,pt,5300.00
+34,José Pedro Campos,antonellavasconcelos34@example.com,255.305.889-64,2002-12-03,2022-04-03,Lopes Paulista,MG,true,wholesale,en,8100.00
+35,Gustavo Henrique Monteiro,bjesus35@example.com,470.097.962-38,1961-10-02,2021-02-24,Moraes de Borges,DF,true,retail,pt,8800.00
+36,Juliana da Mata,castromariana36@example.com,405.993.268-08,1998-09-11,2022-01-28,Montenegro de Sales,TO,true,retail,en,4800.00
+37,Brayan Teixeira,thiagomontenegro37@example.com,319.619.002-11,1978-05-24,2021-05-25,Vargas,MT,false,retail,pt,7000.00
+38,Fernando Caldeira,ucasa-grande38@example.com,422.845.167-50,1993-07-26,2021-10-27,Caldeira de Gonçalves,SC,true,retail,pt,8400.00
+39,Luara Abreu,joana6439@example.com,523.090.966-87,1961-08-24,2023-01-17,da Mata,PE,false,retail,pt,800.00
+40,Miguel Vargas,jadealmeida40@example.com,051.799.524-76,1998-03-15,2022-12-01,Mendonça do Amparo,SE,false,retail,pt,3700.00
+41,Rafael Azevedo,kcostela41@example.com,208.921.343-48,1980-08-29,2023-03-29,da Luz de Azevedo,RJ,true,retail,pt,8500.00
+42,Ana Cecília Castro,barrosvalentim42@example.com,193.009.677-11,2002-03-21,2021-08-15,Sousa,RS,false,wholesale,pt,4100.00
+43,Marcelo Nascimento,aragaorafaela43@example.com,817.689.944-55,1969-09-11,2022-04-23,Jesus do Campo,SC,true,retail,pt,4600.00
+44,Stella Porto,joaquim1344@example.com,590.527.133-08,1969-05-08,2020-11-06,Ribeiro,RN,true,wholesale,en,4400.00
+45,Pedro Henrique Moraes,tguerra45@example.com,328.844.265-58,1982-01-11,2020-07-07,Farias de Montenegro,ES,true,retail,pt,8900.00
+46,Vinicius Brito,xcamargo46@example.com,950.101.510-65,1980-11-27,2020-01-27,Abreu de Cardoso,MA,true,retail,pt,5400.00
+47,Evelyn da Cunha,yago0547@example.com,634.210.289-90,1965-01-30,2023-04-12,Moraes,MT,true,wholesale,pt,6000.00
+48,Isabella Vargas,guerracaroline48@example.com,981.465.174-55,2000-01-05,2022-11-05,Santos da Mata,CE,true,retail,pt,9600.00
+49,Nina Alves,vitor-hugosousa49@example.com,435.248.715-50,1990-02-05,2020-01-19,Lima,PI,true,retail,pt,9000.00
+50,Luiz Miguel Pereira,daniela0050@example.com,680.052.763-70,1956-12-06,2020-02-08,Lopes Alegre,PE,false,retail,pt,5100.00
+51,Sabrina da Paz,vbarbosa51@example.com,702.895.260-60,1956-03-31,2020-11-16,Teixeira da Mata,PA,true,retail,pt,7300.00
+52,Murilo Nogueira,luan3152@example.com,969.089.446-38,1956-05-25,2021-03-30,Sá,BA,true,retail,pt,9900.00
+53,Julia Rezende,nfarias53@example.com,838.785.254-60,1956-11-06,2020-01-15,Pimenta,PR,true,retail,pt,6800.00
+54,Liz Teixeira,paulomendonca54@example.com,771.576.375-61,1999-08-27,2021-06-12,Novais do Galho,SC,true,retail,pt,5400.00
+55,Davi Albuquerque,danielcostela55@example.com,895.204.663-39,1960-03-31,2022-11-17,Correia do Norte,PB,true,retail,pt,600.00
+56,Marina Dias,calebfreitas56@example.com,797.926.943-82,1960-02-09,2023-07-31,Alves de Cavalcanti,PE,false,retail,pt,1600.00
+57,Henry Pereira,limaclara57@example.com,521.484.948-64,2000-04-01,2020-10-04,Fernandes das Flores,GO,true,wholesale,pt,4000.00
+58,Ana Lívia Barbosa,benjamin0858@example.com,911.265.870-79,1979-05-20,2023-01-01,Mendes Grande,AL,true,retail,pt,8800.00
+59,Daniel Vargas,ycassiano59@example.com,565.056.504-07,1995-12-15,2020-07-29,Sousa dos Dourados,AC,true,retail,pt,9300.00
+60,Isis Camargo,rodriguesigor60@example.com,129.307.205-22,1992-07-17,2021-12-17,Lima do Norte,MG,true,retail,pt,7500.00

@@ -37,6 +37,8 @@ from structa_llm.cache import ResponseCache
 from structa_llm.client import CallSettings, MappingClient, ProviderError, RawResult, Sender
 from structa_llm.providers import GEMINI_NOTICE, gemini_sender, ollama_sender
 
+# The agent pairs answer other questions and have reports of their own.
+MAPPER_PAIRS = tuple(spec for spec in PAIRS if spec.split in {"dev", "test"})
 LLM_ROOT = Path("evals/llm")
 
 
@@ -140,7 +142,7 @@ def _llm(args: argparse.Namespace, calibration: Calibration) -> int:
     out: Path = args.reports / f"llm-{system}"
     accept = _frozen_threshold(config, frozen) if split == "test" else None
 
-    pairs = [spec for spec in PAIRS if spec.split == split]
+    pairs = [spec for spec in MAPPER_PAIRS if spec.split == split]
     if len(pairs) != 1:
         raise SystemExit(f"expected one pair in split {split}, found {len(pairs)}")
     loaded = load_pair(args.datasets, pairs[0])
@@ -214,7 +216,7 @@ def _delivery(args: argparse.Namespace) -> int:
     with psycopg.connect(dsn, connect_timeout=5, autocommit=True) as connection:
         reports = [
             delivery_report(connection, load_pair(args.datasets, spec), args.reports)
-            for spec in PAIRS
+            for spec in MAPPER_PAIRS
         ]
     out: Path = args.reports / "delivery"
     for report in reports:
@@ -258,7 +260,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "calibrate":
         dev = []
-        for spec in PAIRS:
+        for spec in MAPPER_PAIRS:
             if spec.split != "dev":
                 continue  # The test split is never loaded for calibration.
             loaded = load_pair(root, spec)
@@ -279,7 +281,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     out: Path = args.out
     reports: list[Report] = []
-    for spec in PAIRS:
+    for spec in MAPPER_PAIRS:
         started = time.perf_counter()
         loaded = load_pair(root, spec)
         predictions = predict(

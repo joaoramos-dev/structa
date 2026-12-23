@@ -8,6 +8,8 @@ Todos os dados aqui são **sintéticos**, gerados por código neste repositório
 |---|---|---|---|---|
 | `dev/` | `loja_a__plataforma_x` | 101 | 78 | Desenvolvimento: ajustar prompts, limiares e memória |
 | `test/` | `loja_b__plataforma_y` | 94 | 81 | Teste: medir. **Nunca** ajustar contra ele |
+| `agent/` | `loja_c__plataforma_z` | 63 | 55 | Fase 4: ensinar correções ao agente |
+| `agent/` | `loja_d__plataforma_z` | 63 | 55 | Fase 4: medir se a memória dessas correções ajuda ou atrapalha |
 
 Cada par tem:
 
@@ -38,6 +40,15 @@ Tabelas que representam a mesma coleção de entidades têm as mesmas linhas na 
 | Iscas | `BILL_ADDR_TXT`, `EST_DLVR_DT`, `CUST_NM_UPPR` | `NR_NF`, `DT_PREV_ENTREGA`, `NM_MAE`, `DS_OBS` |
 
 O conjunto de teste é mais difícil que o de desenvolvimento (28 contra 14 colunas difíceis) e usa outra língua nos nomes. Isso mede generalização, mas significa que os números de desenvolvimento não preveem os de teste. Os relatórios mostram os dois separadamente.
+
+## Os pares do agente
+
+`loja_c` e `loja_d` são duas instalações de um mesmo sistema fictício, com nomes de tabelas e colunas diferentes e o mesmo destino. Os nomes e códigos são opacos de propósito: nada em `PES_DT1` diz que é a data de nascimento, nem em `VDA_SIT` que `50` é "enviado". Só quem conhece o sistema sabe.
+
+- **`shared`**: 21 vínculos seguem a mesma convenção nas duas lojas. A correção feita na primeira deveria ajudar na segunda.
+- **`swapped`**: 5 listas de códigos têm os mesmos códigos com outro significado na `loja_d`. Lá o esquema documenta o significado (`1 = inativo, 2 = ativo`). Repetir a correção antiga é um erro que a medição conta à parte.
+
+Estes pares foram desenhados para que a memória tenha o que ensinar. Eles mostram se o mecanismo funciona, não quanto ele renderia em um sistema real.
 
 ## Mínimos do conjunto de teste
 

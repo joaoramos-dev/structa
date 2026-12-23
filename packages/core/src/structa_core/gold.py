@@ -48,6 +48,7 @@ class Category(StrEnum):
 class DatasetSplit(StrEnum):
     DEV = "dev"
     TEST = "test"
+    AGENT = "agent"  # correction memory and review loop, measured apart (ADR 0007)
 
 
 class _Frozen(BaseModel):

@@ -1,0 +1,466 @@
+{
+  "system": "loja_d",
+  "tables": [
+    {
+      "name": "PESSOA",
+      "columns": [
+        {
+          "name": "COD_PES",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "NOME_PES",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "MAIL_PES",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CGC_PES",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DT1_PES",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DT2_PES",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CID_PES",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "UF_PES",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SIT_PES",
+          "type": "text",
+          "nullable": true,
+          "description": "1 = inativo, 2 = ativo"
+        },
+        {
+          "name": "CLASSE_PES",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "IDIOMA_PES",
+          "type": "text",
+          "nullable": true,
+          "description": "1 = inglês, 2 = português"
+        },
+        {
+          "name": "LIMITE_PES",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "OBS_PES",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "USU_PES",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "COD_PES"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "PRODUTO",
+      "columns": [
+        {
+          "name": "COD_PRD",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "REF_PRD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NOME_PRD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "GRUPO_PRD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL1_PRD",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL2_PRD",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PESO_PRD",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SIT_PRD",
+          "type": "text",
+          "nullable": true,
+          "description": "1 = inativo, 2 = ativo"
+        },
+        {
+          "name": "QTDE_PRD",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "FOR_PRD",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NCM_PRD",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "COD_PRD"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "VENDA",
+      "columns": [
+        {
+          "name": "NUM_VEN",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "PES_VEN",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DATA_HORA_VEN",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SIT_VEN",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "CANAL_VEN",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL1_VEN",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL2_VEN",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL3_VEN",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL4_VEN",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "MOTIVO_VEN",
+          "type": "text",
+          "nullable": true,
+          "description": "1 = desistência do cliente, 2 = fraude, 3 = falta de estoque"
+        },
+        {
+          "name": "CUP_VEN",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NF_VEN",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VEND_VEN",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "NUM_VEN"
+      ],
+      "foreign_keys": [
+        {
+          "column": "PES_VEN",
+          "ref_table": "PESSOA",
+          "ref_column": "COD_PES"
+        }
+      ]
+    },
+    {
+      "name": "VENDA_ITEM",
+      "columns": [
+        {
+          "name": "COD_VIT",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "VEN_VIT",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SEQ_VIT",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PRD_VIT",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "QTDE_VIT",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VL_UNIT_VIT",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VLT_VIT",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DEP_VIT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "COD_VIT"
+      ],
+      "foreign_keys": [
+        {
+          "column": "VEN_VIT",
+          "ref_table": "VENDA",
+          "ref_column": "NUM_VEN"
+        },
+        {
+          "column": "PRD_VIT",
+          "ref_table": "PRODUTO",
+          "ref_column": "COD_PRD"
+        }
+      ]
+    },
+    {
+      "name": "REMESSA",
+      "columns": [
+        {
+          "name": "COD_REM",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "VEN_REM",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "TRANSP_REM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SERVICO_REM",
+          "type": "text",
+          "nullable": true,
+          "description": "1 = expresso, 2 = normal"
+        },
+        {
+          "name": "RASTRO_REM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DT1_REM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DT2_REM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DT3_REM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "COD_REM"
+      ],
+      "foreign_keys": [
+        {
+          "column": "VEN_REM",
+          "ref_table": "VENDA",
+          "ref_column": "NUM_VEN"
+        }
+      ]
+    },
+    {
+      "name": "RECEBIMENTO",
+      "columns": [
+        {
+          "name": "COD_RCB",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "VEN_RCB",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "FORMA_RCB",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PAR_RCB",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VLR_RCB",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "DAT_RCB",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "SIT_RCB",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "AUT_RCB",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "NSU_RCB",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "COD_RCB"
+      ],
+      "foreign_keys": [
+        {
+          "column": "VEN_RCB",
+          "ref_table": "VENDA",
+          "ref_column": "NUM_VEN"
+        }
+      ]
+    }
+  ]
+}
