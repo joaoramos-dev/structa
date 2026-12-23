@@ -4,6 +4,7 @@ version = "0.0.0"
 description = "Workspace root for Structa (not published)."
 requires-python = ">=3.13,<3.14"
 dependencies = [
+    "structa-agent",
     "structa-api",
     "structa-core",
     "structa-datagen",
@@ -16,6 +17,7 @@ dependencies = [
 package = false
 
 [tool.uv.sources]
+structa-agent = { workspace = true }
 structa-api = { workspace = true }
 structa-core = { workspace = true }
 structa-datagen = { workspace = true }
@@ -27,6 +29,7 @@ structa-migrate = { workspace = true }
 members = [
     "apps/api",
     "evals",
+    "packages/agent",
     "packages/core",
     "packages/datagen",
     "packages/llm",
@@ -53,6 +56,7 @@ select = ["E", "W", "F", "I", "B", "UP", "SIM", "N", "S", "RUF", "PTH", "C4"]
 
 [tool.ruff.lint.isort]
 known-first-party = [
+    "structa_agent",
     "structa_api",
     "structa_core",
     "structa_datagen",
@@ -75,6 +79,8 @@ strict = true
 files = [
     "apps/api/src",
     "apps/api/tests",
+    "packages/agent/src",
+    "packages/agent/tests",
     "packages/core/src",
     "packages/core/tests",
     "packages/datagen/src",
@@ -92,11 +98,14 @@ plugins = ["pydantic.mypy"]
 testpaths = [
     "apps/api/tests",
     "evals/tests",
+    "packages/agent/tests",
     "packages/core/tests",
     "packages/datagen/tests",
     "packages/llm/tests",
     "packages/migrate/tests",
 ]
+# The scripted model of the agent tests, which also runs as a program.
+pythonpath = ["packages/agent/tests"]
 addopts = ["--import-mode=importlib", "--strict-markers", "-m", "not integration and not ollama"]
 markers = [
     "integration: needs a running PostgreSQL with pgvector (DATABASE_URL)",
@@ -105,6 +114,7 @@ markers = [
 
 [tool.importlinter]
 root_packages = [
+    "structa_agent",
     "structa_core",
     "structa_api",
     "structa_datagen",
@@ -119,6 +129,8 @@ name = "Core stays pure: no API, web framework, database driver or LLM client"
 type = "forbidden"
 source_modules = ["structa_core"]
 forbidden_modules = [
+    "structa_agent",
+    "langgraph",
     "structa_api",
     "structa_datagen",
     "structa_evals",
@@ -145,6 +157,7 @@ name = "The migration runner needs no dataset generator, evaluation or API"
 type = "forbidden"
 source_modules = ["structa_migrate"]
 forbidden_modules = [
+    "structa_agent",
     "structa_api",
     "structa_datagen",
     "structa_evals",
@@ -158,9 +171,16 @@ name = "Model providers know nothing about datasets, evaluation or databases"
 type = "forbidden"
 source_modules = ["structa_llm"]
 forbidden_modules = [
+    "structa_agent",
     "structa_api",
     "structa_datagen",
     "structa_evals",
     "structa_migrate",
     "psycopg",
 ]
+
+[[tool.importlinter.contracts]]
+name = "The agent runs on real folders: no dataset generator, evaluation or API"
+type = "forbidden"
+source_modules = ["structa_agent"]
+forbidden_modules = ["structa_api", "structa_datagen", "structa_evals", "faker", "fastapi"]
