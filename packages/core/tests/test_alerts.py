@@ -20,6 +20,15 @@ TARGET = Schema(
 IN_USE = {
     "sales": [{"status": s, "name": f"Person {i}"} for i, s in enumerate(["paid", "sent"] * 5)]
 }
+SCHEMA = Schema(
+    system="old",
+    tables=(
+        Table(
+            name=SOURCE,
+            columns=tuple(Column(name=n, type=ColumnType.TEXT) for n in ("ST", "NM", "NIL")),
+        ),
+    ),
+)
 ROWS = {
     SOURCE: [{"ST": c, "NM": f"Someone {i}", "NIL": None} for i, c in enumerate(["1", "2"] * 5)]
 }
@@ -32,7 +41,7 @@ def mapping(target: ColumnRef, column: str, *steps: Transform) -> ProposedMappin
 
 def check(*mappings: ProposedMapping) -> dict[tuple[str, str], tuple[int, tuple[str, ...]]]:
     filled = {m.target for m in mappings}
-    alerts = check_mappings(mappings, filled, ROWS, TARGET, IN_USE)
+    alerts = check_mappings(mappings, filled, SCHEMA, ROWS, TARGET, IN_USE)
     return {(str(a.target), a.code.value): (a.count, a.values) for a in alerts}
 
 
@@ -76,6 +85,6 @@ def test_empty_and_missing_columns_are_reported() -> None:
 def test_a_target_column_empty_today_is_not_a_problem() -> None:
     unused = {"sales": [{"status": None, "name": "x"}] * 4}
     alerts = check_mappings(
-        [mapping(STATUS, "NIL"), GOOD_NAME], {STATUS, NAME}, ROWS, TARGET, unused
+        [mapping(STATUS, "NIL"), GOOD_NAME], {STATUS, NAME}, SCHEMA, ROWS, TARGET, unused
     )
     assert [a for a in alerts if a.code is AlertCode.EMPTY_COLUMN] == []

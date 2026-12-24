@@ -18,6 +18,7 @@ from pydantic import (
 )
 
 from structa_core.schema import ColumnRef, Identifier, Schema
+from structa_core.text import load_yaml
 from structa_core.transforms import Concat, Default, Identity, Transform
 
 
@@ -185,7 +186,7 @@ def _prune(value: Any) -> Any:
 
 
 def load_gold(text: str) -> GoldStandard:
-    return GoldStandard.model_validate(yaml.safe_load(text))
+    return GoldStandard.model_validate(load_yaml(text))
 
 
 def validate_against(gold: GoldStandard, source: Schema, target: Schema) -> list[str]:

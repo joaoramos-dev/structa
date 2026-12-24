@@ -252,7 +252,14 @@ def plant(gold: GoldStandard) -> tuple[ProposedMapping, ...]:
 
 def _alerts(loaded: LoadedPair, mappings: Sequence[ProposedMapping]) -> tuple[Alert, ...]:
     filled = {m.target for m in mappings} | {d.target for d in loaded.gold.target_defaults}
-    return check_mappings(mappings, filled, loaded.source_rows, loaded.target, loaded.target_rows)
+    return check_mappings(
+        mappings,
+        filled,
+        loaded.source,
+        loaded.source_rows,
+        loaded.target,
+        loaded.target_rows,
+    )
 
 
 def repair(client: MappingClient, loaded: LoadedPair) -> dict[str, Any]:

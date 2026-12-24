@@ -40,7 +40,7 @@ from structa_core.etl_sql import RejectCode, generate, render_script
 from structa_core.interpret import check_against_samples
 from structa_core.memory import Recalled, recall, remember
 from structa_core.prediction import ProposedMapping
-from structa_core.prompt import build_request
+from structa_core.prompt import MappingRequest, build_request
 from structa_core.schema import ColumnRef
 from structa_llm.client import MappingClient
 from structa_llm.mapper import MapperAnswer, ask_mapping
@@ -119,7 +119,14 @@ def _assembly(state: AgentState, inputs: Inputs) -> Assembly:
 def _check(state: AgentState, inputs: Inputs) -> tuple[Alert, ...]:
     mappings = parse_mappings(state["mappings"])
     filled = {m.target for m in mappings} | set(constants_of(state["constants"], inputs.target))
-    return check_mappings(mappings, filled, inputs.source_rows, inputs.target, inputs.target_rows)
+    return check_mappings(
+        mappings,
+        filled,
+        inputs.source,
+        inputs.source_rows,
+        inputs.target,
+        inputs.target_rows,
+    )
 
 
 def _digest(state: AgentState) -> str:
@@ -135,17 +142,20 @@ def recall_for(tools_memory: MemoryStore, inputs: Inputs) -> tuple[Recalled, ...
     return recall(tools_memory.entries(), inputs.source, inputs.source_rows, inputs.target)
 
 
-def propose_mappings(
-    client: MappingClient, inputs: Inputs, recalled: Sequence[Recalled], label: str
-) -> tuple[tuple[ProposedMapping, ...], MapperAnswer, tuple[str, ...]]:
-    """One call with every table, the mode ADR 0006 measured as best."""
-    request = build_request(
+def proposal_request(inputs: Inputs) -> MappingRequest:
+    """Every table in one call, the mode ADR 0006 measured as best."""
+    return build_request(
         [(t, inputs.source_rows[t.name]) for t in inputs.source.tables],
         tuple(inputs.target.column_refs()),
         inputs.target,
         inputs.target_rows,
     )
-    answer = ask_mapping(client, request, label, recalled=recalled)
+
+
+def propose_mappings(
+    client: MappingClient, inputs: Inputs, recalled: Sequence[Recalled], label: str
+) -> tuple[tuple[ProposedMapping, ...], MapperAnswer, tuple[str, ...]]:
+    answer = ask_mapping(client, proposal_request(inputs), label, recalled=recalled)
     checked, issues = check_against_samples(answer.mappings, inputs.source_rows, inputs.target)
     return checked, answer, (*answer.issues, *issues)
 

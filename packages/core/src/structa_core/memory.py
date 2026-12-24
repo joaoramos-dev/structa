@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from structa_core.baseline import name_similarity, tokenize
 from structa_core.gold import Ref
 from structa_core.prediction import ProposedMapping
-from structa_core.profile import MAX_CODE_LENGTH, MAX_CODES, profile_column
+from structa_core.profile import MAX_CODES, is_code, profile_column
 from structa_core.prompt import Rows
 from structa_core.schema import ColumnRef, ColumnType, Identifier, Schema
 from structa_core.transforms import Concat, Default, MapValues, Split, Transform
@@ -56,9 +56,18 @@ class MemoryEntry(_Frozen):
         return hashlib.sha256(json.dumps(identity).encode()).hexdigest()[:16]
 
 
-def _codes(rows: Rows, column: str) -> tuple[str, ...]:
-    profile = profile_column([row.get(column) for row in rows], ColumnType.TEXT)
-    return profile.samples if profile.categorical else ()
+def _remembered(
+    source: Schema, source_rows: Mapping[str, Rows], ref: ColumnRef
+) -> RememberedColumn:
+    column = source.column(ref)
+    values = [row.get(ref.column) for row in source_rows.get(ref.table, [])]
+    profile = profile_column(values, column.type, sensitive=column.sensitive)
+    return RememberedColumn(
+        table=ref.table,
+        name=ref.column,
+        type=column.type,
+        codes=profile.samples if profile.categorical else (),
+    )
 
 
 def _carries_text(transforms: Sequence[Transform], has_codes: bool) -> bool:
@@ -70,7 +79,7 @@ def _carries_text(transforms: Sequence[Transform], has_codes: bool) -> bool:
         if isinstance(step, MapValues) and (
             not has_codes
             or len(step.mapping) > MAX_CODES
-            or any(len(code) > MAX_CODE_LENGTH for code in step.mapping)
+            or not all(is_code(code) for code in step.mapping)
             or any(len(value) > MAX_TARGET_VALUE_LENGTH for value in step.mapping.values())
         ):
             return True
@@ -86,15 +95,7 @@ def remember(
     corrected: bool,
 ) -> MemoryEntry | None:
     """The entry for an approved mapping, or None when it would carry free text."""
-    columns = tuple(
-        RememberedColumn(
-            table=ref.table,
-            name=ref.column,
-            type=source.column(ref).type,
-            codes=_codes(source_rows.get(ref.table, []), ref.column),
-        )
-        for ref in mapping.sources
-    )
+    columns = tuple(_remembered(source, source_rows, ref) for ref in mapping.sources)
     if _carries_text(mapping.transforms, has_codes=all(c.codes for c in columns)):
         return None
     return MemoryEntry(
@@ -106,6 +107,13 @@ def remember(
         transforms=mapping.transforms,
         corrected=corrected,
     )
+
+
+def _may_be_shown(entry: MemoryEntry) -> bool:
+    """Entries saved before ADR 0009 may hold values that are no longer taken for codes."""
+    has_codes = all(s.codes for s in entry.sources)
+    codes = [code for s in entry.sources for code in s.codes]
+    return all(is_code(c) for c in codes) and not _carries_text(entry.transforms, has_codes)
 
 
 def _similarity(column: RememberedColumn, other: RememberedColumn) -> float:
@@ -137,18 +145,15 @@ def recall(
         (
             e
             for e in entries
-            if e.target_system == target.system and known.get(e.target) is e.target_type
+            if e.target_system == target.system
+            and known.get(e.target) is e.target_type
+            and _may_be_shown(e)
         ),
         key=lambda e: e.key(),
     )
     found: dict[str, tuple[MemoryEntry, list[ColumnRef]]] = {}
     for ref in source.column_refs():
-        column = RememberedColumn(
-            table=ref.table,
-            name=ref.column,
-            type=source.column(ref).type,
-            codes=_codes(source_rows.get(ref.table, []), ref.column),
-        )
+        column = _remembered(source, source_rows, ref)
         scored = [(max(_similarity(column, s) for s in e.sources), e) for e in usable]
         ranked = sorted(
             ((score, e) for score, e in scored if score >= RECALL_MINIMUM),
