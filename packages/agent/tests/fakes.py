@@ -132,9 +132,9 @@ class ScriptedModel:
 
 @contextmanager
 def session(dsn: str, thread: str, model: Sender, root: Path) -> Iterator[Session]:
-    with open_connection(dsn) as connection:
+    with open_connection(dsn) as connection, open_connection(dsn) as memory:
         client = make_client(model, CallSettings(), root, run_cap=5, phase_cap=5)
-        tools = Tools(client, MemoryStore(connection), lambda: psycopg.connect(dsn))
+        tools = Tools(client, MemoryStore(memory), lambda: psycopg.connect(dsn))
         yield Session(connection, tools, thread)
 
 

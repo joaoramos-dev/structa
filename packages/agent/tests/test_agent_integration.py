@@ -12,7 +12,8 @@ import psycopg
 import pytest
 from fakes import BUYER, EXCHANGED, ID, PARTIAL, RIGHT, Link, ScriptedModel, codes, review_of
 
-from structa_agent.cli import main
+from structa_agent.cli import main, make_client
+from structa_agent.graph import Tools
 from structa_agent.session import Session, SessionError
 from structa_agent.store import BusyError, MemoryStore, only_one, open_connection
 from structa_llm.client import CallSettings, ProviderError
@@ -265,6 +266,14 @@ def test_two_processes_cannot_work_on_one_thread(lab: Lab) -> None:
             running.resume(review_of(state))
         with pytest.raises(SessionError, match="already exists"):
             lab.start(running)
+
+
+def test_the_memory_never_shares_the_connection_checkpoints_are_written_on(lab: Lab) -> None:
+    client = make_client(ScriptedModel(), CallSettings(), lab.root, run_cap=0, phase_cap=0)
+    with open_connection(DSN) as shared:
+        tools = Tools(client, MemoryStore(shared), lambda: psycopg.connect(DSN))
+        with pytest.raises(ValueError, match="connection of its own"):
+            Session(shared, tools, lab.thread())
 
 
 def test_the_checkpoint_holds_no_row_of_data(lab: Lab) -> None:
