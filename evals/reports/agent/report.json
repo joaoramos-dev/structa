@@ -1,0 +1,469 @@
+{
+  "settings": {
+    "teach": "loja_c__plataforma_z",
+    "measure": "loja_d__plataforma_z",
+    "provider": "gemini",
+    "model": "gemini-helium",
+    "thinking": "medium",
+    "repeats": 3,
+    "prompt_version": "2",
+    "agent_prompt_version": "1",
+    "prompts_sha256": "537b54f694e2b2d84d75788ac014dda04f9fea8682763ca56b1cdd903047d735",
+    "recall_per_column": 3,
+    "recall_minimum": 0.5,
+    "codes_weight": 0.3,
+    "max_corrections": 2,
+    "planted_sha256": "eaaad08b7670ea5025ac43f54951a43403ed1fd3d7074473a6260d4aa083ed02"
+  },
+  "mappings": 54,
+  "teach": {
+    "decision": {
+      "hits": 61,
+      "total": 63
+    },
+    "wrong": {
+      "shared": [
+        "goods.category",
+        "members.tier",
+        "parcels.carrier",
+        "parcels.shipped_on",
+        "receipts.method",
+        "receipts.status",
+        "sales.channel",
+        "sales.status"
+      ],
+      "swapped": [
+        "sales.cancel_reason"
+      ],
+      "other": []
+    },
+    "invented": [],
+    "recalled": 0,
+    "issues": 0,
+    "cost": {
+      "llm_calls": 1,
+      "usd": 0.089346,
+      "input_tokens": 8794,
+      "output_tokens": 10154,
+      "latency_s": 70.39
+    },
+    "remembered": 54,
+    "corrected": 9
+  },
+  "recall": {
+    "runs": {
+      "without": [
+        {
+          "decision": {
+            "hits": 63,
+            "total": 63
+          },
+          "wrong": {
+            "shared": [
+              "goods.category",
+              "members.tier",
+              "parcels.carrier",
+              "receipts.method",
+              "receipts.status",
+              "sales.channel",
+              "sales.status"
+            ],
+            "swapped": [],
+            "other": []
+          },
+          "invented": [],
+          "recalled": 0,
+          "issues": 0,
+          "cost": {
+            "llm_calls": 1,
+            "usd": 0.096355,
+            "input_tokens": 8762,
+            "output_tokens": 11095,
+            "latency_s": 151.849
+          }
+        },
+        {
+          "decision": {
+            "hits": 61,
+            "total": 63
+          },
+          "wrong": {
+            "shared": [
+              "goods.category",
+              "members.tier",
+              "parcels.carrier",
+              "parcels.shipped_on",
+              "receipts.method",
+              "receipts.status",
+              "sales.channel",
+              "sales.status"
+            ],
+            "swapped": [],
+            "other": []
+          },
+          "invented": [],
+          "recalled": 0,
+          "issues": 0,
+          "cost": {
+            "llm_calls": 1,
+            "usd": 0.093701,
+            "input_tokens": 8762,
+            "output_tokens": 10741,
+            "latency_s": 44.162
+          }
+        },
+        {
+          "decision": {
+            "hits": 61,
+            "total": 63
+          },
+          "wrong": {
+            "shared": [
+              "goods.category",
+              "members.tier",
+              "parcels.carrier",
+              "parcels.shipped_on",
+              "receipts.method",
+              "receipts.status",
+              "sales.channel",
+              "sales.status"
+            ],
+            "swapped": [],
+            "other": []
+          },
+          "invented": [],
+          "recalled": 0,
+          "issues": 0,
+          "cost": {
+            "llm_calls": 1,
+            "usd": 0.127323,
+            "input_tokens": 8762,
+            "output_tokens": 15224,
+            "latency_s": 121.307
+          }
+        }
+      ],
+      "with": [
+        {
+          "decision": {
+            "hits": 63,
+            "total": 63
+          },
+          "wrong": {
+            "shared": [],
+            "swapped": [],
+            "other": []
+          },
+          "invented": [],
+          "recalled": 54,
+          "issues": 0,
+          "cost": {
+            "llm_calls": 1,
+            "usd": 0.080871,
+            "input_tokens": 12104,
+            "output_tokens": 8362,
+            "latency_s": 134.745
+          }
+        },
+        {
+          "decision": {
+            "hits": 63,
+            "total": 63
+          },
+          "wrong": {
+            "shared": [],
+            "swapped": [],
+            "other": []
+          },
+          "invented": [],
+          "recalled": 54,
+          "issues": 0,
+          "cost": {
+            "llm_calls": 1,
+            "usd": 0.108883,
+            "input_tokens": 12104,
+            "output_tokens": 12097,
+            "latency_s": 162.312
+          }
+        },
+        {
+          "decision": {
+            "hits": 63,
+            "total": 63
+          },
+          "wrong": {
+            "shared": [],
+            "swapped": [],
+            "other": []
+          },
+          "invented": [],
+          "recalled": 54,
+          "issues": 0,
+          "cost": {
+            "llm_calls": 1,
+            "usd": 0.086496,
+            "input_tokens": 12104,
+            "output_tokens": 9112,
+            "latency_s": 189.434
+          }
+        }
+      ]
+    },
+    "comparison": {
+      "errors": {
+        "without": {
+          "shared": 23,
+          "swapped": 0,
+          "other": 0
+        },
+        "with": {
+          "shared": 0,
+          "swapped": 0,
+          "other": 0
+        }
+      },
+      "lost_with_memory": [],
+      "lost_swapped": [],
+      "goal_met": true
+    }
+  },
+  "planted": [
+    {
+      "rounds": 1,
+      "false_alerts": [],
+      "broken_by_the_correction": [],
+      "errors": [
+        {
+          "target": "sales.status",
+          "kind": "missing_code",
+          "alerts": [
+            "untranslated_code"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "goods.category",
+          "kind": "codes_not_translated",
+          "alerts": [
+            "outside_target_codes"
+          ],
+          "fixed": false
+        },
+        {
+          "target": "receipts.method",
+          "kind": "word_the_target_does_not_use",
+          "alerts": [
+            "outside_target_codes"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "members.born_on",
+          "kind": "wrong_date_format",
+          "alerts": [
+            "invalid_value"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "parcels.shipped_on",
+          "kind": "date_not_parsed",
+          "alerts": [
+            "invalid_value"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "sale_lines.quantity",
+          "kind": "mapping_removed",
+          "alerts": [
+            "not_filled"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "sales.coupon",
+          "kind": "wrong_source",
+          "alerts": [],
+          "fixed": false
+        },
+        {
+          "target": "members.active",
+          "kind": "meanings_exchanged",
+          "alerts": [],
+          "fixed": false
+        },
+        {
+          "target": "receipts.amount",
+          "kind": "wrong_unit",
+          "alerts": [],
+          "fixed": false
+        },
+        {
+          "target": "goods.cost",
+          "kind": "similar_column",
+          "alerts": [],
+          "fixed": false
+        }
+      ]
+    },
+    {
+      "rounds": 1,
+      "false_alerts": [],
+      "broken_by_the_correction": [],
+      "errors": [
+        {
+          "target": "sales.status",
+          "kind": "missing_code",
+          "alerts": [
+            "untranslated_code"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "goods.category",
+          "kind": "codes_not_translated",
+          "alerts": [
+            "outside_target_codes"
+          ],
+          "fixed": false
+        },
+        {
+          "target": "receipts.method",
+          "kind": "word_the_target_does_not_use",
+          "alerts": [
+            "outside_target_codes"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "members.born_on",
+          "kind": "wrong_date_format",
+          "alerts": [
+            "invalid_value"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "parcels.shipped_on",
+          "kind": "date_not_parsed",
+          "alerts": [
+            "invalid_value"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "sale_lines.quantity",
+          "kind": "mapping_removed",
+          "alerts": [
+            "not_filled"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "sales.coupon",
+          "kind": "wrong_source",
+          "alerts": [],
+          "fixed": false
+        },
+        {
+          "target": "members.active",
+          "kind": "meanings_exchanged",
+          "alerts": [],
+          "fixed": false
+        },
+        {
+          "target": "receipts.amount",
+          "kind": "wrong_unit",
+          "alerts": [],
+          "fixed": false
+        },
+        {
+          "target": "goods.cost",
+          "kind": "similar_column",
+          "alerts": [],
+          "fixed": false
+        }
+      ]
+    },
+    {
+      "rounds": 1,
+      "false_alerts": [],
+      "broken_by_the_correction": [],
+      "errors": [
+        {
+          "target": "sales.status",
+          "kind": "missing_code",
+          "alerts": [
+            "untranslated_code"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "goods.category",
+          "kind": "codes_not_translated",
+          "alerts": [
+            "outside_target_codes"
+          ],
+          "fixed": false
+        },
+        {
+          "target": "receipts.method",
+          "kind": "word_the_target_does_not_use",
+          "alerts": [
+            "outside_target_codes"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "members.born_on",
+          "kind": "wrong_date_format",
+          "alerts": [
+            "invalid_value"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "parcels.shipped_on",
+          "kind": "date_not_parsed",
+          "alerts": [
+            "invalid_value"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "sale_lines.quantity",
+          "kind": "mapping_removed",
+          "alerts": [
+            "not_filled"
+          ],
+          "fixed": true
+        },
+        {
+          "target": "sales.coupon",
+          "kind": "wrong_source",
+          "alerts": [],
+          "fixed": false
+        },
+        {
+          "target": "members.active",
+          "kind": "meanings_exchanged",
+          "alerts": [],
+          "fixed": false
+        },
+        {
+          "target": "receipts.amount",
+          "kind": "wrong_unit",
+          "alerts": [],
+          "fixed": false
+        },
+        {
+          "target": "goods.cost",
+          "kind": "similar_column",
+          "alerts": [],
+          "fixed": false
+        }
+      ]
+    }
+  ]
+}
