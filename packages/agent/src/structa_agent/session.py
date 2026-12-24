@@ -26,7 +26,11 @@ class SessionError(RuntimeError):
 
 class Session:
     def __init__(self, connection: psycopg.Connection[DictRow], tools: Tools, thread: str) -> None:
-        self.connection = connection
+        # LangGraph writes checkpoints from other threads, through this connection, while the
+        # nodes run. A query of ours on it at that moment breaks both.
+        if tools.memory.connection is connection:
+            raise ValueError("the memory needs a connection of its own")
+        self.lock_connection = tools.memory.connection
         self.thread = thread
         self.graph = build_graph(tools, checkpointer(connection))
         self.config: RunnableConfig = {"configurable": {"thread_id": thread}}
@@ -62,7 +66,7 @@ class Session:
     ) -> dict[str, Any]:
         inputs = load_inputs(folder)
         constants_of(constants, inputs.target)
-        with only_one(self.connection, self.thread):
+        with only_one(self.lock_connection, self.thread):
             if self.snapshot().values:
                 raise SessionError(f"{self.thread}: already exists; choose another name")
             return self._run(
@@ -90,7 +94,7 @@ class Session:
 
     def resume(self, review: str | None) -> dict[str, Any]:
         """Hand in a review, or continue a run an error stopped (without a review)."""
-        with only_one(self.connection, self.thread):
+        with only_one(self.lock_connection, self.thread):
             snapshot = self.snapshot()
             if not snapshot.values:
                 raise SessionError(f"{self.thread}: no such thread")

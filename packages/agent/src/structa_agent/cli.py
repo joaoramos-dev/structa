@@ -149,8 +149,8 @@ def _memory(store: MemoryStore, args: argparse.Namespace) -> int:
 
 
 def _run(args: argparse.Namespace, dsn: str) -> int:
-    with open_connection(dsn) as connection:
-        store = MemoryStore(connection)
+    with open_connection(dsn) as connection, open_connection(dsn) as memory_connection:
+        store = MemoryStore(memory_connection)
         if args.command == "memory":
             return _memory(store, args)
 
