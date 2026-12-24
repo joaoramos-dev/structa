@@ -60,6 +60,22 @@ def test_a_higher_minimum_fails_the_same_answers(
     assert "FAIL dev: QUALITY DROPPED: mappings" in capsys.readouterr().out
 
 
+def test_a_worse_prompt_fails_for_its_quality(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Real answers of the model to a prompt worsened on purpose (ADR 0008)."""
+    answers = ROOT / "evals/worse-prompt"
+    worse = (answers / "prompt.txt").read_text(encoding="utf-8")
+    monkeypatch.setattr("structa_core.agent_prompt.SYSTEM_PROMPT", worse)
+    monkeypatch.setattr("structa_evals.cli.PROMPT_VERSION", "3")
+    monkeypatch.setattr("structa_agent.cli.PROMPT_VERSION", "3")
+    roots = ["--llm-root", str(answers / "llm"), "--agent-root", str(answers / "agent")]
+    assert _gate(*roots) == 1
+    out = capsys.readouterr().out
+    assert "FAIL dev: QUALITY DROPPED: mappings 135/228" in out
+    assert "FAIL agent-with-memory: QUALITY DROPPED: mappings 96/162" in out
+
+
 def test_a_changed_prompt_without_answers_fails_as_missing(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
