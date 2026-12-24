@@ -393,3 +393,20 @@ def test_the_trace_tells_the_steps_and_no_name_or_value(
             names |= {f'"{c.name.lower()}"' for c in table.columns}
     leaked = sorted(name for name in names if name in sent)
     assert leaked == []
+
+
+def test_the_preview_with_memory_is_the_message_that_start_sends(
+    lab: Lab, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with lab.open(ScriptedModel([ID, BUYER, RIGHT])) as running:
+        running.resume(review_of(lab.start(running), remember=True))
+    folder = lab.folder("second")
+
+    assert main(["preview", str(folder)]) == 0
+
+    shown = capsys.readouterr().out
+    model = ScriptedModel([ID, BUYER, RIGHT])
+    with lab.open(model, "b") as running:
+        lab.start(running, "b", folder=folder)
+    assert "<memory>" in model.sent[0]
+    assert model.sent[0] in shown
