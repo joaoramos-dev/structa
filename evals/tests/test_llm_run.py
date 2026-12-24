@@ -9,7 +9,7 @@ from structa_datagen.dataset import LoadedPair, load_pair
 from structa_datagen.pairs import PAIRS
 from structa_evals.llm_run import DEV_OFFER, run_llm
 from structa_evals.metrics import outcomes
-from structa_llm.budget import Budget
+from structa_llm.budget import Budget, FileLedger
 from structa_llm.cache import ResponseCache
 from structa_llm.client import CallSettings, MappingClient, RawResult
 from structa_llm.pricing import TokenUsage
@@ -70,7 +70,9 @@ def client(tmp_path: Path, sender: FirstColumnSender) -> MappingClient:
     return MappingClient(
         sender=sender,
         cache=ResponseCache(tmp_path / "cache"),
-        budget=Budget(run_limit_usd=3.0, phase_limit_usd=30.0, ledger=tmp_path / "l.jsonl"),
+        budget=Budget(
+            run_limit_usd=3.0, total_limit_usd=30.0, ledger=FileLedger(tmp_path / "l.jsonl")
+        ),
         settings=CallSettings(max_tokens=1000),
         prompt_version="test",
     )

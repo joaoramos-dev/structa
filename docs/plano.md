@@ -39,7 +39,7 @@ Demonstrar engenharia de IA para vagas internacionais: agentes, RAG, MCP, avalia
 | Dados e busca | PostgreSQL com pgvector |
 | Modelos | Interface própria, com provedor configurável: Gemini (chave da pessoa) e Ollama (local) na primeira release; Claude depois |
 | Observabilidade | Langfuse |
-| Avaliação | pytest e DeepEval, executados no GitHub Actions |
+| Avaliação | pytest e métricas próprias, executados no GitHub Actions (DeepEval descartado na ADR 0008) |
 | Integração | Servidor MCP |
 | Frontend | Next.js com TypeScript |
 | Ambiente | Docker Compose |
@@ -134,7 +134,7 @@ Riscos apontados antes da Fase 0. Cada um é decidido no plano da fase que afeta
 1. **Teste contaminado (Fase 1).** Separar colunas do mesmo par de esquemas deixa contexto e memória de correções vazarem para o teste. Proposta: um segundo par de esquemas, reservado para teste.
 2. **Amostra pequena (Fase 1).** Com cerca de 50 colunas de teste e 80% de acerto, a margem é de cerca de ±11 pontos. Proposta: publicar intervalo de confiança.
 3. **Proteções tarde demais.** A Fase 3 já gasta com API e envia amostras, mas o teto de custo chega na Fase 6 e o mascaramento na 7. Proposta: antecipar ambos para a Fase 3.
-4. **Evals no CI contra custo (Fase 6).** Mudar o prompt invalida o cache, então detectar a piora exige chamadas reais. Proposta: cache nos PRs comuns e chamadas reais, com teto, só quando prompt ou modelo mudar.
+4. **Evals no CI contra custo (Fase 6).** Mudar o prompt invalida o cache, então detectar a piora exige chamadas reais. Resolvido em 2026-12-24 (ADR 0008): o autor mede e envia as respostas; o CI nunca chama o modelo.
 5. **Versão mínima sem ETL.** Resolvido em 2026-12-21: a Fase 5 entra na versão mínima e é a próxima.
 6. **Confiança não é probabilidade.** O limiar de aprovação precisa ser calibrado no conjunto de desenvolvimento.
-7. **Langfuse local pesado.** Os mínimos oficiais somam 25,5 GiB de memória. Fica fora do Compose inicial; decidir na Fase 6 entre Langfuse Cloud e instalação local reduzida.
+7. **Langfuse local pesado.** Os mínimos oficiais somam 25,5 GiB de memória. Resolvido em 2026-12-24 (ADR 0008): Langfuse Cloud, opcional e só com números.

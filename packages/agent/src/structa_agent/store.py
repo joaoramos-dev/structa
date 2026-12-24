@@ -26,6 +26,14 @@ CREATE TABLE IF NOT EXISTS structa_agent.memory (
     thread text NOT NULL,
     approved_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS structa_agent.spending (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    thread text NOT NULL,
+    label text NOT NULL,
+    usd numeric NOT NULL,
+    settled boolean NOT NULL DEFAULT false,
+    at timestamptz NOT NULL DEFAULT now()
+);
 """
 
 
@@ -64,6 +72,37 @@ def only_one(connection: psycopg.Connection[DictRow], thread: str) -> Iterator[N
         yield
     finally:
         connection.execute("SELECT pg_advisory_unlock(%s)", (number,))
+
+
+class ThreadLedger:
+    """What one migration spent, over every process that worked on it."""
+
+    def __init__(self, connection: psycopg.Connection[DictRow], thread: str) -> None:
+        self.connection = connection
+        self.thread = thread
+
+    def spent(self) -> float:
+        row = self.connection.execute(
+            "SELECT coalesce(sum(usd), 0) AS usd FROM structa_agent.spending WHERE thread = %s",
+            (self.thread,),
+        ).fetchone()
+        return float(row["usd"]) if row else 0.0
+
+    def reserve(self, usd: float, label: str) -> int:
+        row = self.connection.execute(
+            "INSERT INTO structa_agent.spending (thread, label, usd) VALUES (%s, %s, %s) "
+            "RETURNING id",
+            (self.thread, label, round(usd, 6)),
+        ).fetchone()
+        if row is None:
+            raise RuntimeError("the reservation returned no id")
+        return int(row["id"])
+
+    def settle(self, entry: int, usd: float, label: str) -> None:
+        self.connection.execute(
+            "UPDATE structa_agent.spending SET usd = %s, settled = true WHERE id = %s",
+            (round(usd, 6), entry),
+        )
 
 
 class MemoryStore:

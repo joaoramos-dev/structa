@@ -11,6 +11,7 @@ from structa_core.prompt import TableAnswer
 from structa_llm.budget import Budget
 from structa_llm.cache import ResponseCache
 from structa_llm.pricing import Provider, TokenUsage, cost_usd, price_of
+from structa_llm.trace import NoTrace, Trace
 
 # The stop reason of a complete answer, whatever the provider calls it.
 COMPLETE = "stop"
@@ -20,6 +21,10 @@ Thinking = Literal["off", "minimal", "low", "medium", "high", "xhigh"]
 
 class ProviderError(RuntimeError):
     """The provider did not answer. Nothing was cached, so running again resumes here."""
+
+
+class NoAnswerError(ProviderError):
+    """Offline, and the cache has no answer to this request."""
 
 
 @dataclass(frozen=True)
@@ -82,12 +87,14 @@ class MappingClient:
         budget: Budget,
         settings: CallSettings,
         prompt_version: str,
+        trace: Trace | None = None,
     ) -> None:
         self.sender = sender
         self.cache = cache
         self.budget = budget
         self.settings = settings
         self.prompt_version = prompt_version
+        self.trace: Trace = trace or NoTrace()
 
     def _key(self, system: str, user: str) -> str:
         return self.cache.key(
@@ -101,14 +108,36 @@ class MappingClient:
         )
 
     def complete(self, system: str, user: str, label: str = "") -> Completion:
+        settings = self.settings
+        details = {
+            "provider": settings.provider,
+            "thinking": settings.thinking,
+            "max_tokens": settings.max_tokens,
+            "prompt_version": self.prompt_version,
+        }
+        with self.trace.call(settings.model, details) as facts:
+            completion = self._complete(system, user, label)
+            facts["cached"] = completion.cached
+            facts["usable"] = completion.answer is not None
+            if not completion.cached:  # a cached answer was paid for, and traced, before
+                facts["usd"] = completion.cost_usd
+                facts["input_tokens"] = completion.usage.input_tokens
+                facts["output_tokens"] = completion.usage.output_tokens
+        return completion
+
+    def _complete(self, system: str, user: str, label: str) -> Completion:
         key = self._key(system, user)
         record = self.cache.get(key)
         cached = record is not None
         if record is None:
-            self.budget.check(worst_case_usd(system, user, self.settings))
-            raw = self.sender(system=system, user=user, settings=self.settings)
+            entry = self.budget.reserve(worst_case_usd(system, user, self.settings), label)
+            try:
+                raw = self.sender(system=system, user=user, settings=self.settings)
+            except Exception:  # an interruption keeps the reservation: it may have been paid
+                self.budget.settle(entry, 0.0, label)
+                raise
             cost = cost_usd(price_of(self.settings.provider, self.settings.model), raw.usage)
-            self.budget.charge(cost, label)
+            self.budget.settle(entry, cost, label)
             record = {
                 **asdict(self.settings),
                 "prompt_version": self.prompt_version,

@@ -1,4 +1,4 @@
-"""Command line: structa-eval {calibrate,baseline,llm,delivery,agent}.
+"""Command line: structa-eval {calibrate,baseline,llm,delivery,agent,gate}.
 
 calibrate  choose the baseline's weights and thresholds on dev; write the config
 baseline   run the calibrated baseline on every split; write the reports
@@ -9,6 +9,8 @@ delivery   migrate with each mapper's specification, on the database in DATABASE
            count the rows and cells that arrive right. Everything is undone at the end.
 agent      measure the correction memory and the review loop on the agent pairs, with the
            settings frozen in evals/configs/agent.json
+gate       fail when the prompt and model in the code map worse than the minimums in
+           evals/configs/gate.json; CI runs it with --offline, on the committed answers
 """
 
 from __future__ import annotations
@@ -18,7 +20,7 @@ import json
 import os
 import sys
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import replace
 from pathlib import Path
 
@@ -40,13 +42,14 @@ from structa_evals.agent_run import (
 )
 from structa_evals.calibrate import Calibration, calibrate, choose_accept_threshold
 from structa_evals.delivery import assemble_for, delivery_report, render_delivery
+from structa_evals.gate import Score, Verdict, judge, missing, render
 from structa_evals.llm_run import DEV_OFFER, LlmResult, System, run_llm
 from structa_evals.metrics import outcomes, summarize
 from structa_evals.report import Report, build_report, render_markdown
 from structa_evals.specs import candidate_coverage, spec_metrics
-from structa_llm.budget import Budget, BudgetExceededError
+from structa_llm.budget import Budget, BudgetExceededError, FileLedger
 from structa_llm.cache import ResponseCache
-from structa_llm.client import CallSettings, MappingClient, ProviderError
+from structa_llm.client import CallSettings, MappingClient, NoAnswerError, ProviderError
 from structa_llm.options import add_call_options, add_model_options, sender_for
 
 # The agent pairs answer other questions and have reports of their own.
@@ -57,6 +60,11 @@ LLM_ROOT = Path("evals/llm")
 def _write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(text.encode("utf-8"))
+
+
+def _budget(args: argparse.Namespace, root: Path) -> Budget:
+    ledger = FileLedger(root / "ledger.jsonl")
+    return Budget(run_limit_usd=args.run_cap, total_limit_usd=args.phase_cap, ledger=ledger)
 
 
 def _frozen_threshold(config: Path, frozen: dict[str, object]) -> float:
@@ -135,11 +143,7 @@ def _llm(args: argparse.Namespace, calibration: Calibration) -> int:
             args.provider, offline=args.offline, accept_data_use=args.accept_data_use
         ),
         cache=ResponseCache(args.llm_root / "cache"),
-        budget=Budget(
-            run_limit_usd=args.run_cap,
-            phase_limit_usd=args.phase_cap,
-            ledger=args.llm_root / "ledger.jsonl",
-        ),
+        budget=_budget(args, args.llm_root),
         settings=settings,
         prompt_version=PROMPT_VERSION,
     )
@@ -155,7 +159,7 @@ def _llm(args: argparse.Namespace, calibration: Calibration) -> int:
             f"{split}/{pairs[0].name} run {number}: {log.calls} calls ({log.cached} cached), "
             f"US$ {log.usd:.4f} recorded, {time.perf_counter() - started:.1f}s; "
             f"spent now US$ {client.budget.run_spent_usd:.4f}, "
-            f"phase US$ {client.budget.phase_spent_usd:.4f}",
+            f"phase US$ {client.budget.total_spent_usd:.4f}",
             file=sys.stderr,
         )
 
@@ -195,6 +199,28 @@ def _llm(args: argparse.Namespace, calibration: Calibration) -> int:
     return 0
 
 
+def _gate_dev(args: argparse.Namespace, calibration: Calibration, repeats: int) -> Score:
+    loaded = load_pair(args.datasets, next(s for s in MAPPER_PAIRS if s.split == "dev"))
+    settings = CallSettings()
+    client = MappingClient(
+        sender=sender_for(
+            settings.provider, offline=args.offline, accept_data_use=args.accept_data_use
+        ),
+        cache=ResponseCache(args.llm_root / "cache"),
+        budget=_budget(args, args.llm_root),
+        settings=settings,
+        prompt_version=PROMPT_VERSION,
+    )
+    scores = []
+    for number in range(1, repeats + 1):
+        client.settings = replace(settings, repeat=number)
+        found = run_llm("single", loaded, client, calibration.params, DEV_OFFER).predictions
+        spec = spec_metrics(found, loaded.gold, loaded.source_rows, loaded.target).spec_accuracy
+        decided = summarize(outcomes(found, loaded.gold, 1.0)).accuracy
+        scores.append(Score((spec.hits, spec.total), (decided.hits, decided.total)))
+    return Score.total(scores)
+
+
 def _delivery(args: argparse.Namespace) -> int:
     dsn = os.environ.get("DATABASE_URL")
     if not dsn:
@@ -224,9 +250,8 @@ def _agent(args: argparse.Namespace) -> int:
     client = make_client(
         sender_for(settings.provider, offline=args.offline, accept_data_use=args.accept_data_use),
         settings,
-        args.agent_root,
-        run_cap=args.run_cap,
-        phase_cap=args.phase_cap,
+        args.agent_root / "cache",
+        _budget(args, args.agent_root),
     )
     pairs = {s.name: load_pair(args.datasets, s) for s in PAIRS if s.split == "agent"}
     school, exam = pairs[frozen["teach"]], pairs[frozen["measure"]]
@@ -265,14 +290,56 @@ def _agent(args: argparse.Namespace) -> int:
     _write(out / "README.md", render_agent(report))
     print(
         f"wrote reports to {out}; spent now US$ {client.budget.run_spent_usd:.4f}, "
-        f"phase US$ {client.budget.phase_spent_usd:.4f}"
+        f"phase US$ {client.budget.total_spent_usd:.4f}"
     )
     return 0
 
 
+def _gate_agent(args: argparse.Namespace, repeats: int) -> Score:
+    frozen = json.loads(args.agent_config.read_text(encoding="utf-8"))
+    pairs = {s.name: load_pair(args.datasets, s) for s in PAIRS if s.split == "agent"}
+    school, exam = pairs[frozen["teach"]], pairs[frozen["measure"]]
+    settings = CallSettings()
+    client = make_client(
+        sender_for(settings.provider, offline=args.offline, accept_data_use=args.accept_data_use),
+        settings,
+        args.agent_root / "cache",
+        _budget(args, args.agent_root),
+    )
+    memory = teach(school, map_once(client, school, (), "teach"))
+    scores = []
+    for number in range(1, repeats + 1):
+        client.settings = replace(settings, repeat=number)
+        run = map_once(client, exam, memory, "with-memory")
+        decision = run.entry["decision"]
+        scores.append(
+            Score((len(run.right), len(exam.gold.mappings)), (decision["hits"], decision["total"]))
+        )
+    return Score.total(scores)
+
+
+def _gate(args: argparse.Namespace, calibration: Calibration) -> int:
+    minimums = json.loads(args.gate_config.read_text(encoding="utf-8"))
+    suites: dict[str, Callable[[int], Score]] = {
+        "dev": lambda repeats: _gate_dev(args, calibration, repeats),
+        "agent-with-memory": lambda repeats: _gate_agent(args, repeats),
+    }
+    verdicts: list[Verdict] = []
+    for name, measure in suites.items():
+        minimum = minimums[name]
+        try:
+            verdicts += judge(name, measure(minimum["repeats"]), minimum)
+        except NoAnswerError as exc:
+            verdicts.append(missing(name, str(exc)))
+    print(render(verdicts))
+    return 0 if all(v.passed for v in verdicts) else 1
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="structa-eval")
-    parser.add_argument("command", choices=["calibrate", "baseline", "llm", "delivery", "agent"])
+    parser.add_argument(
+        "command", choices=["calibrate", "baseline", "llm", "delivery", "agent", "gate"]
+    )
     parser.add_argument("--datasets", type=Path, default=Path("datasets"))
     parser.add_argument("--config", type=Path, default=Path("evals/configs/baseline.json"))
     parser.add_argument("--out", type=Path, default=Path("evals/reports/baseline"))
@@ -280,11 +347,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     add_model_options(parser)
     parser.add_argument("--repeat", type=int, choices=range(1, 6), default=1, help="dev only")
-    add_call_options(parser, phase_cap=5.0)
+    add_call_options(parser)
+    parser.add_argument("--run-cap", type=float, default=2.0, help="US$ per run")
+    parser.add_argument("--phase-cap", type=float, default=5.0, help="US$ in the ledger")
     parser.add_argument("--reports", type=Path, default=Path("evals/reports"))
     parser.add_argument("--llm-root", type=Path, default=LLM_ROOT)
     parser.add_argument("--agent-root", type=Path, default=Path("evals/llm-agent"))
     parser.add_argument("--agent-config", type=Path, default=Path("evals/configs/agent.json"))
+    parser.add_argument("--gate-config", type=Path, default=Path("evals/configs/gate.json"))
     args = parser.parse_args(argv)
     root: Path = args.datasets
     config: Path = args.config
@@ -312,9 +382,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not config.exists():
         raise SystemExit(f"no calibration at {config}; run `structa-eval calibrate` first")
     calibration = Calibration.from_json(config.read_text(encoding="utf-8"))
-    if args.command == "llm":
+    if args.command in {"llm", "gate"}:
         try:
-            return _llm(args, calibration)
+            return (_llm if args.command == "llm" else _gate)(args, calibration)
         except (ProviderError, BudgetExceededError) as exc:
             raise SystemExit(f"stopped: {exc}") from None
 

@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal, TypedDict
 
@@ -44,6 +44,7 @@ from structa_core.prompt import build_request
 from structa_core.schema import ColumnRef
 from structa_llm.client import MappingClient
 from structa_llm.mapper import MapperAnswer, ask_mapping
+from structa_llm.trace import Facts, NoTrace, Trace
 from structa_migrate.report import rejects_csv
 from structa_migrate.runner import MigrationError, Outcome, migrate
 
@@ -52,6 +53,8 @@ MAX_CORRECTIONS = 2
 
 class AgentState(TypedDict, total=False):
     thread: str
+    cap: float
+    trace: str | None
     folder: str
     out: str
     inputs: str
@@ -82,6 +85,7 @@ class Tools:
     client: MappingClient
     memory: MemoryStore
     connect: Callable[[], psycopg.Connection]
+    trace: Trace = field(default_factory=NoTrace)
 
 
 class InputsChangedError(RuntimeError):
@@ -186,6 +190,20 @@ def _rejected(outcome: Outcome, known: Sequence[Alert]) -> list[Alert]:
         Alert(target=ref, code=AlertCode.REJECTED, count=count, detail=code)
         for (ref, code), count in counts.items()
     ]
+
+
+def _facts(update: AgentState) -> Facts:
+    """Numbers only: how many of each thing a step produced."""
+    facts: Facts = {}
+    for key in ("mappings", "changed", "issues", "left_out", "alerts", "problems"):
+        value = update.get(key)
+        if isinstance(value, list):
+            facts[key] = len(value)
+    for key in ("round", "recalled", "remembered"):
+        number = update.get(key)
+        if isinstance(number, int):
+            facts[key] = number
+    return facts
 
 
 def _write(path: Path, text: str) -> None:
@@ -354,14 +372,24 @@ def build_graph(
             return "correct"
         return "deliver"
 
+    def traced(name: str, node: Callable[[AgentState], AgentState]) -> Any:
+        def run(state: AgentState) -> AgentState:
+            with tools.trace.step(name) as facts:
+                update = node(state)
+                facts.update(_facts(update))
+            return update
+
+        return run
+
     graph = StateGraph(AgentState)
-    graph.add_node("propose", propose)
-    graph.add_node("verify", verify)
+    graph.add_node("propose", traced("propose", propose))
+    graph.add_node("verify", traced("verify", verify))
+    # Not traced: the pause ends in an exception of the library, and a wait is not work.
     graph.add_node("review", review)
-    graph.add_node("simulate", simulate)
-    graph.add_node("correct", correct)
-    graph.add_node("deliver", deliver)
-    graph.add_node("memorize", memorize)
+    graph.add_node("simulate", traced("simulate", simulate))
+    graph.add_node("correct", traced("correct", correct))
+    graph.add_node("deliver", traced("deliver", deliver))
+    graph.add_node("memorize", traced("memorize", memorize))
     graph.add_edge(START, "propose")
     graph.add_edge("propose", "verify")
     graph.add_edge("verify", "review")

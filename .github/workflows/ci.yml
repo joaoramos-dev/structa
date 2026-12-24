@@ -48,6 +48,19 @@ jobs:
       - name: Gold standards, consistency, test minimums and test.lock
         run: uv run structa-datagen verify
 
+  gate:
+    name: Quality gate (current prompt against the minimums)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.17"
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Measure the prompt in this commit, without a key
+        run: uv run structa-eval gate --offline
+
   baseline:
     name: Evaluation (calibration and reports reproducible)
     runs-on: ubuntu-latest

@@ -4,6 +4,7 @@ import subprocess
 import sys
 import uuid
 from collections.abc import Iterator
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -11,12 +12,17 @@ import fakes
 import psycopg
 import pytest
 from fakes import BUYER, EXCHANGED, ID, PARTIAL, RIGHT, Link, ScriptedModel, codes, review_of
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
 from structa_agent.cli import main, make_client
 from structa_agent.graph import Tools
+from structa_agent.inputs import load_inputs
 from structa_agent.session import Session, SessionError
-from structa_agent.store import BusyError, MemoryStore, only_one, open_connection
-from structa_llm.client import CallSettings, ProviderError
+from structa_agent.store import BusyError, MemoryStore, ThreadLedger, only_one, open_connection
+from structa_llm.budget import Budget, BudgetExceededError
+from structa_llm.client import CallSettings, ProviderError, RawResult
+from structa_llm.pricing import TokenUsage
+from structa_llm.trace import langfuse_trace, new_trace_id
 
 pytestmark = pytest.mark.integration
 DSN = os.environ.get("DATABASE_URL", "")
@@ -39,8 +45,8 @@ class Lab:
     def out(self, name: str = "a") -> Path:
         return self.root / "out" / name
 
-    def open(self, model: Any, name: str = "a", llm: str = "llm") -> Any:
-        return fakes.session(DSN, self.thread(name), model, self.root / llm)
+    def open(self, model: Any, name: str = "a", llm: str = "llm", **options: Any) -> Any:
+        return fakes.session(DSN, self.thread(name), model, self.root / llm, **options)
 
     def start(self, running: Session, name: str = "a", **options: Any) -> dict[str, Any]:
         folder: Path = options.pop("folder", None) or self.folder()
@@ -61,9 +67,14 @@ def lab(tmp_path: Path) -> Iterator[Lab]:
         connection.execute(
             "DELETE FROM structa_agent.memory WHERE entry->>'target_system' = %s", (found.target,)
         )
-        for table in ("checkpoints", "checkpoint_blobs", "checkpoint_writes"):
+        for table, column in (
+            ("checkpoints", "thread_id"),
+            ("checkpoint_blobs", "thread_id"),
+            ("checkpoint_writes", "thread_id"),
+            ("spending", "thread"),
+        ):
             connection.execute(
-                f"DELETE FROM structa_agent.{table} WHERE thread_id LIKE %s",  # noqa: S608
+                f"DELETE FROM structa_agent.{table} WHERE {column} LIKE %s",  # noqa: S608
                 (f"{found.tag}-%",),
             )
 
@@ -222,6 +233,13 @@ def test_a_killed_process_loses_neither_the_approval_nor_the_paid_answer(lab: La
         assert running.waiting()
         running.resume(review_of(state))
     assert len(after.sent) == 1  # the correction it died in, not the proposal
+    with open_connection(DSN) as connection:
+        entries = connection.execute(
+            "SELECT settled FROM structa_agent.spending WHERE thread = %s ORDER BY id",
+            (lab.thread(),),
+        ).fetchall()
+    # The call it died in stays reserved: it may have been paid.
+    assert [e["settled"] for e in entries] == [True, False, True]
 
     whole = ScriptedModel([ID, BUYER, PARTIAL], [RIGHT])
     with lab.open(whole, "b", llm="other") as running:
@@ -269,8 +287,9 @@ def test_two_processes_cannot_work_on_one_thread(lab: Lab) -> None:
 
 
 def test_the_memory_never_shares_the_connection_checkpoints_are_written_on(lab: Lab) -> None:
-    client = make_client(ScriptedModel(), CallSettings(), lab.root, run_cap=0, phase_cap=0)
     with open_connection(DSN) as shared:
+        budget = Budget(run_limit_usd=0, total_limit_usd=0, ledger=ThreadLedger(shared, "x"))
+        client = make_client(ScriptedModel(), CallSettings(), lab.root, budget)
         tools = Tools(client, MemoryStore(shared), lambda: psycopg.connect(DSN))
         with pytest.raises(ValueError, match="connection of its own"):
             Session(shared, tools, lab.thread())
@@ -310,3 +329,67 @@ def test_the_command_line_from_start_to_memory(
     assert main(["memory", "delete", key]) == 0
     assert main(["memory", "delete", key]) == 1
     assert len(lab.memory()) == 2
+
+
+def test_the_cap_counts_what_earlier_processes_spent(lab: Lab) -> None:
+    model = ScriptedModel([ID, BUYER, PARTIAL], [RIGHT])
+
+    def costly(**request: Any) -> RawResult:
+        return replace(model(**request), usage=TokenUsage(1000, 30_000))  # US$ 0.2265
+
+    with lab.open(costly, cap=0.4) as running:
+        first = lab.start(running)
+    # Each opening has a budget of its own, like another process.
+    with lab.open(costly, cap=0.4) as running:
+        with pytest.raises(BudgetExceededError, match=r"spent 0\.2265"):
+            running.resume(review_of(first))
+        assert len(model.sent) == 1
+    with lab.open(costly, cap=1) as running:
+        done = running.resume(None)
+        assert running.waiting() and done["changed"] == ["sales.status"]
+    with open_connection(DSN) as connection:
+        assert ThreadLedger(connection, lab.thread()).spent() == pytest.approx(0.453)
+
+
+def test_the_trace_tells_the_steps_and_no_name_or_value(
+    lab: Lab, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", f"pk-lf-{lab.tag}")
+    monkeypatch.setenv("LANGFUSE_SECRET_KEY", "sk-lf-test")
+    exporter = InMemorySpanExporter()
+    trace = langfuse_trace(new_trace_id(), exporter=exporter)
+    with lab.open(ScriptedModel([ID, BUYER, PARTIAL], [RIGHT]), trace=trace) as running:
+        state = lab.start(running)
+        for _ in range(2):
+            state = running.resume(review_of(state, remember=True))
+    trace.close()
+    assert state["status"] == "delivered"
+
+    spans = exporter.get_finished_spans()
+    steps = [s.name for s in spans if s.name != "model call"]
+    assert steps == [
+        "propose", "verify", "simulate", "correct", "verify", "simulate", "deliver", "memorize",
+    ]  # fmt: skip
+    assert len({s.context.trace_id for s in spans if s.context}) == 1
+    fields = {key.rsplit(".", 1)[-1] for s in spans for key in s.attributes or {}}
+    assert fields <= {
+        # what we send
+        "mappings", "changed", "issues", "left_out", "alerts", "problems", "round",
+        "recalled", "remembered", "cached", "usable", "name", "parameters", "usage_details",
+        "cost_details",
+        # what the library adds
+        "type", "environment", "release", "version", "is_app_root", "as_root",
+    }, fields  # fmt: skip
+    sent = "\n".join(
+        str([s.name, dict(s.attributes or {}), [dict(e.attributes or {}) for e in s.events],
+             s.status.description, dict(s.resource.attributes)])
+        for s in spans
+    ).lower()  # fmt: skip
+    folder = lab.folder()
+    names = {lab.tag, "ana", "scripted", str(lab.root).lower()}
+    for system in ("source", "target"):
+        for table in getattr(load_inputs(folder), system).tables:
+            names.add(f"{table.name.lower()}.")
+            names |= {f'"{c.name.lower()}"' for c in table.columns}
+    leaked = sorted(name for name in names if name in sent)
+    assert leaked == []

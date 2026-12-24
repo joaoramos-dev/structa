@@ -19,6 +19,8 @@ from structa_agent.review import constants_of, parse_review
 from structa_agent.store import checkpointer, only_one
 from structa_llm.client import CallSettings
 
+DEFAULT_CAP_USD = 1.0  # per migration, over every process that works on it
+
 
 class SessionError(RuntimeError):
     """The thread cannot do what was asked."""
@@ -63,6 +65,8 @@ class Session:
         *,
         constants: Mapping[str, str],
         use_memory: bool,
+        cap: float = DEFAULT_CAP_USD,
+        trace: str | None = None,
     ) -> dict[str, Any]:
         inputs = load_inputs(folder)
         constants_of(constants, inputs.target)
@@ -72,6 +76,8 @@ class Session:
             return self._run(
                 {
                     "thread": self.thread,
+                    "cap": cap,
+                    "trace": trace,
                     "folder": str(folder.resolve()),
                     "out": str(out.resolve()),
                     "inputs": inputs.digest,

@@ -19,10 +19,12 @@ import yaml
 from structa_agent.cli import make_client
 from structa_agent.graph import Tools
 from structa_agent.session import Session
-from structa_agent.store import MemoryStore, open_connection
+from structa_agent.store import MemoryStore, ThreadLedger, open_connection
 from structa_core.schema import Column, ColumnType, Schema, Table
+from structa_llm.budget import Budget
 from structa_llm.client import CallSettings, RawResult, Sender
 from structa_llm.pricing import TokenUsage
+from structa_llm.trace import NoTrace, Trace
 
 Step = dict[str, Any]
 Link = tuple[str, str, list[Step]]  # target, source, steps
@@ -131,10 +133,19 @@ class ScriptedModel:
 
 
 @contextmanager
-def session(dsn: str, thread: str, model: Sender, root: Path) -> Iterator[Session]:
+def session(
+    dsn: str,
+    thread: str,
+    model: Sender,
+    root: Path,
+    cap: float = 5,
+    trace: Trace | None = None,
+) -> Iterator[Session]:
     with open_connection(dsn) as connection, open_connection(dsn) as memory:
-        client = make_client(model, CallSettings(), root, run_cap=5, phase_cap=5)
-        tools = Tools(client, MemoryStore(memory), lambda: psycopg.connect(dsn))
+        budget = Budget(run_limit_usd=cap, total_limit_usd=cap, ledger=ThreadLedger(memory, thread))
+        trace = trace or NoTrace()
+        client = make_client(model, CallSettings(), root / "cache", budget, trace)
+        tools = Tools(client, MemoryStore(memory), lambda: psycopg.connect(dsn), trace)
         yield Session(connection, tools, thread)
 
 
