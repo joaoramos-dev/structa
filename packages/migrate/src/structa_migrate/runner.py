@@ -16,6 +16,11 @@ from structa_core.migration import MigrationSpec
 from structa_core.schema import Schema, Table
 from structa_core.transforms import TransformError, Value, apply_pipeline, normalize
 
+# What a folder may hold (ADR 0009). An upload has to respect the same numbers.
+MAX_TABLE_BYTES = 50_000_000
+MAX_TEXT_BYTES = 5_000_000  # schemas, specifications and reviews
+MAX_ROWS = 1_000_000
+
 # Rows of one source table, in schema column order. None is NULL.
 SourceRows = Sequence[Sequence[Value]]
 
@@ -53,19 +58,46 @@ class Outcome:
     reconciliation: tuple[Reconciliation, ...]
 
 
+def shorten(names: Sequence[str]) -> str:
+    text = str(names)
+    return text if len(text) <= 300 else f"{text[:300]}... ({len(names)} columns)"
+
+
+def read_text(path: Path, limit: int) -> str:
+    """Read a UTF-8 file, or refuse it before it fills the memory."""
+    with path.open("rb") as file:
+        content = file.read(limit + 1)
+    if len(content) > limit:
+        raise MigrationError(f"{path.name}: larger than the {limit:,} bytes accepted")
+    try:
+        return content.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise MigrationError(f"{path.name}: not a valid UTF-8 file ({exc})") from exc
+
+
+def read_schema(path: Path) -> Schema:
+    return Schema.model_validate_json(read_text(path, MAX_TEXT_BYTES))
+
+
 def read_table(path: Path, table: Table) -> list[tuple[Value, ...]]:
     """Read a CSV file strictly. Empty cells are NULL, quoted or not."""
     expected = [c.name for c in table.columns]
     if not path.exists():
         raise MigrationError(f"{path.name}: file not found")
+    if path.stat().st_size > MAX_TABLE_BYTES:
+        raise MigrationError(f"{path.name}: larger than the {MAX_TABLE_BYTES:,} bytes accepted")
     rows: list[tuple[Value, ...]] = []
     try:
         with path.open(encoding="utf-8", newline="") as file:
             reader = csv.reader(file, strict=True)
             header = next(reader, [])
             if header != expected:
-                raise MigrationError(f"{path.name}: header is {header}, expected {expected}")
+                raise MigrationError(
+                    f"{path.name}: header is {shorten(header)}, expected {shorten(expected)}"
+                )
             for cells in reader:
+                if len(rows) == MAX_ROWS:
+                    raise MigrationError(f"{path.name}: more than the {MAX_ROWS:,} rows accepted")
                 if len(cells) != len(expected):
                     raise MigrationError(
                         f"{path.name}, line {reader.line_num}: "
