@@ -19,7 +19,7 @@ from structa_core.profile import ColumnProfile, profile_column
 from structa_core.schema import Column, ColumnRef, Schema, Table
 from structa_core.transforms import Value
 
-PROMPT_VERSION = "2"
+PROMPT_VERSION = "3"
 
 Rows = Sequence[Mapping[str, Value]]
 
@@ -71,7 +71,9 @@ Every source id must appear exactly once overall: in the sources of one or more 
 mappings, or in unmatched. Put a source in unmatched when no candidate target should \
 receive its data (audit fields, derived values the target recomputes, columns the target \
 does not model); its confidence is your probability that it truly has no target. Do not \
-force a link: a wrong link costs more than an honest unmatched.\
+force a link: a wrong link costs more than an honest unmatched. Keep the steps \
+simple: use only identity, cast and concat. Do not translate codes, scale numbers or \
+parse dates; the loader does that later.\
 """
 
 
