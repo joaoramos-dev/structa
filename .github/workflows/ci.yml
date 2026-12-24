@@ -70,6 +70,7 @@ jobs:
           uv run structa-eval llm --system single --split test --offline
           uv run structa-eval llm --system pipeline --split dev --repeat 2 --offline
           uv run structa-eval llm --system pipeline --split test --offline
+          uv run structa-eval agent --offline
           git diff --exit-code -- evals
           test -z "$(git status --porcelain -- evals)"
 
