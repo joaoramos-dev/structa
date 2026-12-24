@@ -25,14 +25,15 @@ from pydantic import ValidationError
 
 from structa_agent.graph import InputsChangedError, Tools
 from structa_agent.review import ReviewError, render_review
-from structa_agent.session import Session, SessionError
-from structa_agent.store import BusyError, MemoryStore, open_connection
+from structa_agent.session import DEFAULT_CAP_USD, Session, SessionError
+from structa_agent.store import BusyError, MemoryStore, ThreadLedger, open_connection
 from structa_core.agent_prompt import AGENT_PROMPT_VERSION
 from structa_core.prompt import PROMPT_VERSION
 from structa_llm.budget import Budget, BudgetExceededError
 from structa_llm.cache import ResponseCache
 from structa_llm.client import CallSettings, MappingClient, ProviderError, RawResult, Sender
 from structa_llm.options import add_call_options, add_model_options, sender_for
+from structa_llm.trace import NoTrace, Trace, langfuse_trace, new_trace_id
 from structa_migrate.runner import MigrationError
 
 OUTPUT = Path("migration-output")
@@ -62,16 +63,19 @@ def _constant(text: str) -> tuple[str, str]:
 
 
 def make_client(
-    sender: Sender, settings: CallSettings, llm_root: Path, *, run_cap: float, phase_cap: float
+    sender: Sender,
+    settings: CallSettings,
+    cache: Path,
+    budget: Budget,
+    trace: Trace | None = None,
 ) -> MappingClient:
     return MappingClient(
         sender=sender,
-        cache=ResponseCache(llm_root / "cache"),
-        budget=Budget(
-            run_limit_usd=run_cap, phase_limit_usd=phase_cap, ledger=llm_root / "ledger.jsonl"
-        ),
+        cache=ResponseCache(cache),
+        budget=budget,
         settings=settings,
         prompt_version=f"{PROMPT_VERSION}+agent{AGENT_PROMPT_VERSION}",
+        trace=trace,
     )
 
 
@@ -109,6 +113,17 @@ def _parser() -> argparse.ArgumentParser:
         help="fixed value for a target column: table.column=value",
     )
     start.add_argument("--no-memory", action="store_true", help="do not recall past approvals")
+    start.add_argument(
+        "--cap",
+        type=float,
+        default=DEFAULT_CAP_USD,
+        help="most US$ this migration may spend, resumes included",
+    )
+    start.add_argument(
+        "--trace",
+        action="store_true",
+        help="send steps, times and costs to Langfuse; never names, samples or answers",
+    )
     add_model_options(start)
 
     show = commands.add_parser("show", help="write the review file")
@@ -119,9 +134,10 @@ def _parser() -> argparse.ArgumentParser:
     resume = commands.add_parser("resume", help="hand in a review, or continue after an error")
     resume.add_argument("thread", type=_thread)
     resume.add_argument("--review", type=Path)
+    resume.add_argument("--cap", type=float, help="change the cap set on start, from here on")
 
     for command in (start, resume):
-        add_call_options(command, phase_cap=5.0)
+        add_call_options(command)
         command.add_argument("--llm-root", type=Path, default=OUTPUT / "llm")
 
     memory = commands.add_parser("memory", help="what was remembered")
@@ -148,57 +164,85 @@ def _memory(store: MemoryStore, args: argparse.Namespace) -> int:
     return 0
 
 
+def _budget(store: MemoryStore, thread: str, cap: float) -> Budget:
+    ledger = ThreadLedger(store.connection, thread)
+    return Budget(run_limit_usd=cap, total_limit_usd=cap, ledger=ledger)
+
+
 def _run(args: argparse.Namespace, dsn: str) -> int:
     with open_connection(dsn) as connection, open_connection(dsn) as memory_connection:
         store = MemoryStore(memory_connection)
         if args.command == "memory":
             return _memory(store, args)
 
-        settings = CallSettings()
-        sender: Sender = _no_model
-        llm_root, run_cap, phase_cap = OUTPUT / "llm", 0.0, 0.0
+        def connect() -> psycopg.Connection:
+            return psycopg.connect(dsn, connect_timeout=5)
+
+        settings, sender, cap = CallSettings(), _no_model, 0.0
+        cache, trace_id = OUTPUT / "llm" / "cache", None
         if args.command == "start":
             settings = CallSettings(args.provider, args.model, args.thinking)
+            cap = args.cap
+            trace_id = new_trace_id() if args.trace else None
         elif args.command == "resume":
-            # The same model from start to end, whatever the options were on resume.
-            probe = make_client(sender, settings, llm_root, run_cap=0, phase_cap=0)
-            tools = Tools(probe, store, lambda: psycopg.connect(dsn, connect_timeout=5))
-            settings = CallSettings(**Session(connection, tools, args.thread).state()["settings"])
+            # The same model and trace from start to end, whatever the options are now.
+            probe = make_client(_no_model, settings, cache, _budget(store, args.thread, 0.0))
+            state = Session(connection, Tools(probe, store, connect), args.thread).state()
+            settings = CallSettings(**state["settings"])
+            cap = state.get("cap", DEFAULT_CAP_USD) if args.cap is None else args.cap
+            trace_id = state.get("trace")
         if args.command != "show":
             sender = sender_for(
                 settings.provider, offline=args.offline, accept_data_use=args.accept_data_use
             )
-            llm_root, run_cap, phase_cap = args.llm_root, args.run_cap, args.phase_cap
-        client = make_client(sender, settings, llm_root, run_cap=run_cap, phase_cap=phase_cap)
-        tools = Tools(client, store, lambda: psycopg.connect(dsn, connect_timeout=5))
-        session = Session(connection, tools, args.thread)
+            cache = args.llm_root / "cache"
+        trace: Trace = langfuse_trace(trace_id) if trace_id else NoTrace()
+        budget = _budget(store, args.thread, cap)
+        client = make_client(sender, settings, cache, budget, trace)
+        session = Session(connection, Tools(client, store, connect, trace), args.thread)
+        try:
+            return _act(session, args, settings, budget, trace_id)
+        finally:
+            trace.close()
 
-        if args.command == "show":
-            state = session.state()
-            if not session.waiting():
-                _summary(session, state)
-                return 0
-            path: Path = args.review or OUTPUT / args.thread / "review.yaml"
-            if path.exists() and not args.force:
-                raise SessionError(f"{path} exists and may hold your edits; use --force")
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(render_review(args.thread, state).encode("utf-8"))
-            print(f"wrote {path}")
-        elif args.command == "start":
-            state = session.start(
-                args.folder,
-                args.out or OUTPUT / args.thread,
-                settings,
-                constants=dict(args.constant),
-                use_memory=not args.no_memory,
-            )
+
+def _act(
+    session: Session,
+    args: argparse.Namespace,
+    settings: CallSettings,
+    budget: Budget,
+    trace_id: str | None,
+) -> int:
+    if args.command == "show":
+        state = session.state()
+        if not session.waiting():
             _summary(session, state)
-        else:
-            text = args.review.read_text(encoding="utf-8") if args.review else None
-            state = session.resume(text)
-            _summary(session, state)
-            if state.get("error"):
-                return 1
+            return 0
+        path: Path = args.review or OUTPUT / args.thread / "review.yaml"
+        if path.exists() and not args.force:
+            raise SessionError(f"{path} exists and may hold your edits; use --force")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(render_review(args.thread, state).encode("utf-8"))
+        print(f"wrote {path}")
+    elif args.command == "start":
+        state = session.start(
+            args.folder,
+            args.out or OUTPUT / args.thread,
+            settings,
+            constants=dict(args.constant),
+            use_memory=not args.no_memory,
+            cap=args.cap,
+            trace=trace_id,
+        )
+        _summary(session, state)
+    else:
+        text = args.review.read_text(encoding="utf-8") if args.review else None
+        state = session.resume(text)
+        _summary(session, state)
+        if state.get("error"):
+            return 1
+    if args.command != "show":
+        print(f"spent US$ {budget.total_spent_usd:.4f} of {budget.total_limit_usd:.2f}")
     return 0
 
 

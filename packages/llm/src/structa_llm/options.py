@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import argparse
-import os
 import sys
 from pathlib import Path
 
-from structa_llm.client import CallSettings, RawResult, Sender
+from structa_llm.client import CallSettings, NoAnswerError, RawResult, Sender
 from structa_llm.providers import GEMINI_NOTICE, gemini_sender, ollama_sender
+from structa_llm.settings import read_setting
 
 
 def add_model_options(parser: argparse.ArgumentParser) -> None:
@@ -21,9 +21,7 @@ def add_model_options(parser: argparse.ArgumentParser) -> None:
     )
 
 
-def add_call_options(parser: argparse.ArgumentParser, *, phase_cap: float) -> None:
-    parser.add_argument("--run-cap", type=float, default=2.0, help="US$ per run")
-    parser.add_argument("--phase-cap", type=float, default=phase_cap, help="US$ in the ledger")
+def add_call_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--accept-data-use", action="store_true", help="you read what the Gemini free tier keeps"
     )
@@ -31,20 +29,14 @@ def add_call_options(parser: argparse.ArgumentParser, *, phase_cap: float) -> No
 
 
 def api_key(env_file: Path) -> str:
-    """GEMINI_API_KEY from the environment or from a local, gitignored .env."""
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key and env_file.exists():
-        for line in env_file.read_text(encoding="utf-8").splitlines():
-            name, sep, value = line.strip().partition("=")
-            if sep and name.strip() == "GEMINI_API_KEY":
-                key = value.strip().strip("\"'")
+    key = read_setting("GEMINI_API_KEY", env_file)
     if not key:
         raise SystemExit("GEMINI_API_KEY is not set (see .env.example)")
     return key
 
 
 def offline_sender(*, system: str, user: str, settings: CallSettings) -> RawResult:
-    raise SystemExit("cache miss with --offline: this run needs calls to the model")
+    raise NoAnswerError("cache miss with --offline: this run needs calls to the model")
 
 
 def sender_for(provider: str, *, offline: bool, accept_data_use: bool) -> Sender:

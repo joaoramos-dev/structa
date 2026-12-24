@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from structa_core.prompt import TableAnswer
-from structa_llm.budget import Budget, BudgetExceededError
+from structa_llm.budget import Budget, BudgetExceededError, FileLedger
 from structa_llm.cache import ResponseCache
 from structa_llm.client import CallSettings, MappingClient, ProviderError, RawResult
 from structa_llm.pricing import TokenUsage
@@ -36,7 +36,9 @@ def make(tmp_path: Path, sender: FakeSender, run_limit: float = 3.0) -> MappingC
     return MappingClient(
         sender=sender,
         cache=ResponseCache(tmp_path / "cache"),
-        budget=Budget(run_limit_usd=run_limit, phase_limit_usd=30.0, ledger=tmp_path / "l.jsonl"),
+        budget=Budget(
+            run_limit_usd=run_limit, total_limit_usd=30.0, ledger=FileLedger(tmp_path / "l.jsonl")
+        ),
         settings=CallSettings(max_tokens=1000),
         prompt_version="1",
     )
@@ -95,3 +97,38 @@ def test_a_provider_error_is_not_cached(tmp_path: Path) -> None:
         client.complete("system", "user")
     client.sender = FakeSender(ok())
     assert not client.complete("system", "user").cached
+
+
+class Entries:
+    """A ledger that keeps reservations, as the agent's does."""
+
+    def __init__(self) -> None:
+        self.usd: list[float] = []
+
+    def spent(self) -> float:
+        return sum(self.usd)
+
+    def reserve(self, usd: float, label: str) -> int:
+        self.usd.append(usd)
+        return len(self.usd) - 1
+
+    def settle(self, entry: int, usd: float, label: str) -> None:
+        self.usd[entry] = usd
+
+
+@pytest.mark.parametrize(
+    ("failure", "kept"), [(ProviderError("busy"), False), (KeyboardInterrupt(), True)]
+)
+def test_only_an_interrupted_call_keeps_its_reservation(
+    tmp_path: Path, failure: BaseException, kept: bool
+) -> None:
+    def sender(**_: object) -> RawResult:
+        raise failure
+
+    ledger = Entries()
+    client = make(tmp_path, FakeSender(ok()))
+    client.sender = sender
+    client.budget = Budget(run_limit_usd=3, total_limit_usd=3, ledger=ledger)
+    with pytest.raises(type(failure)):
+        client.complete("system", "user")
+    assert (ledger.spent() > 0) is kept

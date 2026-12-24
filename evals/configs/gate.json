@@ -1,0 +1,24 @@
+{
+  "dev": {
+    "repeats": 3,
+    "mappings": {
+      "min_hits": 211,
+      "total": 228
+    },
+    "decisions": {
+      "min_hits": 288,
+      "total": 303
+    }
+  },
+  "agent-with-memory": {
+    "repeats": 3,
+    "mappings": {
+      "min_hits": 154,
+      "total": 162
+    },
+    "decisions": {
+      "min_hits": 180,
+      "total": 189
+    }
+  }
+}

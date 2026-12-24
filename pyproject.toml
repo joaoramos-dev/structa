@@ -137,6 +137,8 @@ forbidden_modules = [
     "structa_llm",
     "structa_migrate",
     "google",
+    "langfuse",
+    "opentelemetry",
     "ollama",
     "fastapi",
     "starlette",
