@@ -1,6 +1,6 @@
 # ADR 0007: Agente com revisão humana e memória de correções
 
-- Estado: proposta, à espera da medição
+- Estado: aceita
 - Data: 2026-12-23
 - Fase: 4
 
@@ -81,7 +81,24 @@ Modelo, prompt, busca, limites, repetições e erros plantados foram gravados em
 
 ## Resultados
 
-**Pendentes.** Em 23/12/2026 a cota diária gratuita do Gemini acabou depois da primeira das 10 a 13 chamadas (o mapeamento da `loja_c`). As respostas já recebidas ficam em `evals/llm-agent/`, e a medição continua de onde parou com `structa-eval agent`. Enquanto esta seção estiver assim, nada aqui autoriza dizer que a memória ajuda.
+Medidos em 23 e 24/12/2026 com `gemini-helium`, raciocínio médio. Foram 10 chamadas e US$ 0,80 pelo preço pago. Tabelas completas em `evals/reports/agent/`.
+
+| `loja_d`, 54 vínculos | Certos em cada execução | Erros nos códigos trocados |
+|---|---|---:|
+| Sem memória | 47, 46, 46 | 0 |
+| Com memória | 54, 54, 54 | 0 |
+
+**A meta foi atingida.** Os 23 erros somados das três execuções sem memória sumiram com ela, e nenhum vínculo antes certo piorou.
+
+**O que a memória resolveu.** As oito colunas que erravam dependem de um significado que os dados não mostram, como `10` ser "pendente". Sem saber, o modelo chuta. A memória trouxe a resposta que a pessoa tinha dado na outra loja. É o caso para o qual ela foi feita, e nós o colocamos nos dados: 100% não é uma previsão para outros sistemas.
+
+**O que os códigos trocados mostraram.** Com memória, o modelo seguiu a descrição da coluna e não copiou o significado antigo. Mas a descrição já bastava: sem memória ele também acertou os cinco. O teste mostra que a memória não atrapalhou quando o significado estava documentado. Não medimos códigos trocados **sem** descrição. Nesse caso, esperamos que a memória induza ao erro.
+
+**Erros plantados.** De dez, seis geraram alerta, sem alertas falsos. O modelo consertou cinco deles nas três execuções, sem estragar outros vínculos. Os quatro sem alerta deixam valores válidos.
+
+**Uma correção pode esconder o erro.** O sexto alerta, em `goods.category`, sumiu sem que o erro fosse resolvido. O modelo trocou os códigos copiados por palavras que o destino usa, em ordem alfabética: `A` virou `beauty`, e o certo era `toys`. Aconteceu nas três execuções. Um erro visível virou um erro válido, que nenhuma regra acusa. Dois sinais restam para a pessoa: a coluna aparece em `changed`, e a confiança declarada ficou em torno de 0,5. Por isso a correção volta para a revisão, e "sem alertas" não quer dizer "certo". Não mudamos o agente depois de ver isso; marcar traduções de código sem apoio nos dados é a melhoria mais clara.
+
+**Sem revisão, nada disso aparece.** Na `loja_c`, a primeira proposta tinha 9 vínculos errados em 54 e nenhum alerta. Aprovada sem leitura, ela seria entregue com zero linhas rejeitadas.
 
 ## Alternativas consideradas
 
