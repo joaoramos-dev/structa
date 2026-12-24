@@ -9,7 +9,7 @@ from pathlib import Path
 
 from structa_core.schema import Schema, Table
 from structa_core.transforms import Value
-from structa_migrate.runner import read_table
+from structa_migrate.runner import read_schema, read_table
 
 RawRows = list[tuple[Value, ...]]
 NamedRows = list[dict[str, Value]]
@@ -33,8 +33,7 @@ def _named(table: Table, rows: RawRows) -> NamedRows:
 def load_inputs(folder: Path) -> Inputs:
     """Read FOLDER. ``target/*.csv`` is optional: rows already in use in the target."""
     source_file, target_file = folder / "source.schema.json", folder / "target.schema.json"
-    source = Schema.model_validate_json(source_file.read_text(encoding="utf-8"))
-    target = Schema.model_validate_json(target_file.read_text(encoding="utf-8"))
+    source, target = read_schema(source_file), read_schema(target_file)
     files = [source_file, target_file]
     raw: dict[str, RawRows] = {}
     for table in source.tables:
