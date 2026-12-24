@@ -1,0 +1,203 @@
+# Gold standard for the AGENT pair that measures the memory of corrections (ADR 0007).
+# Tag "shared": same convention as loja_c. Tag "swapped": different from loja_c, and
+# documented in this schema, so a remembered correction must not win.
+pair: loja_d__plataforma_z
+split: agent
+source_system: loja_d
+target_system: plataforma_z
+
+mappings:
+  # --- PESSOA -> members
+  - {target: members.member_id, sources: [PESSOA.COD_PES], difficulty: medium, tags: [abbreviation]}
+  - {target: members.full_name, sources: [PESSOA.NOME_PES], difficulty: easy, tags: [abbreviation]}
+  - {target: members.email, sources: [PESSOA.MAIL_PES], difficulty: easy}
+  - {target: members.tax_number, sources: [PESSOA.CGC_PES], difficulty: medium, tags: [synonym]}
+  - target: members.born_on
+    sources: [PESSOA.DT1_PES]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: hard
+    tags: [date_format, shared]
+    note: DT1 is the birth date; the name does not say.
+  - target: members.joined_on
+    sources: [PESSOA.DT2_PES]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: hard
+    tags: [date_format, shared]
+    note: DT2 is the sign-up date; the name does not say.
+  - {target: members.city, sources: [PESSOA.CID_PES], difficulty: easy, tags: [abbreviation]}
+  - {target: members.region, sources: [PESSOA.UF_PES], difficulty: medium, tags: [synonym]}
+  - target: members.active
+    sources: [PESSOA.SIT_PES]
+    transforms: [{kind: map_values, mapping: {"1": "false", "2": "true"}}]
+    difficulty: hard
+    tags: [codes, swapped]
+    note: Here 1 is inactive; in loja_c 1 is active.
+  - target: members.tier
+    sources: [PESSOA.CLASSE_PES]
+    transforms: [{kind: map_values, mapping: {"1": vip, "2": retail, "3": wholesale}}]
+    difficulty: hard
+    tags: [codes, shared]
+  - target: members.language
+    sources: [PESSOA.IDIOMA_PES]
+    transforms: [{kind: map_values, mapping: {"1": en, "2": pt}}]
+    difficulty: hard
+    tags: [codes, swapped]
+    note: Here 1 is English; in loja_c 1 is Portuguese.
+  - target: members.credit_limit
+    sources: [PESSOA.LIMITE_PES]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: hard
+    tags: [units, shared]
+    note: Cents; the name does not say.
+
+  # --- PRODUTO -> goods
+  - {target: goods.good_id, sources: [PRODUTO.COD_PRD], difficulty: medium, tags: [abbreviation]}
+  - {target: goods.sku, sources: [PRODUTO.REF_PRD], difficulty: medium, tags: [synonym]}
+  - {target: goods.title, sources: [PRODUTO.NOME_PRD], difficulty: easy, tags: [synonym]}
+  - target: goods.category
+    sources: [PRODUTO.GRUPO_PRD]
+    transforms:
+      - kind: map_values
+        mapping: {A: toys, B: books, C: home, D: beauty, E: electronics, F: sports}
+    difficulty: hard
+    tags: [codes, shared]
+  - target: goods.cost
+    sources: [PRODUTO.VL1_PRD]
+    difficulty: hard
+    tags: [shared]
+    note: VL1 is the cost and VL2 the price.
+  - {target: goods.price, sources: [PRODUTO.VL2_PRD], difficulty: hard, tags: [shared]}
+  - target: goods.weight_kg
+    sources: [PRODUTO.PESO_PRD]
+    transforms: [{kind: scale, factor: "0.1", ndigits: 1}]
+    difficulty: hard
+    tags: [units, shared]
+    note: Hectograms (100 g); the name does not say.
+  - target: goods.available
+    sources: [PRODUTO.SIT_PRD]
+    transforms: [{kind: map_values, mapping: {"1": "false", "2": "true"}}]
+    difficulty: hard
+    tags: [codes, swapped]
+  - {target: goods.stock, sources: [PRODUTO.QTDE_PRD], difficulty: medium, tags: [abbreviation]}
+
+  # --- VENDA -> sales
+  - {target: sales.sale_id, sources: [VENDA.NUM_VEN], difficulty: medium, tags: [abbreviation]}
+  - {target: sales.member_id, sources: [VENDA.PES_VEN], difficulty: medium, tags: [abbreviation]}
+  - target: sales.sold_at
+    sources: [VENDA.DATA_HORA_VEN]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y %H:%M", output: timestamp}]
+    difficulty: medium
+    tags: [abbreviation, date_format]
+  - target: sales.status
+    sources: [VENDA.SIT_VEN]
+    transforms:
+      - kind: map_values
+        mapping: {"10": pending, "20": cancelled, "30": paid, "40": delivered, "50": shipped}
+    difficulty: hard
+    tags: [codes, shared]
+    note: The numbers do not follow the order of the process.
+  - target: sales.channel
+    sources: [VENDA.CANAL_VEN]
+    transforms: [{kind: map_values, mapping: {K: store, L: web, M: app}}]
+    difficulty: hard
+    tags: [codes, shared]
+  - target: sales.discount
+    sources: [VENDA.VL1_VEN]
+    difficulty: hard
+    tags: [shared]
+    note: VL1 discount, VL2 goods, VL3 total, VL4 freight.
+  - {target: sales.subtotal, sources: [VENDA.VL2_VEN], difficulty: hard, tags: [shared]}
+  - {target: sales.total, sources: [VENDA.VL3_VEN], difficulty: hard, tags: [shared]}
+  - {target: sales.shipping, sources: [VENDA.VL4_VEN], difficulty: hard, tags: [shared]}
+  - target: sales.cancel_reason
+    sources: [VENDA.MOTIVO_VEN]
+    transforms: [{kind: map_values, mapping: {"1": customer, "2": fraud, "3": stock}}]
+    difficulty: hard
+    tags: [codes, swapped]
+  - {target: sales.coupon, sources: [VENDA.CUP_VEN], difficulty: medium, tags: [abbreviation]}
+
+  # --- VENDA_ITEM -> sale_lines
+  - {target: sale_lines.line_id, sources: [VENDA_ITEM.COD_VIT], difficulty: medium, tags: [abbreviation]}
+  - {target: sale_lines.sale_id, sources: [VENDA_ITEM.VEN_VIT], difficulty: medium, tags: [abbreviation]}
+  - {target: sale_lines.position, sources: [VENDA_ITEM.SEQ_VIT], difficulty: medium, tags: [synonym]}
+  - {target: sale_lines.good_id, sources: [VENDA_ITEM.PRD_VIT], difficulty: medium, tags: [abbreviation]}
+  - {target: sale_lines.quantity, sources: [VENDA_ITEM.QTDE_VIT], difficulty: easy, tags: [abbreviation]}
+  - target: sale_lines.unit_price
+    sources: [VENDA_ITEM.VL_UNIT_VIT]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: hard
+    tags: [units, shared]
+    note: Cents, while the line total is in reais.
+  - {target: sale_lines.line_total, sources: [VENDA_ITEM.VLT_VIT], difficulty: medium, tags: [abbreviation]}
+
+  # --- REMESSA -> parcels
+  - {target: parcels.parcel_id, sources: [REMESSA.COD_REM], difficulty: medium, tags: [abbreviation]}
+  - {target: parcels.sale_id, sources: [REMESSA.VEN_REM], difficulty: medium, tags: [abbreviation]}
+  - target: parcels.carrier
+    sources: [REMESSA.TRANSP_REM]
+    transforms:
+      - kind: map_values
+        mapping: {T1: loggi, T2: correios, T3: azul_cargo, T4: jadlog}
+    difficulty: hard
+    tags: [codes, shared]
+  - target: parcels.service
+    sources: [REMESSA.SERVICO_REM]
+    transforms: [{kind: map_values, mapping: {"1": express, "2": standard}}]
+    difficulty: hard
+    tags: [codes, swapped]
+  - {target: parcels.tracking, sources: [REMESSA.RASTRO_REM], difficulty: medium, tags: [abbreviation]}
+  - target: parcels.shipped_on
+    sources: [REMESSA.DT2_REM]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: hard
+    tags: [date_format, shared]
+    note: DT1 expected, DT2 shipped, DT3 delivered.
+  - target: parcels.delivered_on
+    sources: [REMESSA.DT3_REM]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: hard
+    tags: [date_format, shared]
+
+  # --- RECEBIMENTO -> receipts
+  - {target: receipts.receipt_id, sources: [RECEBIMENTO.COD_RCB], difficulty: medium, tags: [abbreviation]}
+  - {target: receipts.sale_id, sources: [RECEBIMENTO.VEN_RCB], difficulty: medium, tags: [abbreviation]}
+  - target: receipts.method
+    sources: [RECEBIMENTO.FORMA_RCB]
+    transforms:
+      - kind: map_values
+        mapping: {"1": pix, "2": boleto, "3": debit_card, "4": credit_card}
+    difficulty: hard
+    tags: [codes, shared]
+  - {target: receipts.installments, sources: [RECEBIMENTO.PAR_RCB], difficulty: medium, tags: [abbreviation]}
+  - target: receipts.amount
+    sources: [RECEBIMENTO.VLR_RCB]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: hard
+    tags: [units, shared]
+    note: Cents; the name does not say.
+  - target: receipts.received_on
+    sources: [RECEBIMENTO.DAT_RCB]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: medium
+    tags: [date_format]
+  - target: receipts.status
+    sources: [RECEBIMENTO.SIT_RCB]
+    transforms: [{kind: map_values, mapping: {"1": refunded, "2": approved}}]
+    difficulty: hard
+    tags: [codes, shared]
+  - {target: receipts.gateway_ref, sources: [RECEBIMENTO.NSU_RCB], difficulty: hard, tags: [synonym]}
+
+no_match:
+  - {source: PESSOA.OBS_PES, difficulty: easy, note: Free-text remark.}
+  - {source: PESSOA.USU_PES, difficulty: easy, tags: [internal]}
+  - {source: PRODUTO.FOR_PRD, difficulty: easy, note: Supplier.}
+  - {source: PRODUTO.NCM_PRD, difficulty: easy, note: Tax classification code.}
+  - {source: VENDA.NF_VEN, difficulty: medium, tags: [decoy], note: Invoice number.}
+  - {source: VENDA.VEND_VEN, difficulty: easy, tags: [internal], note: Sales representative.}
+  - {source: VENDA_ITEM.DEP_VIT, difficulty: easy, tags: [internal], note: Warehouse.}
+  - {source: REMESSA.DT1_REM, difficulty: hard, tags: [decoy, shared], note: Expected delivery date.}
+  - {source: RECEBIMENTO.AUT_RCB, difficulty: medium, tags: [decoy], note: Authorization code.}
+
+target_defaults:
+  - target: sales.currency
+    transforms: [{kind: default, value: BRL}]

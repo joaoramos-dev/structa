@@ -1,0 +1,418 @@
+{
+  "system": "plataforma_z",
+  "tables": [
+    {
+      "name": "members",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "full_name",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "tax_number",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "born_on",
+          "type": "date",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "joined_on",
+          "type": "date",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "region",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "tier",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "language",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "credit_limit",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "member_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "goods",
+      "columns": [
+        {
+          "name": "good_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "sku",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "cost",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "price",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "weight_kg",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "available",
+          "type": "boolean",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "stock",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "good_id"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "sales",
+      "columns": [
+        {
+          "name": "sale_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "member_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "sold_at",
+          "type": "timestamp",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "channel",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "shipping",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "discount",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "total",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "cancel_reason",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "coupon",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "nullable": false,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "sale_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "member_id",
+          "ref_table": "members",
+          "ref_column": "member_id"
+        }
+      ]
+    },
+    {
+      "name": "sale_lines",
+      "columns": [
+        {
+          "name": "line_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "sale_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "good_id",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "line_total",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "line_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "sale_id",
+          "ref_table": "sales",
+          "ref_column": "sale_id"
+        },
+        {
+          "column": "good_id",
+          "ref_table": "goods",
+          "ref_column": "good_id"
+        }
+      ]
+    },
+    {
+      "name": "parcels",
+      "columns": [
+        {
+          "name": "parcel_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "sale_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "carrier",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "service",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "tracking",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "shipped_on",
+          "type": "date",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "delivered_on",
+          "type": "date",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "parcel_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "sale_id",
+          "ref_table": "sales",
+          "ref_column": "sale_id"
+        }
+      ]
+    },
+    {
+      "name": "receipts",
+      "columns": [
+        {
+          "name": "receipt_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "sale_id",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "method",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "installments",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "received_on",
+          "type": "date",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "gateway_ref",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "receipt_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "sale_id",
+          "ref_table": "sales",
+          "ref_column": "sale_id"
+        }
+      ]
+    }
+  ]
+}

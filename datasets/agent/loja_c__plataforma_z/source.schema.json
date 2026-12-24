@@ -1,0 +1,466 @@
+{
+  "system": "loja_c",
+  "tables": [
+    {
+      "name": "CAD_PES",
+      "columns": [
+        {
+          "name": "PES_COD",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "PES_NOM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PES_MAIL",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PES_DOC",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PES_DT1",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PES_DT2",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PES_CID",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PES_UF",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PES_SIT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PES_CLS",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PES_IDI",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PES_LIM",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PES_OBS",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "PES_USU",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "PES_COD"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "CAD_ITM",
+      "columns": [
+        {
+          "name": "ITM_COD",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "ITM_REF",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITM_NOM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITM_GRP",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITM_VL1",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITM_VL2",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITM_PESO",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITM_SIT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITM_QTD",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITM_FOR",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITM_NCM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "ITM_COD"
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "MOV_VDA",
+      "columns": [
+        {
+          "name": "VDA_NUM",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "VDA_PES",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VDA_DTH",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VDA_SIT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VDA_CAN",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VDA_VL1",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VDA_VL2",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VDA_VL3",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VDA_VL4",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VDA_MOT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VDA_CUP",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VDA_NF",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "VDA_VEND",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "VDA_NUM"
+      ],
+      "foreign_keys": [
+        {
+          "column": "VDA_PES",
+          "ref_table": "CAD_PES",
+          "ref_column": "PES_COD"
+        }
+      ]
+    },
+    {
+      "name": "MOV_ITV",
+      "columns": [
+        {
+          "name": "ITV_COD",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "ITV_VDA",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITV_SEQ",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITV_ITM",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITV_QTD",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITV_VLU",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITV_VLT",
+          "type": "decimal",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ITV_DEP",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "ITV_COD"
+      ],
+      "foreign_keys": [
+        {
+          "column": "ITV_VDA",
+          "ref_table": "MOV_VDA",
+          "ref_column": "VDA_NUM"
+        },
+        {
+          "column": "ITV_ITM",
+          "ref_table": "CAD_ITM",
+          "ref_column": "ITM_COD"
+        }
+      ]
+    },
+    {
+      "name": "MOV_ENT",
+      "columns": [
+        {
+          "name": "ENT_COD",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "ENT_VDA",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ENT_TRP",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ENT_SRV",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ENT_RAS",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ENT_DT1",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ENT_DT2",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "ENT_DT3",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "ENT_COD"
+      ],
+      "foreign_keys": [
+        {
+          "column": "ENT_VDA",
+          "ref_table": "MOV_VDA",
+          "ref_column": "VDA_NUM"
+        }
+      ]
+    },
+    {
+      "name": "MOV_REC",
+      "columns": [
+        {
+          "name": "REC_COD",
+          "type": "integer",
+          "nullable": false,
+          "description": null
+        },
+        {
+          "name": "REC_VDA",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "REC_FRM",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "REC_PAR",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "REC_VLR",
+          "type": "integer",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "REC_DAT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "REC_SIT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "REC_AUT",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        },
+        {
+          "name": "REC_NSU",
+          "type": "text",
+          "nullable": true,
+          "description": null
+        }
+      ],
+      "primary_key": [
+        "REC_COD"
+      ],
+      "foreign_keys": [
+        {
+          "column": "REC_VDA",
+          "ref_table": "MOV_VDA",
+          "ref_column": "VDA_NUM"
+        }
+      ]
+    }
+  ]
+}

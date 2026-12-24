@@ -1,0 +1,202 @@
+# Gold standard for the AGENT pair that teaches corrections (ADR 0007).
+# Tag "shared": loja_d follows the same convention. Tag "swapped": loja_d changed it.
+pair: loja_c__plataforma_z
+split: agent
+source_system: loja_c
+target_system: plataforma_z
+
+mappings:
+  # --- CAD_PES -> members
+  - {target: members.member_id, sources: [CAD_PES.PES_COD], difficulty: medium, tags: [abbreviation]}
+  - {target: members.full_name, sources: [CAD_PES.PES_NOM], difficulty: easy, tags: [abbreviation]}
+  - {target: members.email, sources: [CAD_PES.PES_MAIL], difficulty: easy}
+  - {target: members.tax_number, sources: [CAD_PES.PES_DOC], difficulty: medium, tags: [synonym]}
+  - target: members.born_on
+    sources: [CAD_PES.PES_DT1]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: hard
+    tags: [date_format, shared]
+    note: DT1 is the birth date; the name does not say.
+  - target: members.joined_on
+    sources: [CAD_PES.PES_DT2]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: hard
+    tags: [date_format, shared]
+    note: DT2 is the sign-up date; the name does not say.
+  - {target: members.city, sources: [CAD_PES.PES_CID], difficulty: easy, tags: [abbreviation]}
+  - {target: members.region, sources: [CAD_PES.PES_UF], difficulty: medium, tags: [synonym]}
+  - target: members.active
+    sources: [CAD_PES.PES_SIT]
+    transforms: [{kind: map_values, mapping: {"1": "true", "2": "false"}}]
+    difficulty: hard
+    tags: [codes, swapped]
+    note: Here 1 is active; in loja_d 1 is inactive.
+  - target: members.tier
+    sources: [CAD_PES.PES_CLS]
+    transforms: [{kind: map_values, mapping: {"1": vip, "2": retail, "3": wholesale}}]
+    difficulty: hard
+    tags: [codes, shared]
+  - target: members.language
+    sources: [CAD_PES.PES_IDI]
+    transforms: [{kind: map_values, mapping: {"1": pt, "2": en}}]
+    difficulty: hard
+    tags: [codes, swapped]
+    note: Here 1 is Portuguese; in loja_d 1 is English.
+  - target: members.credit_limit
+    sources: [CAD_PES.PES_LIM]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: hard
+    tags: [units, shared]
+    note: Cents; the name does not say.
+
+  # --- CAD_ITM -> goods
+  - {target: goods.good_id, sources: [CAD_ITM.ITM_COD], difficulty: medium, tags: [abbreviation]}
+  - {target: goods.sku, sources: [CAD_ITM.ITM_REF], difficulty: medium, tags: [synonym]}
+  - {target: goods.title, sources: [CAD_ITM.ITM_NOM], difficulty: easy, tags: [synonym]}
+  - target: goods.category
+    sources: [CAD_ITM.ITM_GRP]
+    transforms:
+      - kind: map_values
+        mapping: {A: toys, B: books, C: home, D: beauty, E: electronics, F: sports}
+    difficulty: hard
+    tags: [codes, shared]
+  - target: goods.cost
+    sources: [CAD_ITM.ITM_VL1]
+    difficulty: hard
+    tags: [shared]
+    note: VL1 is the cost and VL2 the price.
+  - {target: goods.price, sources: [CAD_ITM.ITM_VL2], difficulty: hard, tags: [shared]}
+  - target: goods.weight_kg
+    sources: [CAD_ITM.ITM_PESO]
+    transforms: [{kind: scale, factor: "0.1", ndigits: 1}]
+    difficulty: hard
+    tags: [units, shared]
+    note: Hectograms (100 g); the name does not say.
+  - target: goods.available
+    sources: [CAD_ITM.ITM_SIT]
+    transforms: [{kind: map_values, mapping: {"1": "true", "2": "false"}}]
+    difficulty: hard
+    tags: [codes, swapped]
+  - {target: goods.stock, sources: [CAD_ITM.ITM_QTD], difficulty: medium, tags: [abbreviation]}
+
+  # --- MOV_VDA -> sales
+  - {target: sales.sale_id, sources: [MOV_VDA.VDA_NUM], difficulty: medium, tags: [abbreviation]}
+  - {target: sales.member_id, sources: [MOV_VDA.VDA_PES], difficulty: medium, tags: [abbreviation]}
+  - target: sales.sold_at
+    sources: [MOV_VDA.VDA_DTH]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y %H:%M", output: timestamp}]
+    difficulty: medium
+    tags: [abbreviation, date_format]
+  - target: sales.status
+    sources: [MOV_VDA.VDA_SIT]
+    transforms:
+      - kind: map_values
+        mapping: {"10": pending, "20": cancelled, "30": paid, "40": delivered, "50": shipped}
+    difficulty: hard
+    tags: [codes, shared]
+    note: The numbers do not follow the order of the process.
+  - target: sales.channel
+    sources: [MOV_VDA.VDA_CAN]
+    transforms: [{kind: map_values, mapping: {K: store, L: web, M: app}}]
+    difficulty: hard
+    tags: [codes, shared]
+  - target: sales.discount
+    sources: [MOV_VDA.VDA_VL1]
+    difficulty: hard
+    tags: [shared]
+    note: VL1 discount, VL2 goods, VL3 total, VL4 freight.
+  - {target: sales.subtotal, sources: [MOV_VDA.VDA_VL2], difficulty: hard, tags: [shared]}
+  - {target: sales.total, sources: [MOV_VDA.VDA_VL3], difficulty: hard, tags: [shared]}
+  - {target: sales.shipping, sources: [MOV_VDA.VDA_VL4], difficulty: hard, tags: [shared]}
+  - target: sales.cancel_reason
+    sources: [MOV_VDA.VDA_MOT]
+    transforms: [{kind: map_values, mapping: {"1": stock, "2": customer, "3": fraud}}]
+    difficulty: hard
+    tags: [codes, swapped]
+  - {target: sales.coupon, sources: [MOV_VDA.VDA_CUP], difficulty: medium, tags: [abbreviation]}
+
+  # --- MOV_ITV -> sale_lines
+  - {target: sale_lines.line_id, sources: [MOV_ITV.ITV_COD], difficulty: medium, tags: [abbreviation]}
+  - {target: sale_lines.sale_id, sources: [MOV_ITV.ITV_VDA], difficulty: medium, tags: [abbreviation]}
+  - {target: sale_lines.position, sources: [MOV_ITV.ITV_SEQ], difficulty: medium, tags: [synonym]}
+  - {target: sale_lines.good_id, sources: [MOV_ITV.ITV_ITM], difficulty: medium, tags: [abbreviation]}
+  - {target: sale_lines.quantity, sources: [MOV_ITV.ITV_QTD], difficulty: easy, tags: [abbreviation]}
+  - target: sale_lines.unit_price
+    sources: [MOV_ITV.ITV_VLU]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: hard
+    tags: [units, shared]
+    note: Cents, while the line total is in reais.
+  - {target: sale_lines.line_total, sources: [MOV_ITV.ITV_VLT], difficulty: medium, tags: [abbreviation]}
+
+  # --- MOV_ENT -> parcels
+  - {target: parcels.parcel_id, sources: [MOV_ENT.ENT_COD], difficulty: medium, tags: [abbreviation]}
+  - {target: parcels.sale_id, sources: [MOV_ENT.ENT_VDA], difficulty: medium, tags: [abbreviation]}
+  - target: parcels.carrier
+    sources: [MOV_ENT.ENT_TRP]
+    transforms:
+      - kind: map_values
+        mapping: {T1: loggi, T2: correios, T3: azul_cargo, T4: jadlog}
+    difficulty: hard
+    tags: [codes, shared]
+  - target: parcels.service
+    sources: [MOV_ENT.ENT_SRV]
+    transforms: [{kind: map_values, mapping: {"1": standard, "2": express}}]
+    difficulty: hard
+    tags: [codes, swapped]
+  - {target: parcels.tracking, sources: [MOV_ENT.ENT_RAS], difficulty: medium, tags: [abbreviation]}
+  - target: parcels.shipped_on
+    sources: [MOV_ENT.ENT_DT2]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: hard
+    tags: [date_format, shared]
+    note: DT1 expected, DT2 shipped, DT3 delivered.
+  - target: parcels.delivered_on
+    sources: [MOV_ENT.ENT_DT3]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: hard
+    tags: [date_format, shared]
+
+  # --- MOV_REC -> receipts
+  - {target: receipts.receipt_id, sources: [MOV_REC.REC_COD], difficulty: medium, tags: [abbreviation]}
+  - {target: receipts.sale_id, sources: [MOV_REC.REC_VDA], difficulty: medium, tags: [abbreviation]}
+  - target: receipts.method
+    sources: [MOV_REC.REC_FRM]
+    transforms:
+      - kind: map_values
+        mapping: {"1": pix, "2": boleto, "3": debit_card, "4": credit_card}
+    difficulty: hard
+    tags: [codes, shared]
+  - {target: receipts.installments, sources: [MOV_REC.REC_PAR], difficulty: medium, tags: [abbreviation]}
+  - target: receipts.amount
+    sources: [MOV_REC.REC_VLR]
+    transforms: [{kind: scale, factor: "0.01", ndigits: 2}]
+    difficulty: hard
+    tags: [units, shared]
+    note: Cents; the name does not say.
+  - target: receipts.received_on
+    sources: [MOV_REC.REC_DAT]
+    transforms: [{kind: parse_date, format: "%d/%m/%Y"}]
+    difficulty: medium
+    tags: [date_format]
+  - target: receipts.status
+    sources: [MOV_REC.REC_SIT]
+    transforms: [{kind: map_values, mapping: {"1": refunded, "2": approved}}]
+    difficulty: hard
+    tags: [codes, shared]
+  - {target: receipts.gateway_ref, sources: [MOV_REC.REC_NSU], difficulty: hard, tags: [synonym]}
+
+no_match:
+  - {source: CAD_PES.PES_OBS, difficulty: easy, note: Free-text remark.}
+  - {source: CAD_PES.PES_USU, difficulty: easy, tags: [internal]}
+  - {source: CAD_ITM.ITM_FOR, difficulty: easy, note: Supplier.}
+  - {source: CAD_ITM.ITM_NCM, difficulty: easy, note: Tax classification code.}
+  - {source: MOV_VDA.VDA_NF, difficulty: medium, tags: [decoy], note: Invoice number.}
+  - {source: MOV_VDA.VDA_VEND, difficulty: easy, tags: [internal], note: Sales representative.}
+  - {source: MOV_ITV.ITV_DEP, difficulty: easy, tags: [internal], note: Warehouse.}
+  - {source: MOV_ENT.ENT_DT1, difficulty: hard, tags: [decoy, shared], note: Expected delivery date.}
+  - {source: MOV_REC.REC_AUT, difficulty: medium, tags: [decoy], note: Authorization code.}
+
+target_defaults:
+  - target: sales.currency
+    transforms: [{kind: default, value: BRL}]

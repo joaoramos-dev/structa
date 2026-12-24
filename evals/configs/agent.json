@@ -1,0 +1,16 @@
+{
+  "teach": "loja_c__plataforma_z",
+  "measure": "loja_d__plataforma_z",
+  "provider": "gemini",
+  "model": "gemini-helium",
+  "thinking": "medium",
+  "repeats": 3,
+  "prompt_version": "2",
+  "agent_prompt_version": "1",
+  "prompts_sha256": "537b54f694e2b2d84d75788ac014dda04f9fea8682763ca56b1cdd903047d735",
+  "recall_per_column": 3,
+  "recall_minimum": 0.5,
+  "codes_weight": 0.3,
+  "max_corrections": 2,
+  "planted_sha256": "eaaad08b7670ea5025ac43f54951a43403ed1fd3d7074473a6260d4aa083ed02"
+}

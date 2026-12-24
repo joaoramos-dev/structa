@@ -1,4 +1,4 @@
-"""Command line: structa-eval {calibrate,baseline,llm,delivery}.
+"""Command line: structa-eval {calibrate,baseline,llm,delivery,agent}.
 
 calibrate  choose the baseline's weights and thresholds on dev; write the config
 baseline   run the calibrated baseline on every split; write the reports
@@ -7,6 +7,8 @@ llm        run an LLM mapper on one split (dev calibrates, test reuses); write t
            never calls.
 delivery   migrate with each mapper's specification, on the database in DATABASE_URL, and
            count the rows and cells that arrive right. Everything is undone at the end.
+agent      measure the correction memory and the review loop on the agent pairs, with the
+           settings frozen in evals/configs/agent.json
 """
 
 from __future__ import annotations
@@ -22,10 +24,20 @@ from pathlib import Path
 
 import psycopg
 
+from structa_agent.cli import make_client
 from structa_core.baseline import predict, score_pairs
 from structa_core.prompt import PROMPT_VERSION
 from structa_datagen.dataset import LoadedPair, load_pair
 from structa_datagen.pairs import PAIRS
+from structa_evals.agent_run import (
+    Run,
+    agent_settings,
+    compare,
+    map_once,
+    render_agent,
+    repair,
+    teach,
+)
 from structa_evals.calibrate import Calibration, calibrate, choose_accept_threshold
 from structa_evals.delivery import assemble_for, delivery_report, render_delivery
 from structa_evals.llm_run import DEV_OFFER, LlmResult, System, run_llm
@@ -34,43 +46,17 @@ from structa_evals.report import Report, build_report, render_markdown
 from structa_evals.specs import candidate_coverage, spec_metrics
 from structa_llm.budget import Budget, BudgetExceededError
 from structa_llm.cache import ResponseCache
-from structa_llm.client import CallSettings, MappingClient, ProviderError, RawResult, Sender
-from structa_llm.providers import GEMINI_NOTICE, gemini_sender, ollama_sender
+from structa_llm.client import CallSettings, MappingClient, ProviderError
+from structa_llm.options import add_call_options, add_model_options, sender_for
 
+# The agent pairs answer other questions and have reports of their own.
+MAPPER_PAIRS = tuple(spec for spec in PAIRS if spec.split in {"dev", "test"})
 LLM_ROOT = Path("evals/llm")
 
 
 def _write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(text.encode("utf-8"))
-
-
-def _api_key(env_file: Path) -> str:
-    """GEMINI_API_KEY from the environment or from a local, gitignored .env."""
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key and env_file.exists():
-        for line in env_file.read_text(encoding="utf-8").splitlines():
-            name, sep, value = line.strip().partition("=")
-            if sep and name.strip() == "GEMINI_API_KEY":
-                key = value.strip().strip("\"'")
-    if not key:
-        raise SystemExit("GEMINI_API_KEY is not set (see .env.example)")
-    return key
-
-
-def _offline(*, system: str, user: str, settings: CallSettings) -> RawResult:
-    raise SystemExit("cache miss with --offline: this run needs calls to the model")
-
-
-def _sender(args: argparse.Namespace) -> Sender:
-    if args.offline:
-        return _offline
-    if args.provider == "ollama":
-        return ollama_sender()
-    if not args.accept_data_use:
-        raise SystemExit(f"{GEMINI_NOTICE}\nTo go on, run again with --accept-data-use.")
-    print(GEMINI_NOTICE, file=sys.stderr)
-    return gemini_sender(_api_key(Path(".env")))
 
 
 def _frozen_threshold(config: Path, frozen: dict[str, object]) -> float:
@@ -140,12 +126,14 @@ def _llm(args: argparse.Namespace, calibration: Calibration) -> int:
     out: Path = args.reports / f"llm-{system}"
     accept = _frozen_threshold(config, frozen) if split == "test" else None
 
-    pairs = [spec for spec in PAIRS if spec.split == split]
+    pairs = [spec for spec in MAPPER_PAIRS if spec.split == split]
     if len(pairs) != 1:
         raise SystemExit(f"expected one pair in split {split}, found {len(pairs)}")
     loaded = load_pair(args.datasets, pairs[0])
     client = MappingClient(
-        sender=_sender(args),
+        sender=sender_for(
+            args.provider, offline=args.offline, accept_data_use=args.accept_data_use
+        ),
         cache=ResponseCache(args.llm_root / "cache"),
         budget=Budget(
             run_limit_usd=args.run_cap,
@@ -214,7 +202,7 @@ def _delivery(args: argparse.Namespace) -> int:
     with psycopg.connect(dsn, connect_timeout=5, autocommit=True) as connection:
         reports = [
             delivery_report(connection, load_pair(args.datasets, spec), args.reports)
-            for spec in PAIRS
+            for spec in MAPPER_PAIRS
         ]
     out: Path = args.reports / "delivery"
     for report in reports:
@@ -225,40 +213,93 @@ def _delivery(args: argparse.Namespace) -> int:
     return 0
 
 
+def _agent(args: argparse.Namespace) -> int:
+    """Settings come from the frozen file only: no option can change them."""
+    frozen = json.loads(args.agent_config.read_text(encoding="utf-8"))
+    actual = agent_settings()
+    changed = sorted(k for k, v in actual.items() if frozen.get(k) != v)
+    if changed:
+        raise SystemExit(f"the code differs from {args.agent_config} in {changed}")
+    settings = CallSettings(frozen["provider"], frozen["model"], frozen["thinking"])
+    client = make_client(
+        sender_for(settings.provider, offline=args.offline, accept_data_use=args.accept_data_use),
+        settings,
+        args.agent_root,
+        run_cap=args.run_cap,
+        phase_cap=args.phase_cap,
+    )
+    pairs = {s.name: load_pair(args.datasets, s) for s in PAIRS if s.split == "agent"}
+    school, exam = pairs[frozen["teach"]], pairs[frozen["measure"]]
+    repeats = range(1, frozen["repeats"] + 1)
+
+    first = map_once(client, school, (), "teach")
+    memory = teach(school, first)
+    modes: dict[str, list[Run]] = {"without": [], "with": []}
+    planted = []
+    for number in repeats:
+        client.settings = replace(settings, repeat=number)
+        # Alternated, so a change on the provider's side reaches both modes alike.
+        modes["without"].append(map_once(client, exam, (), "without-memory"))
+        modes["with"].append(map_once(client, exam, memory, "with-memory"))
+    for number in repeats:
+        client.settings = replace(settings, repeat=number)
+        planted.append(repair(client, school))
+
+    report = {
+        "settings": frozen,
+        "mappings": len(exam.gold.mappings),
+        "teach": first.entry
+        | {"remembered": len(memory), "corrected": sum(e.corrected for e in memory)},
+        "recall": {
+            "runs": {mode: [run.entry for run in runs] for mode, runs in modes.items()},
+            "comparison": compare(modes["without"], modes["with"]),
+        },
+        "planted": planted,
+    }
+    out: Path = args.reports / "agent"
+    for mode, runs in modes.items():
+        for number, run in enumerate(runs, start=1):
+            text = run.predictions.model_dump_json(indent=2) + "\n"
+            _write(out / f"{mode}-memory-{number}.predictions.json", text)
+    _write(out / "report.json", json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    _write(out / "README.md", render_agent(report))
+    print(
+        f"wrote reports to {out}; spent now US$ {client.budget.run_spent_usd:.4f}, "
+        f"phase US$ {client.budget.phase_spent_usd:.4f}"
+    )
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="structa-eval")
-    parser.add_argument("command", choices=["calibrate", "baseline", "llm", "delivery"])
+    parser.add_argument("command", choices=["calibrate", "baseline", "llm", "delivery", "agent"])
     parser.add_argument("--datasets", type=Path, default=Path("datasets"))
     parser.add_argument("--config", type=Path, default=Path("evals/configs/baseline.json"))
     parser.add_argument("--out", type=Path, default=Path("evals/reports/baseline"))
     parser.add_argument("--system", choices=["pipeline", "single"], default="single")
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
-    parser.add_argument("--provider", choices=["gemini", "ollama"], default="gemini")
-    parser.add_argument("--model", default="gemini-helium")
-    parser.add_argument(
-        "--thinking",
-        choices=["off", "minimal", "low", "medium", "high", "xhigh"],
-        default="medium",
-    )
+    add_model_options(parser)
     parser.add_argument("--repeat", type=int, choices=range(1, 6), default=1, help="dev only")
-    parser.add_argument("--run-cap", type=float, default=2.0, help="US$ per run")
-    parser.add_argument("--phase-cap", type=float, default=5.0, help="US$ for the phase")
-    parser.add_argument(
-        "--accept-data-use", action="store_true", help="you read what the Gemini free tier keeps"
-    )
+    add_call_options(parser, phase_cap=5.0)
     parser.add_argument("--reports", type=Path, default=Path("evals/reports"))
-    parser.add_argument("--offline", action="store_true", help="answer only from the cache")
     parser.add_argument("--llm-root", type=Path, default=LLM_ROOT)
+    parser.add_argument("--agent-root", type=Path, default=Path("evals/llm-agent"))
+    parser.add_argument("--agent-config", type=Path, default=Path("evals/configs/agent.json"))
     args = parser.parse_args(argv)
     root: Path = args.datasets
     config: Path = args.config
 
     if args.command == "delivery":
         return _delivery(args)
+    if args.command == "agent":
+        try:
+            return _agent(args)
+        except (ProviderError, BudgetExceededError) as exc:
+            raise SystemExit(f"stopped: {exc}") from None
 
     if args.command == "calibrate":
         dev = []
-        for spec in PAIRS:
+        for spec in MAPPER_PAIRS:
             if spec.split != "dev":
                 continue  # The test split is never loaded for calibration.
             loaded = load_pair(root, spec)
@@ -279,7 +320,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     out: Path = args.out
     reports: list[Report] = []
-    for spec in PAIRS:
+    for spec in MAPPER_PAIRS:
         started = time.perf_counter()
         loaded = load_pair(root, spec)
         predictions = predict(

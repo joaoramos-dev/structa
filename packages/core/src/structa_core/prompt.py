@@ -187,13 +187,13 @@ def build_request(
     )
 
 
-def _escape(text: str) -> str:
+def escape_json(text: str) -> str:
     # Valid JSON escapes, so the block parses back to the same values.
     return text.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
 
 
 def render_user_message(request: MappingRequest) -> str:
-    data = _escape(json.dumps(request.payload, ensure_ascii=False, separators=(",", ":")))
+    data = escape_json(json.dumps(request.payload, ensure_ascii=False, separators=(",", ":")))
     return (
         "Map the source columns below to the candidate target columns.\n"
         f"<schema_data>\n{data}\n</schema_data>\n"

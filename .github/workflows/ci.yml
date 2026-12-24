@@ -70,6 +70,7 @@ jobs:
           uv run structa-eval llm --system single --split test --offline
           uv run structa-eval llm --system pipeline --split dev --repeat 2 --offline
           uv run structa-eval llm --system pipeline --split test --offline
+          uv run structa-eval agent --offline
           git diff --exit-code -- evals
           test -z "$(git status --porcelain -- evals)"
 
@@ -125,7 +126,8 @@ jobs:
 
       - name: Generated migration scripts run on psql, and refuse to run twice
         run: |
-          for pair in dev/loja_a__plataforma_x test/loja_b__plataforma_y; do
+          for pair in dev/loja_a__plataforma_x test/loja_b__plataforma_y \
+                      agent/loja_c__plataforma_z agent/loja_d__plataforma_z; do
             out="$PWD/migration-output/$pair"
             uv run structa-migrate spec "datasets/$pair" --out "$out"
             uv run structa-migrate generate "datasets/$pair" --spec "$out/spec.yaml" --out "$out"
@@ -134,6 +136,10 @@ jobs:
               psql "$DATABASE_URL" -f "$out/migration.sql"
               if psql "$DATABASE_URL" -f "$out/migration.sql"; then exit 1; fi
             )
+            # Both agent stores load the same target, and a target with rows is refused.
+            if [ "$pair" = agent/loja_c__plataforma_z ]; then
+              psql "$DATABASE_URL" -c 'DROP SCHEMA plataforma_z CASCADE'
+            fi
           done
           test "$(psql "$DATABASE_URL" -Atc 'SELECT count(*) FROM structa.rejects')" = "0"
 
