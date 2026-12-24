@@ -86,6 +86,10 @@ Em 2026-12-24, no [PR 8](https://github.com/joaoramos-dev/structa/pull/8), fecha
 
 Foram 8 chamadas, US$ 0,67 pelo preço pago. As respostas da segunda tentativa ficaram em `evals/worse-prompt/`, e um teste confere a cada execução do CI que o portão ainda as reprova.
 
+### Rastreamento
+
+No mesmo dia, uma migração da loja C foi rastreada no Langfuse Cloud, com o início em um processo e a aprovação em outro. A leitura pela API do Langfuse devolveu um único rastro com seis itens: propor, a chamada ao modelo, verificar, simular, entregar e memorizar. Entrada e saída estavam vazias, e nenhum nome de tabela, de coluna ou da migração apareceu. A resposta veio do cache, então o custo registrado foi zero.
+
 ## Limites
 
 - Uma piora menor que 5 pontos passa.
