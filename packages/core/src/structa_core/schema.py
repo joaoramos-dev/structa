@@ -6,7 +6,7 @@ from collections.abc import Iterator
 from enum import StrEnum
 from typing import Annotated, Self
 
-from pydantic import BaseModel, ConfigDict, StringConstraints, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 Identifier = Annotated[str, StringConstraints(pattern=r"^[A-Za-z_][A-Za-z0-9_]*$", max_length=63)]
 
@@ -20,6 +20,11 @@ class ColumnType(StrEnum):
     BOOLEAN = "boolean"
     DATE = "date"
     TIMESTAMP = "timestamp"
+
+
+# Per schema, over all its tables. Both limits keep a prompt within reason (ADR 0009).
+MAX_COLUMNS = 2_000
+MAX_DESCRIPTION_LENGTH = 500
 
 
 class _Frozen(BaseModel):
@@ -45,7 +50,9 @@ class Column(_Frozen):
     name: Identifier
     type: ColumnType
     nullable: bool = True
-    description: str | None = None
+    description: str | None = Field(default=None, max_length=MAX_DESCRIPTION_LENGTH)
+    # A person says so: no value of this column is shown to a model or remembered.
+    sensitive: bool = Field(default=False, exclude_if=lambda value: not value)
 
 
 class ForeignKey(_Frozen):
@@ -56,9 +63,9 @@ class ForeignKey(_Frozen):
 
 class Table(_Frozen):
     name: Identifier
-    columns: tuple[Column, ...]
-    primary_key: tuple[Identifier, ...] = ()
-    foreign_keys: tuple[ForeignKey, ...] = ()
+    columns: tuple[Column, ...] = Field(max_length=MAX_COLUMNS)
+    primary_key: tuple[Identifier, ...] = Field(default=(), max_length=MAX_COLUMNS)
+    foreign_keys: tuple[ForeignKey, ...] = Field(default=(), max_length=MAX_COLUMNS)
 
     @model_validator(mode="after")
     def _check(self) -> Self:
@@ -83,10 +90,13 @@ class Table(_Frozen):
 
 class Schema(_Frozen):
     system: Identifier
-    tables: tuple[Table, ...]
+    tables: tuple[Table, ...] = Field(max_length=MAX_COLUMNS)
 
     @model_validator(mode="after")
     def _check(self) -> Self:
+        columns = sum(len(t.columns) for t in self.tables)
+        if columns > MAX_COLUMNS:
+            raise ValueError(f"{columns} columns, more than the {MAX_COLUMNS} accepted")
         names = [t.name for t in self.tables]
         duplicates = sorted({n for n in names if names.count(n) > 1})
         if duplicates:

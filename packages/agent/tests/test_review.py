@@ -1,7 +1,7 @@
+import json
 from typing import Any
 
 import pytest
-import yaml
 from fakes import SOURCE, TARGET
 
 from structa_agent.review import ReviewError, apply_review, parse_review, render_review
@@ -24,7 +24,7 @@ def reviewed(**changes: Any) -> str:
         "reviewer": "ana",
         "mappings": [ID, STATUS],
     }
-    return yaml.safe_dump(data | changes)
+    return json.dumps(data | changes)  # valid YAML, and without aliases
 
 
 def approve(text: str) -> Any:

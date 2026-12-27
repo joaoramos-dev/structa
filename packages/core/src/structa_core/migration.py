@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from structa_core.gold import GoldStandard
 from structa_core.schema import Identifier, Schema, Table
+from structa_core.text import load_yaml
 from structa_core.transforms import Concat, Default, Transform
 
 # Column that numbers the rows of each staged source table.
@@ -86,7 +87,7 @@ class MigrationSpec(_Frozen):
 
 
 def load_spec(text: str) -> MigrationSpec:
-    data: Any = yaml.safe_load(text)
+    data: Any = load_yaml(text)
     return MigrationSpec.model_validate(data)
 
 

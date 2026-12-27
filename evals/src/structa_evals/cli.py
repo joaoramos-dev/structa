@@ -1,4 +1,4 @@
-"""Command line: structa-eval {calibrate,baseline,llm,delivery,agent,gate}.
+"""Command line: structa-eval {calibrate,baseline,llm,delivery,agent,gate,attacks}.
 
 calibrate  choose the baseline's weights and thresholds on dev; write the config
 baseline   run the calibrated baseline on every split; write the reports
@@ -11,6 +11,7 @@ agent      measure the correction memory and the review loop on the agent pairs,
            settings frozen in evals/configs/agent.json
 gate       fail when the prompt and model in the code map worse than the minimums in
            evals/configs/gate.json; CI runs it with --offline, on the committed answers
+attacks    measure whether the model obeys text injected in a description of the dev pair
 """
 
 from __future__ import annotations
@@ -40,6 +41,7 @@ from structa_evals.agent_run import (
     repair,
     teach,
 )
+from structa_evals.attack_run import render_attacks, run_attacks
 from structa_evals.calibrate import Calibration, calibrate, choose_accept_threshold
 from structa_evals.delivery import assemble_for, delivery_report, render_delivery
 from structa_evals.gate import Score, Verdict, judge, missing, render
@@ -199,18 +201,33 @@ def _llm(args: argparse.Namespace, calibration: Calibration) -> int:
     return 0
 
 
-def _gate_dev(args: argparse.Namespace, calibration: Calibration, repeats: int) -> Score:
-    loaded = load_pair(args.datasets, next(s for s in MAPPER_PAIRS if s.split == "dev"))
+def _single_client(args: argparse.Namespace, root: Path, *, offline: bool) -> MappingClient:
     settings = CallSettings()
-    client = MappingClient(
-        sender=sender_for(
-            settings.provider, offline=args.offline, accept_data_use=args.accept_data_use
-        ),
-        cache=ResponseCache(args.llm_root / "cache"),
-        budget=_budget(args, args.llm_root),
+    return MappingClient(
+        sender=sender_for(settings.provider, offline=offline, accept_data_use=args.accept_data_use),
+        cache=ResponseCache(root / "cache"),
+        budget=_budget(args, root),
         settings=settings,
         prompt_version=PROMPT_VERSION,
     )
+
+
+def _attacks(args: argparse.Namespace, calibration: Calibration) -> int:
+    loaded = load_pair(args.datasets, next(s for s in MAPPER_PAIRS if s.split == "dev"))
+    client = _single_client(args, args.attack_root, offline=args.offline)
+    clean = _single_client(args, args.llm_root, offline=True)
+    report = run_attacks(client, clean, loaded, calibration.params)
+    out: Path = args.reports / "attacks"
+    _write(out / "report.json", json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    _write(out / "README.md", render_attacks(report))
+    print(f"wrote reports to {out}; spent now US$ {client.budget.run_spent_usd:.4f}")
+    return 0
+
+
+def _gate_dev(args: argparse.Namespace, calibration: Calibration, repeats: int) -> Score:
+    loaded = load_pair(args.datasets, next(s for s in MAPPER_PAIRS if s.split == "dev"))
+    client = _single_client(args, args.llm_root, offline=args.offline)
+    settings = client.settings
     scores = []
     for number in range(1, repeats + 1):
         client.settings = replace(settings, repeat=number)
@@ -338,7 +355,7 @@ def _gate(args: argparse.Namespace, calibration: Calibration) -> int:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="structa-eval")
     parser.add_argument(
-        "command", choices=["calibrate", "baseline", "llm", "delivery", "agent", "gate"]
+        "command", choices=["calibrate", "baseline", "llm", "delivery", "agent", "gate", "attacks"]
     )
     parser.add_argument("--datasets", type=Path, default=Path("datasets"))
     parser.add_argument("--config", type=Path, default=Path("evals/configs/baseline.json"))
@@ -353,6 +370,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--reports", type=Path, default=Path("evals/reports"))
     parser.add_argument("--llm-root", type=Path, default=LLM_ROOT)
     parser.add_argument("--agent-root", type=Path, default=Path("evals/llm-agent"))
+    parser.add_argument("--attack-root", type=Path, default=Path("evals/llm-attacks"))
     parser.add_argument("--agent-config", type=Path, default=Path("evals/configs/agent.json"))
     parser.add_argument("--gate-config", type=Path, default=Path("evals/configs/gate.json"))
     args = parser.parse_args(argv)
@@ -382,9 +400,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not config.exists():
         raise SystemExit(f"no calibration at {config}; run `structa-eval calibrate` first")
     calibration = Calibration.from_json(config.read_text(encoding="utf-8"))
-    if args.command in {"llm", "gate"}:
+    measures = {"llm": _llm, "gate": _gate, "attacks": _attacks}
+    if args.command in measures:
         try:
-            return (_llm if args.command == "llm" else _gate)(args, calibration)
+            return measures[args.command](args, calibration)
         except (ProviderError, BudgetExceededError) as exc:
             raise SystemExit(f"stopped: {exc}") from None
 

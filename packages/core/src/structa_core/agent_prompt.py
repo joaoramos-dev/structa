@@ -14,12 +14,14 @@ from typing import Any
 from structa_core.alerts import Alert
 from structa_core.memory import Recalled
 from structa_core.prediction import ProposedMapping
+from structa_core.profile import is_code
 from structa_core.prompt import (
     SYSTEM_PROMPT,
     MappingRequest,
     escape_json,
     render_user_message,
 )
+from structa_core.transforms import Default, MapValues, Transform
 
 AGENT_PROMPT_VERSION = "1"
 
@@ -55,8 +57,15 @@ def system_prompt(*, memory: bool, problems: bool) -> str:
     return SYSTEM_PROMPT + (_MEMORY if memory else "") + (_PROBLEMS if problems else "")
 
 
-def _steps(mapping_transforms: Sequence[Any]) -> list[dict[str, Any]]:
-    return [t.model_dump(mode="json") for t in mapping_transforms]
+def _steps(transforms: Sequence[Transform], *, hidden: bool = False) -> list[dict[str, Any]]:
+    """The steps as JSON. A translation typed by a person may hold values, not codes."""
+    steps = []
+    for step in transforms:
+        text = isinstance(step, Default) or (
+            isinstance(step, MapValues) and (hidden or not all(is_code(c) for c in step.mapping))
+        )
+        steps.append({"kind": step.kind, "hidden": True} if text else step.model_dump(mode="json"))
+    return steps
 
 
 def _block(tag: str, items: list[dict[str, Any]]) -> str:
@@ -101,7 +110,12 @@ def render_agent_message(
                     "values": list(alert.values),
                     "detail": alert.detail,
                     "sources": [source_ids[s] for s in mapping.sources] if mapping else [],
-                    "steps": _steps(mapping.transforms) if mapping else [],
+                    "steps": _steps(
+                        mapping.transforms,
+                        hidden=not request.sensitive.isdisjoint((mapping.target, *mapping.sources)),
+                    )
+                    if mapping
+                    else [],
                 }
             )
         message += _block("problems", items)

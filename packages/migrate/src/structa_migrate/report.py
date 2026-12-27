@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 from collections import Counter
 
 from structa_core.etl_sql import RejectCode
 from structa_core.migration import MigrationSpec
+from structa_core.text import visible
 from structa_migrate.runner import Outcome
 
 REASONS = {
@@ -81,6 +83,20 @@ def render_report(spec: MigrationSpec, outcome: Outcome) -> str:
     return "\n".join(lines) + "\n"
 
 
+_FORMULA = ("=", "+", "-", "@", "\uff1d", "\uff0b", "\uff0d", "\uff20")
+_NUMBER = re.compile(r"[+-]?\d+([.,]\d+)?")
+
+
+def _cell(value: str | None) -> str | None:
+    """A key from the source file. A spreadsheet must show it, not run it as a formula."""
+    if value is None:
+        return None
+    text = visible(value)
+    if text.lstrip().startswith(_FORMULA) and not _NUMBER.fullmatch(text):
+        return "'" + text
+    return text
+
+
 def rejects_csv(outcome: Outcome) -> str:
     """Where each rejected row is and why. Cell values are left out on purpose."""
     buffer = io.StringIO(newline="")
@@ -90,6 +106,13 @@ def rejects_csv(outcome: Outcome) -> str:
     )
     for r in outcome.rejects:
         writer.writerow(
-            [r.source_table, r.source_row, r.source_key, r.target_table, r.target_column, r.code]
+            [
+                r.source_table,
+                r.source_row,
+                _cell(r.source_key),
+                r.target_table,
+                r.target_column,
+                r.code,
+            ]
         )
     return buffer.getvalue()

@@ -14,7 +14,7 @@ from structa_core.baseline import BaselineParams, score_pairs
 from structa_core.candidates import CandidateParams, candidate_targets
 from structa_core.interpret import check_against_samples, to_predictions
 from structa_core.prediction import PredictionSet, ProposedMapping
-from structa_core.prompt import PROMPT_VERSION, build_request
+from structa_core.prompt import PROMPT_VERSION, TableAnswer, build_request
 from structa_core.schema import ColumnRef, Table
 from structa_datagen.dataset import LoadedPair
 from structa_llm.client import Completion, MappingClient
@@ -35,9 +35,11 @@ class CallLog:
     output_tokens: int = 0
     latency_s: float = 0.0
     issues: list[str] = field(default_factory=list)
+    answers: list[TableAnswer | None] = field(default_factory=list)
 
     def record(self, completion: Completion) -> None:
         self.calls += 1
+        self.answers.append(completion.answer)
         self.cached += int(completion.cached)
         self.usd = round(self.usd + completion.cost_usd, 6)
         self.input_tokens += completion.usage.input_tokens

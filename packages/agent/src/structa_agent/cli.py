@@ -1,5 +1,6 @@
-"""Command line: structa-agent {start,show,resume,memory}.
+"""Command line: structa-agent {preview,start,show,resume,memory}.
 
+preview FOLDER               print what start would send to the model; sends nothing
 start FOLDER --thread NAME   propose a mapping and pause for review
 show THREAD                  write the review file of the pending proposal
 resume THREAD --review FILE  hand in the review; without --review, continue after an error
@@ -23,7 +24,9 @@ from typing import Any
 import psycopg
 from pydantic import ValidationError
 
-from structa_agent.graph import InputsChangedError, Tools
+from structa_agent.graph import InputsChangedError, Tools, recall_for
+from structa_agent.inputs import load_inputs
+from structa_agent.preview import render_preview
 from structa_agent.review import ReviewError, render_review
 from structa_agent.session import DEFAULT_CAP_USD, Session, SessionError
 from structa_agent.store import BusyError, MemoryStore, ThreadLedger, open_connection
@@ -34,7 +37,7 @@ from structa_llm.cache import ResponseCache
 from structa_llm.client import CallSettings, MappingClient, ProviderError, RawResult, Sender
 from structa_llm.options import add_call_options, add_model_options, sender_for
 from structa_llm.trace import NoTrace, Trace, langfuse_trace, new_trace_id
-from structa_migrate.runner import MigrationError
+from structa_migrate.runner import MAX_TEXT_BYTES, MigrationError, read_text
 
 OUTPUT = Path("migration-output")
 _THREAD = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,62}")
@@ -100,6 +103,10 @@ def _summary(session: Session, state: dict[str, Any]) -> None:
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="structa-agent")
     commands = parser.add_subparsers(dest="command", required=True)
+
+    preview = commands.add_parser("preview", help="print what start would send; sends nothing")
+    preview.add_argument("folder", type=Path)
+    preview.add_argument("--no-memory", action="store_true", help="as in start")
 
     start = commands.add_parser("start", help="propose a mapping and pause for review")
     start.add_argument("folder", type=Path)
@@ -169,6 +176,19 @@ def _budget(store: MemoryStore, thread: str, cap: float) -> Budget:
     return Budget(run_limit_usd=cap, total_limit_usd=cap, ledger=ledger)
 
 
+def _preview(args: argparse.Namespace, dsn: str | None) -> int:
+    inputs = load_inputs(args.folder)
+    if args.no_memory:
+        print(render_preview(inputs))
+    elif dsn:
+        with open_connection(dsn) as connection:
+            print(render_preview(inputs, recall_for(MemoryStore(connection), inputs)))
+    else:
+        print("note: without DATABASE_URL, the memory is not included", file=sys.stderr)
+        print(render_preview(inputs))
+    return 0
+
+
 def _run(args: argparse.Namespace, dsn: str) -> int:
     with open_connection(dsn) as connection, open_connection(dsn) as memory_connection:
         store = MemoryStore(memory_connection)
@@ -236,7 +256,7 @@ def _act(
         )
         _summary(session, state)
     else:
-        text = args.review.read_text(encoding="utf-8") if args.review else None
+        text = read_text(args.review, MAX_TEXT_BYTES) if args.review else None
         state = session.resume(text)
         _summary(session, state)
         if state.get("error"):
@@ -251,11 +271,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     if isinstance(sys.stdout, io.TextIOWrapper):
         sys.stdout.reconfigure(encoding="utf-8")
     dsn = os.environ.get("DATABASE_URL")
-    if not dsn:
+    if not dsn and args.command != "preview":
         print("error: DATABASE_URL is not set (see .env.example)", file=sys.stderr)
         return 1
     try:
-        return _run(args, dsn)
+        if args.command == "preview":
+            return _preview(args, dsn)
+        return _run(args, dsn or "")
     except psycopg.OperationalError:
         print("error: cannot use the database in DATABASE_URL", file=sys.stderr)
     except (ProviderError, BudgetExceededError) as exc:

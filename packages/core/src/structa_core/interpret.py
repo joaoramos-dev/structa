@@ -49,6 +49,14 @@ def _transform(step: StepAnswer) -> Transform:
             data["mapping"] = {p.source_code: p.target_value for p in step.mapping}
         else:
             data[field] = getattr(step, field)
+    # The reviewer approves what the file shows, so nothing in it may be invisible.
+    texts = [
+        step.separator,
+        step.format,
+        *(t for p in step.mapping for t in (p.source_code, p.target_value)),
+    ]
+    if not all(text.isprintable() for text in texts):
+        raise ValueError("invisible characters")
     return _TRANSFORM.validate_python(data)
 
 

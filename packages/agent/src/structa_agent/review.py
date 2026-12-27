@@ -17,6 +17,7 @@ from structa_core.assemble import Assembly, assemble
 from structa_core.gold import Ref
 from structa_core.prediction import ProposedMapping
 from structa_core.schema import ColumnRef, Schema
+from structa_core.text import load_yaml
 from structa_core.transforms import Default, Transform
 
 HELP = """\
@@ -82,6 +83,13 @@ def dump_mapping(mapping: ProposedMapping) -> dict[str, Any]:
     return data
 
 
+class _NoAliasDumper(yaml.SafeDumper):
+    """Write repeated values in full: a file with aliases is refused when it comes back."""
+
+    def ignore_aliases(self, data: Any) -> bool:
+        return True
+
+
 def render_review(thread: str, state: Mapping[str, Any]) -> str:
     data: dict[str, Any] = {
         "proposal": state["digest"],
@@ -98,13 +106,13 @@ def render_review(thread: str, state: Mapping[str, Any]) -> str:
         "constants": state["constants"],
         "mappings": state["mappings"],
     }
-    body = yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=100)
+    body = yaml.dump(data, Dumper=_NoAliasDumper, sort_keys=False, allow_unicode=True, width=100)
     return HELP.format(thread=thread) + "\n" + body
 
 
 def parse_review(text: str) -> Review:
     try:
-        return Review.model_validate(yaml.safe_load(text))
+        return Review.model_validate(load_yaml(text))
     except yaml.YAMLError as exc:
         raise ReviewError(f"not valid YAML: {exc}") from exc
     except ValidationError as exc:

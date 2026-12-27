@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict
 
 from structa_core.gold import Ref
 from structa_core.prediction import ProposedMapping
-from structa_core.profile import MAX_CODE_LENGTH, MAX_CODES, profile_column
+from structa_core.profile import MAX_CODES, few_values, is_code
 from structa_core.prompt import Rows
 from structa_core.schema import ColumnRef, ColumnType, Schema
 from structa_core.transforms import (
@@ -48,7 +48,7 @@ class Alert(BaseModel):
 
 def _shown(values: Collection[str], *, are_codes: bool) -> tuple[str, ...]:
     """Codes a reviewer needs to see. Anything that may be free text stays out."""
-    if are_codes and len(values) <= MAX_CODES and all(len(v) <= MAX_CODE_LENGTH for v in values):
+    if are_codes and len(values) <= MAX_CODES and all(is_code(v) for v in values):
         return tuple(sorted(values))
     return ()
 
@@ -67,7 +67,12 @@ def _untranslated(mapping: ProposedMapping, inputs: Sequence[Value]) -> str | No
 
 
 def _check_mapping(
-    mapping: ProposedMapping, rows: Rows, target_type: ColumnType, in_use: Sequence[Value]
+    mapping: ProposedMapping,
+    rows: Rows,
+    target_type: ColumnType,
+    in_use: Sequence[Value],
+    *,
+    hidden: bool,
 ) -> list[Alert]:
     produced: Counter[str] = Counter()
     untranslated: Counter[str] = Counter()
@@ -87,7 +92,7 @@ def _check_mapping(
             produced[value] += 1
 
     source_values = [row.get(mapping.sources[0].column) for row in rows]
-    source_codes = profile_column(source_values, ColumnType.TEXT).categorical
+    source_codes = not hidden and bool(few_values(source_values))
     alerts = []
     if untranslated:
         alerts.append(
@@ -100,9 +105,9 @@ def _check_mapping(
         )
     if invalid:
         alerts.append(Alert(target=mapping.target, code=AlertCode.INVALID_VALUE, count=invalid))
-    known = profile_column(in_use, target_type)
-    if target_type is ColumnType.TEXT and known.categorical:
-        outside = {v: n for v, n in produced.items() if v not in known.samples}
+    known = few_values(in_use)
+    if target_type is ColumnType.TEXT and known:
+        outside = {v: n for v, n in produced.items() if v not in known}
         if outside:
             alerts.append(
                 Alert(
@@ -121,6 +126,7 @@ def _check_mapping(
 def check_mappings(
     mappings: Sequence[ProposedMapping],
     filled: Collection[ColumnRef],
+    source: Schema,
     source_rows: Mapping[str, Rows],
     target: Schema,
     target_rows: Mapping[str, Rows],
@@ -133,7 +139,10 @@ def check_mappings(
         mapping = by_target.get(ref)
         if mapping is not None:
             rows = source_rows.get(mapping.sources[0].table, [])
-            alerts += _check_mapping(mapping, rows, target.column(ref).type, in_use)
+            hidden = target.column(ref).sensitive or any(
+                source.column(s).sensitive for s in mapping.sources
+            )
+            alerts += _check_mapping(mapping, rows, target.column(ref).type, in_use, hidden=hidden)
         if ref not in filled and (not in_use or any(v is not None for v in in_use)):
             alerts.append(Alert(target=ref, code=AlertCode.NOT_FILLED, count=0))
     return tuple(alerts)

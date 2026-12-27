@@ -21,17 +21,20 @@ from structa_core.gold import load_gold
 from structa_core.migration import MigrationSpec, load_spec, spec_from_gold
 from structa_core.schema import Schema
 from structa_migrate.report import rejects_csv, render_report
-from structa_migrate.runner import MigrationError, migrate, read_table
+from structa_migrate.runner import (
+    MAX_TEXT_BYTES,
+    MigrationError,
+    migrate,
+    read_schema,
+    read_table,
+    read_text,
+)
 
 
 def _write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(text.encode("utf-8"))
     print(f"wrote {path}")
-
-
-def _schema(path: Path) -> Schema:
-    return Schema.model_validate_json(path.read_text(encoding="utf-8"))
 
 
 def _execute(
@@ -61,14 +64,14 @@ def _run(args: argparse.Namespace) -> None:
     folder: Path = args.folder
     out: Path = args.out
     if args.command == "spec":
-        gold = load_gold((folder / "gold.yaml").read_text(encoding="utf-8"))
+        gold = load_gold(read_text(folder / "gold.yaml", MAX_TEXT_BYTES))
         _write(out / "spec.yaml", spec_from_gold(gold).to_yaml())
         return
 
     spec_path: Path = args.spec or folder / "spec.yaml"
-    spec = load_spec(spec_path.read_text(encoding="utf-8"))
-    source = _schema(folder / "source.schema.json")
-    target = _schema(folder / "target.schema.json")
+    spec = load_spec(read_text(spec_path, MAX_TEXT_BYTES))
+    source = read_schema(folder / "source.schema.json")
+    target = read_schema(folder / "target.schema.json")
     if args.command == "generate":
         _write(out / "migration.sql", render_script(generate(spec, source, target), spec))
     else:

@@ -17,6 +17,7 @@ from pydantic import BaseModel, ConfigDict
 
 from structa_core.profile import ColumnProfile, profile_column
 from structa_core.schema import Column, ColumnRef, Schema, Table
+from structa_core.text import visible
 from structa_core.transforms import Value
 
 PROMPT_VERSION = "2"
@@ -128,6 +129,7 @@ class MappingRequest:
     source_ids: dict[str, ColumnRef]
     target_ids: dict[str, ColumnRef]
     payload: dict[str, Any]
+    sensitive: frozenset[ColumnRef] = frozenset()
 
 
 def _describe(
@@ -140,7 +142,7 @@ def _describe(
         "name": ref.column,
         "type": column.type.value,
         "nullable": column.nullable,
-        "description": column.description,
+        "description": None if column.description is None else visible(column.description),
         "categorical": profile.categorical,
         "pattern": profile.pattern,
         "samples": list(profile.samples),
@@ -155,12 +157,17 @@ def build_request(
 ) -> MappingRequest:
     source_ids: dict[str, ColumnRef] = {}
     source_columns = []
+    sensitive: set[ColumnRef] = set()
     for table, rows in sources:
         for column in table.columns:
             column_id = f"s{len(source_ids) + 1}"
             ref = ColumnRef(table=table.name, column=column.name)
             source_ids[column_id] = ref
-            profile = profile_column([row.get(column.name) for row in rows], column.type)
+            profile = profile_column(
+                [row.get(column.name) for row in rows], column.type, sensitive=column.sensitive
+            )
+            if column.sensitive:
+                sensitive.add(ref)
             counts = {"null_rate": profile.null_rate, "distinct": profile.distinct}
             described = _describe(column_id, ref, column, profile) | counts
             if profile.date_parts_max is not None:
@@ -177,13 +184,21 @@ def build_request(
         # In the datasets the target rows are the migrated source rows, so their null rate
         # and distinct count would point to the right source by construction. Left out.
         # The exact shapes of free text would do the same, so they are shown coarsely.
-        profile = profile_column([row.get(ref.column) for row in rows], column.type, coarse=True)
+        profile = profile_column(
+            [row.get(ref.column) for row in rows],
+            column.type,
+            coarse=True,
+            sensitive=column.sensitive,
+        )
+        if column.sensitive:
+            sensitive.add(ref)
         target_columns.append(_describe(column_id, ref, column, profile))
 
     return MappingRequest(
         source_ids=source_ids,
         target_ids=target_ids,
         payload={"source_columns": source_columns, "target_columns": target_columns},
+        sensitive=frozenset(sensitive),
     )
 
 

@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping, Sequence
 from typing import Any
 
 from structa_core.alerts import Alert, AlertCode
 from structa_core.assemble import Assembly
+from structa_core.text import visible
 from structa_migrate.report import render_report
 from structa_migrate.runner import MigrationError, Outcome
 
@@ -21,8 +23,9 @@ REASONS = {
 
 
 def _text(value: object) -> str:
-    """One table cell: names typed by people must not break the table."""
-    return " ".join(str(value).split()).replace("|", "\\|") or "—"
+    """One table cell: text from outside breaks no table and becomes no link or HTML."""
+    text = " ".join(visible(str(value)).split())
+    return re.sub(r"([\\|<\[`])", r"\\\1", text) or "—"
 
 
 def render_agent_report(
