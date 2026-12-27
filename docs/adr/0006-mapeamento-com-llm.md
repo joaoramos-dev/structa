@@ -29,7 +29,7 @@ Nomes, descrições e amostras vão em um bloco JSON com `<`, `>` e `&` escapado
 
 ### 3. Amostras mascaradas
 
-Texto livre vai como formato (`xxxx@xxxx.xxx`). Só códigos curtos e repetidos, como `Y` e `N`, vão como são, porque sem eles não há como traduzi-los.
+Texto livre vai como formato (`xxxx@xxxx.xxx`). Só códigos curtos e repetidos, como `Y` e `N`, vão como são, porque sem eles não há como traduzi-los. A regra desta fase deixava passar dados pessoais repetidos e foi corrigida na ADR 0009.
 
 ### 4. Provedor trocável, com a chave de quem usa
 
